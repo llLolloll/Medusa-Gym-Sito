@@ -51,7 +51,7 @@
   // velocita' di scroll: se si scorre veloce il soffio delle sezioni si abbassa (non diventa un rumore continuo)
   var lastSY = window.scrollY, lastST = performance.now(), sv = 0;
   addEventListener('scroll', function () { var n = performance.now(), dy = Math.abs(window.scrollY - lastSY), dt = Math.max(16, n - lastST); sv = sv * 0.6 + (dy / dt) * 0.4; lastSY = window.scrollY; lastST = n; }, { passive: true });
-  function fastK() { return sv > 3 ? 0.35 : sv > 1.5 ? 0.6 : 1; }
+  function fastK() { if (performance.now() - lastST > 250) sv = 0; return sv > 3 ? 0.35 : sv > 1.5 ? 0.6 : 1; }   // scroll fermo: velocita' azzerata
   var S = {
     // CLICK: jab secco sul pao
     jab: function (t) { thud(t, 190, 70, 0.11, 0.42, 0.35); },
