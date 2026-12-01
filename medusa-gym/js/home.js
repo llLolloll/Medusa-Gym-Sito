@@ -32,18 +32,13 @@ if(HAS_GSAP&&'oncontentvisibilityautostatechange' in document.documentElement){l
  /* dove esiste "scrollend" (Chrome, Edge, Firefox) si aspetta la fine vera dello scroll; altrove (Safari) resta il timer */
  if(_SE){addEventListener('scroll',()=>{_cvS=true},{passive:true});addEventListener('scrollend',()=>{_cvS=false;if(_cvP)_cvRun()})}
  else addEventListener('scroll',()=>{if(_cvP)_cvRun()},{passive:true})}
-/* ---------- AUDIO ---------- */
-let actx=null,soundOn=false;
-function tick(f=1200,d=.04,v=.05){if(!soundOn)return;if(!actx)actx=new(window.AudioContext||window.webkitAudioContext)();const o=actx.createOscillator(),g=actx.createGain();o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(v,actx.currentTime);g.gain.exponentialRampToValueAtTime(.001,actx.currentTime+d);o.connect(g);g.connect(actx.destination);o.start();o.stop(actx.currentTime+d)}
+/* ---------- AUDIO: il motore e' js/suoni.js (suoni generati in codice, spenti di base) ---------- */
+function tick(f=1200,d=.04,v=.05){window.MSFX&&MSFX.play('tick',{f:f,d:d,v:v})}
 const sBtn=document.getElementById('soundToggle');
 const SND_ON='<svg class="" aria-hidden="true"><use href="#i-son"></use></svg>',SND_OFF='<svg class="" aria-hidden="true"><use href="#i-soff"></use></svg>';
-sBtn.addEventListener('click',()=>{soundOn=!soundOn;sBtn.innerHTML=soundOn?SND_ON:SND_OFF;sBtn.classList.toggle('on',soundOn);if(soundOn){if(!actx)actx=new(window.AudioContext||window.webkitAudioContext)();tick(800,.05,.04)}});
-
-/* ---------- SUONO AL PASSAGGIO (cursore neon rimosso, resta il click sonoro opzionale) ---------- */
-const HOVERABLES='a,button,.cc,.tcard,.stat,.medusa-bg,.faq-q,.rcard,.gi,.champ,.chip,.spot';
-if(matchMedia('(pointer:fine)').matches){
- document.addEventListener('mouseover',e=>{const t=e.target.closest&&e.target.closest(HOVERABLES);if(t&&!t.contains(e.relatedTarget))tick(1400,.03,.02)});
-}
+function sPaint(on){sBtn.innerHTML=on?SND_ON:SND_OFF;sBtn.classList.toggle('on',on);sBtn.setAttribute('aria-label',on?'Spegni i suoni':'Accendi i suoni');sBtn.setAttribute('aria-pressed',on?'true':'false')}
+sBtn.addEventListener('click',()=>{window.MSFX&&MSFX.set(!MSFX.isOn())});
+window.MSFX&&MSFX.onChange(sPaint);
 
 /* ---------- EASTER EGG MEDUSA ---------- */
 const medusa=document.getElementById('medusaBg');

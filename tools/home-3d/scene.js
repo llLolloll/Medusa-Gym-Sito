@@ -120,6 +120,91 @@ async function loadModels(mobile) {
 // pausa tra un pezzo e l'altro della costruzione: il telefono resta reattivo al tocco mentre la scena nasce
 const nap = () => (window.scheduler && window.scheduler.yield ? window.scheduler.yield() : new Promise((r) => setTimeout(r, 0)));
 
+// ANTEPRIMA: dopo il pugno il guantone si dissolve davvero, a chiazze, con il bordo che brucia di verde;
+// ogni pezzo che sparisce diventa una scintilla (stesso rumore nel guantone e nelle particelle, quindi nascono proprio da dove sparisce).
+const NOISE_GLSL = `
+float dzH(vec3 p){ p = fract(p * 0.3183099 + 0.1); p *= 17.0; return fract(p.x * p.y * p.z * (p.x + p.y + p.z)); }
+float dzN(vec3 x){ vec3 i = floor(x), f = fract(x); f = f * f * (3.0 - 2.0 * f);
+  return mix(mix(mix(dzH(i), dzH(i + vec3(1,0,0)), f.x), mix(dzH(i + vec3(0,1,0)), dzH(i + vec3(1,1,0)), f.x), f.y),
+             mix(mix(dzH(i + vec3(0,0,1)), dzH(i + vec3(1,0,1)), f.x), mix(dzH(i + vec3(0,1,1)), dzH(i + vec3(1,1,1)), f.x), f.y), f.z); }
+float dzF(vec3 p){ return clamp((dzN(p) * 0.65 + dzN(p * 2.3 + 7.1) * 0.35 - 0.18) / 0.64, 0.0, 1.0); }`;
+const DZ_SPLIT = 0.5;   // frazione della finestra in cui il guantone finisce di sparire; il resto e' il volo delle scintille
+// rende "dissolvibili" i materiali del solo guantone dell'hero (copie: gli altri guantoni della scena restano intatti)
+function makeDissolve(glove, U) {
+  glove.traverse((o) => {
+    if (!o.isMesh) return;
+    o.geometry.computeBoundingBox(); const sz = new THREE.Vector3(); o.geometry.boundingBox.getSize(sz);
+    const k = 7.0 / Math.max(sz.x, sz.y, sz.z, 1e-6); o.userData.dzK = k;
+    const m = o.material.clone(); o.material = m;
+    m.onBeforeCompile = (sh) => {
+      sh.uniforms.uDis = U; sh.uniforms.uDzK = { value: k };
+      sh.vertexShader = 'varying vec3 vDzO;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\nvDzO = position;');
+      sh.fragmentShader = 'varying vec3 vDzO; uniform float uDis; uniform float uDzK;\n' + NOISE_GLSL + '\n' + sh.fragmentShader
+        .replace('#include <clipping_planes_fragment>', '#include <clipping_planes_fragment>\nfloat dzn = dzF(vDzO * uDzK); if (uDis > 0.0 && dzn < uDis) discard;')
+        .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\nif (uDis > 0.0) totalEmissiveRadiance += vec3(0.25, 1.0, 0.09) * (1.0 - smoothstep(0.0, 0.07, dzn - uDis)) * 6.0;');
+    };
+    m.customProgramCacheKey = () => 'dissolve';
+  });
+}
+function gloveDust(glove, N) {
+  glove.updateMatrixWorld(true);
+  const inv = new THREE.Matrix4().copy(glove.matrixWorld).invert(), tris = [], A = new THREE.Vector3(), B = new THREE.Vector3(), C = new THREE.Vector3(), a0 = new THREE.Vector3(), b0 = new THREE.Vector3(), c0 = new THREE.Vector3(), e1 = new THREE.Vector3(), e2 = new THREE.Vector3();
+  let tot = 0;
+  glove.traverse((o) => {
+    if (!o.isMesh || !o.geometry.attributes.position) return;
+    const m = new THREE.Matrix4().multiplyMatrices(inv, o.matrixWorld), pos = o.geometry.attributes.position, idx = o.geometry.index, k = o.userData.dzK || 1;
+    const n = idx ? idx.count : pos.count;
+    for (let i = 0; i + 2 < n; i += 3) {
+      const a = idx ? idx.getX(i) : i, b = idx ? idx.getX(i + 1) : i + 1, c = idx ? idx.getX(i + 2) : i + 2;
+      a0.fromBufferAttribute(pos, a); b0.fromBufferAttribute(pos, b); c0.fromBufferAttribute(pos, c);
+      A.copy(a0).applyMatrix4(m); B.copy(b0).applyMatrix4(m); C.copy(c0).applyMatrix4(m);
+      e1.subVectors(B, A); e2.subVectors(C, A); const ar = e1.cross(e2).length() / 2; if (!(ar > 0)) continue;
+      tot += ar; tris.push(tot, A.x, A.y, A.z, B.x, B.y, B.z, C.x, C.y, C.z, a0.x, a0.y, a0.z, b0.x, b0.y, b0.z, c0.x, c0.y, c0.z, k);
+    }
+  });
+  const W = 20, T = tris.length / W, P = new Float32Array(N * 3), O = new Float32Array(N * 4), R = new Float32Array(N * 3), S = new Float32Array(N);
+  for (let q = 0; q < N; q++) {
+    if (T) {
+      const r = Math.random() * tot; let lo = 0, hi = T - 1;
+      while (lo < hi) { const mid = (lo + hi) >> 1; if (tris[mid * W] < r) lo = mid + 1; else hi = mid; }
+      const o = lo * W; let u = Math.random(), v = Math.random(); if (u + v > 1) { u = 1 - u; v = 1 - v; }
+      for (let j = 0; j < 3; j++) {
+        P[q * 3 + j] = tris[o + 1 + j] + u * (tris[o + 4 + j] - tris[o + 1 + j]) + v * (tris[o + 7 + j] - tris[o + 1 + j]);
+        O[q * 4 + j] = tris[o + 10 + j] + u * (tris[o + 13 + j] - tris[o + 10 + j]) + v * (tris[o + 16 + j] - tris[o + 10 + j]);
+      }
+      O[q * 4 + 3] = tris[o + 19];
+    }
+    const th = Math.random() * Math.PI * 2, ph = Math.acos(Math.random() * 2 - 1);
+    R[q * 3] = Math.sin(ph) * Math.cos(th); R[q * 3 + 1] = Math.sin(ph) * Math.sin(th); R[q * 3 + 2] = Math.cos(ph); S[q] = Math.random();
+  }
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute('position', new THREE.BufferAttribute(P, 3)); geo.setAttribute('aO', new THREE.BufferAttribute(O, 4));
+  geo.setAttribute('aR', new THREE.BufferAttribute(R, 3)); geo.setAttribute('aS', new THREE.BufferAttribute(S, 1));
+  const mat = new THREE.ShaderMaterial({
+    transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+    uniforms: { uM: { value: new THREE.Matrix4() }, uG: { value: 0 }, uT: { value: 0 }, uPtr: { value: new THREE.Vector2() }, uSize: { value: 30 }, uC: { value: new THREE.Color(GREEN) } },
+    vertexShader: NOISE_GLSL + `
+      attribute vec4 aO; attribute vec3 aR; attribute float aS; uniform mat4 uM; uniform float uG, uT, uSize; uniform vec2 uPtr; varying float vA; varying float vW;
+      void main(){
+        float n = dzF(aO.xyz * aO.w);
+        float born = n * ${DZ_SPLIT.toFixed(2)} / 1.05;               // quando la soglia del guantone passa di qui, nasce la scintilla
+        float q = clamp((uG - born) / (1.0 - ${DZ_SPLIT.toFixed(2)} + 0.02), 0.0, 1.0);
+        vec4 w = uM * vec4(position, 1.0);
+        vec3 drift = vec3(2.4, 0.7, -0.5) * q * q;
+        vec3 wob = vec3(sin(uT * 1.7 + aS * 41.0), cos(uT * 1.3 + aS * 29.0), sin(uT * 1.1 + aS * 17.0)) * 0.06 * q;
+        w.xyz += aR * (0.12 * q + 0.7 * q * q) + vec3(0.0, 0.18, 0.0) * q + drift + wob + vec3(uPtr.x * 0.6, -uPtr.y * 0.4, 0.0) * q * q;
+        vec4 mv = viewMatrix * w;
+        gl_Position = projectionMatrix * mv;
+        gl_PointSize = uSize * (1.15 - 0.6 * q) * (0.55 + aS * 0.9) / -mv.z;
+        vA = step(0.0001, q) * (1.0 - smoothstep(0.55, 1.0, q)) * (0.6 + 0.4 * smoothstep(0.0, 0.12, q)); vW = step(0.92, aS) + (1.0 - smoothstep(0.0, 0.08, q)) * 0.4;
+      }`,
+    fragmentShader: `uniform vec3 uC; varying float vA; varying float vW;
+      void main(){ vec2 c = gl_PointCoord - 0.5; float d = dot(c, c); if (d > 0.25) discard; float a = (1.0 - d * 4.0); gl_FragColor = vec4(mix(uC, vec3(1.0), clamp(vW, 0.0, 1.0) * 0.35) * a * vA * 0.5, a * vA); }`,
+  });
+  const pts = new THREE.Points(geo, mat); pts.frustumCulled = false; pts.visible = false; pts.renderOrder = 5;
+  return pts;
+}
+
 async function buildWorld(scene, lod, mobile, M = {}) {
   const W = {}, tick = [];
   // il cuoio prende i riflessi delle luci dello studio (stessa mappa d'ambiente della scena, piu' forte)
@@ -174,6 +259,7 @@ async function buildWorld(scene, lod, mobile, M = {}) {
     mkGlove = (dx) => { const g = glove0.clone(); if (!dx) g.scale.x = -1; return g; };
   }
   W.glove = new THREE.Group(); W.glove.add(mkGlove(true)); W.glove.scale.setScalar(1.2); Z.bags.add(W.glove);
+  W.dis = { value: 0 }; makeDissolve(W.glove, W.dis); W.gdust = gloveDust(W.glove, mobile ? 4000 : 12000); Z.bags.add(W.gdust);
   // sbuffo all'impatto
   const puffT = softTex([[0, 'rgba(230,235,228,.55)'], [0.5, 'rgba(200,210,198,.18)'], [1, 'rgba(200,210,198,0)']], 64);
   W.puff = Array.from({ length: mobile ? 6 : 10 }, (_, i) => { const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: puffT, transparent: true, opacity: 0, depthWrite: false, })); const a = i * 2.399; s.userData.d = new THREE.Vector3(Math.cos(a) * 0.9, Math.sin(a) * 0.9 + 0.15, 0.25 + (i % 3) * 0.2); s.visible = false; Z.bags.add(s); return s; });
@@ -279,7 +365,7 @@ export async function start() {
     if (mobile) scene.remove(st.rim); else st.rim.intensity = 0.4;
     W = await buildWorld(scene, mobile ? 'low' : 'high', mobile, M);
     if (force) window.__fxKeys = KEYS.map((k) => [k.sel || null, k.at == null ? 0.5 : k.at, k.id]);
-    if (force) window.__fxDbg = () => { const b = (o) => { const x = new THREE.Box3().setFromObject(o); return [x.min.toArray().map((v) => +v.toFixed(3)), x.max.toArray().map((v) => +v.toFixed(3))]; }; return { glove: b(W.glove), gpos: W.glove.position.toArray(), bag: b(W.bagPivot.children[0].children[0]), rot: W.bagPivot.rotation.x }; };   // PROVA
+    if (force) window.__fxDbg = () => { const b = (o) => { const x = new THREE.Box3().setFromObject(o); return [x.min.toArray().map((v) => +v.toFixed(3)), x.max.toArray().map((v) => +v.toFixed(3))]; }; return { glove: b(W.glove), gpos: W.glove.position.toArray(), bag: b(W.bagPivot.children[0].children[0]), rot: W.bagPivot.rotation.x, rz: W.bagPivot.rotation.z }; };   // PROVA
     cam = new THREE.PerspectiveCamera(36, 1, 0.1, 140);
     if (!mobile) {
       // alone morbido sulle sole luci (neon, bordi): e' quello che da' "atmosfera" senza appesantire il telefono
@@ -289,7 +375,9 @@ export async function start() {
       bloom = new UnrealBloomPass(new THREE.Vector2(256, 256), 0.4, 0.5, 1.6); composer.addPass(bloom);
       composer.addPass(new OutputPass());
     }
+    if (W.gdust) W.gdust.visible = true;   // anche lo shader delle scintille si prepara ora, non al momento del pugno
     await comp(scene);   // prepara subito i materiali di quello che si vede all'apertura: niente scatto al primo fotogramma
+    if (W.gdust) W.gdust.visible = false;
   } catch (e) { console.error(e); try { renderer.dispose(); renderer.forceContextLoss(); } catch (e2) {} return; }
 
   document.body.appendChild(canvas);
@@ -341,11 +429,49 @@ export async function start() {
   window.addEventListener('resize', resize);
 
   const ptr = { x: 0, y: 0, tx: 0, ty: 0 };
-  if (!mobile) window.addEventListener('pointermove', (e) => { ptr.tx = (e.clientX / innerWidth) * 2 - 1; ptr.ty = (e.clientY / innerHeight) * 2 - 1; }, { passive: true });
+  // ANTEPRIMA: il mouse si ascolta ogni volta che c'e' un mouse, anche in una finestra stretta (prima solo sopra i 900 px)
+  if (matchMedia('(hover: hover) and (pointer: fine)').matches) window.addEventListener('pointermove', (e) => { ptr.tx = (e.clientX / innerWidth) * 2 - 1; ptr.ty = (e.clientY / innerHeight) * 2 - 1; }, { passive: true });
   document.addEventListener('visibilitychange', () => { last = performance.now(); });
 
+  let first = true;
   let u = 0, last = performance.now(), ready = 0, frame = 0, lastY = -1, still = 0, lastFxo = -1, lastFxh = -1;
-  const bag = { a: 0, v: 0 }; let shake = 0, prevU = 0, hitAge = 9, squash = 0;
+  const bag = { a: 0, v: 0 }; let shake = 0, prevU = 0, hitAge = 9, squash = 0, prevPP = 0;
+  // ANTEPRIMA: interruttori del pannello di prova (FXP) e suoni (MSFX)
+  const FXP = window.FXP || (window.FXP = { par: 1, track: 1, part: 1 });
+  // ANTEPRIMA: parallasse col movimento del telefono (giroscopio). Solo dove parte da solo (Android):
+  // su iPhone servirebbe un avviso di Apple dopo un tocco, e Lollo non lo vuole.
+  if (matchMedia('(hover: none)').matches && 'DeviceOrientationEvent' in window) {
+    let base = null;
+    const onOri = (e) => {
+      if (e.beta == null || e.gamma == null) return;
+      if (!base) base = { b: e.beta, g: e.gamma };
+      let gx = e.gamma - base.g, by = e.beta - base.b;
+      const ang = (screen.orientation && screen.orientation.angle) || window.orientation || 0;
+      if (ang === 90) { const t0 = gx; gx = by; by = -t0; } else if (ang === -90 || ang === 270) { const t0 = gx; gx = -by; by = t0; }
+      base.b += (e.beta - base.b) * 0.004; base.g += (e.gamma - base.g) * 0.004;   // il "centro" segue piano come tieni il telefono
+      if (FXP.par) { ptr.tx = clamp(gx / 16, -1, 1); ptr.ty = clamp(by / 16, -1, 1); }
+    };
+    const start = () => addEventListener('deviceorientation', onOri);
+    // iPhone (Safari e Chrome) chiede il permesso con un avviso: Lollo non vuole avvisi ne' tocchi, quindi su iPhone niente (01/12)
+    if (typeof DeviceOrientationEvent.requestPermission !== 'function') start();
+  }
+  const sfx = (n, o) => { if (window.MSFX && (n === 'bag' || still < 0.3)) window.MSFX.play(n, o); };   // i suoni della scena solo mentre si scorre davvero
+  const bagZ = { a: 0, v: 0 }, bagBox = new THREE.Box3(), corner = new THREE.Vector3(), mp = { x: -1, y: -1, px: -1, py: -1, vx: 0, vy: 0, down: false, t: 0 };
+  let bagCool = 0, partOn = false, gCast = true;
+  addEventListener('pointermove', (e) => { mp.x = e.clientX; mp.y = e.clientY; }, { passive: true });
+  addEventListener('pointerdown', (e) => {
+    if (e.target.closest && e.target.closest('a,button,input,select,textarea,label,summary,[role="button"],#fxp')) return;
+    mp.x = e.clientX; mp.y = e.clientY; mp.down = true;
+  }, { passive: true });
+  function bagRect() {
+    // rettangolo del sacco sullo schermo (si proietta la scatola che lo contiene)
+    bagBox.setFromObject(W.bagPivot); let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
+    for (let k = 0; k < 8; k++) {
+      corner.set(k & 1 ? bagBox.max.x : bagBox.min.x, k & 2 ? bagBox.max.y : bagBox.min.y, k & 4 ? bagBox.max.z : bagBox.min.z).project(cam);
+      const sx = (corner.x * 0.5 + 0.5) * vw, sy = (-corner.y * 0.5 + 0.5) * vh; x0 = Math.min(x0, sx); x1 = Math.max(x1, sx); y0 = Math.min(y0, sy); y1 = Math.max(y1, sy);
+    }
+    const sh = (x1 - x0) * 0.18; return [x0 + sh, y0 + (y1 - y0) * 0.25, x1 - sh, y1];   // solo il corpo, non le catene
+  }
   const P = new THREE.Vector3(), T = new THREE.Vector3(), tmp = new THREE.Vector3();
   const N = KEYS.length - 1, dbg = { u: 0, vis: 0, calls: 0, tris: 0 };
   window.__fx = dbg;
@@ -368,12 +494,13 @@ export async function start() {
     lastY = y;
     const test = window.FX_U != null, uT = test ? window.FX_U : uAt(y);
     if (test) { ready = 1; canvas.style.opacity = '1'; if (window.__fxDone === uT) return; }
+    if (first) { first = false; if (!test) { u = prevU = uT; prevPP = clamp((uT - 2.08) / 1.22, 0, 1); } }   // chi arriva a meta' pagina non rivede tutto di corsa
     u += (uT - u) * (1 - Math.exp(-dt * (test ? 60 : 5.5)));
     const i = Math.max(0, Math.min(N - 1, Math.floor(u))), f = sstep(0, 1, u - i);
     const vis = mix('vis', f, i);
     if (ready < 1) { ready = Math.min(1, ready + dt * 1.6); canvas.style.opacity = ready.toFixed(3); }
     const settled = Math.abs(u - uT) < 2e-3 && still > 1.2;
-    if (settled && !test && frame % (vis < 0.35 ? 4 : mobile ? 2 : 1)) return;   // a riposo si disegna meno
+    if (settled && !test && Math.abs(bag.v) + Math.abs(bagZ.v) < 0.02 && frame % (vis < 0.35 ? 4 : mobile ? 2 : 1)) return;   // a riposo si disegna meno
 
     renderer.info.reset();
     // su telefono: se i fotogrammi arrancano si abbassa la definizione una volta sola
@@ -406,20 +533,47 @@ export async function start() {
     // --- pugno: legato alla tappa, quindi reversibile
     const aim = sstep(0.35, 1.25, u), back = sstep(0.7, 1.45, u), hit = sstep(1.45, K_HIT, u), after = sstep(2.05, 2.7, u);
     const contact = sstep(K_HIT - 0.1, K_HIT, u) * (1 - sstep(2.05, 2.55, u));   // 1 finche' le nocche premono sul sacco
-    if (prevU < K_HIT && u >= K_HIT) { bag.v += 0.8; shake = 1; hitAge = 0; squash = 1; }
+    if (prevU < K_HIT && u >= K_HIT) { bag.v += 0.8; shake = 1; hitAge = 0; squash = 1; sfx('hit'); }
+    // campana quando si arriva ai ring e al gong
+    if ((prevU < IDX.ring - 0.35 && u >= IDX.ring - 0.35) || (prevU < IDX.gong - 0.3 && u >= IDX.gong - 0.3)) sfx('bell', { n: u > IDX.gong - 1 ? 3 : 2 });
+    // il sacco segue il mouse: passandoci sopra veloce (o cliccandolo) oscilla e suona
+    const mdx = mp.x - mp.px, mdy = mp.y - mp.py; mp.px = mp.x; mp.py = mp.y; bagCool -= dt;
+    if (FXP.track && u < 2.4 && W.Z.bags.visible && mp.x >= 0) {
+      const sp = Math.hypot(mdx, mdy), r = (sp > 2 || mp.down) ? bagRect() : null;
+      if (r && mp.x > r[0] && mp.x < r[2] && mp.y > r[1] && mp.y < r[3]) {
+        if (mp.down) { bag.v += 1.1; squash = 1; shake = 0.35; bagZ.v += (mp.x < (r[0] + r[2]) / 2 ? 1 : -1) * 0.35; sfx('bag', { s: 1 }); bagCool = 0.12; }
+        else if (sp > 6 && bagCool <= 0) { const s = Math.min(1, sp / 60); bagZ.v += Math.sign(mdx || 1) * (0.15 + 0.9 * s) * Math.min(1, Math.abs(mdx) / (sp + 1e-3) + 0.2); bag.v += 0.25 * s * Math.abs(mdy) / (sp + 1e-3) + 0.08 * s; squash = Math.max(squash, 0.35 * s); sfx('bag', { s }); bagCool = 0.18; }
+      }
+    }
+    mp.down = false;
+    bagZ.v += (-22 * bagZ.a - 2.2 * bagZ.v) * dt; bagZ.a += bagZ.v * dt;
     prevU = u;
     bag.v += (-28 * bag.a - 3 * bag.v) * dt; bag.a += bag.v * dt;
     // rotazione positiva = il sacco si allontana dal guantone; finche' c'e' contatto non puo' tornargli addosso
     const push = 0.03 * contact, rot = Math.max(push + bag.a * 0.16, push - 0.05 * (1 - contact));
-    W.bagPivot.rotation.x = rot;
+    W.bagPivot.rotation.x = rot; W.bagPivot.rotation.z = bagZ.a * 0.8;
     squash *= Math.exp(-dt * 7); W.bagPivot.scale.set(1 + 0.04 * squash, 1, 1 - 0.08 * squash);
     const g = W.glove, idle = 1 - aim;
     // il guantone si ferma sulla pelle e la segue mentre il sacco cede (1,45 m = distanza tra perno e punto colpito)
     g.position.set(lerp(0, 0.02, aim), 1.45 + Math.sin(t * 1.1) * 0.012 * idle - 0.03 * aim, lerp(0.3, 0.58, back) - 0.88 * hit * hit + 0.38 * after - (rot - push) * 1.45 * contact);
     // a riposo il guantone sta dritto, di tre quarti, come in una foto di prodotto; poi si abbassa e punta il sacco
     g.rotation.order = 'YXZ';
-    g.rotation.set(lerp(-1.25, 0, aim) + 0.22 * back * (1 - hit), lerp(3.0 + Math.sin(t * 0.5) * 0.16, Math.PI, aim) + GYAW * hit, lerp(0.12, 0, aim) + GROLL * hit);
-    g.scale.setScalar(1.2 * (1 - sstep(2.3, 2.85, u)));              // dopo il colpo il guantone esce di scena
+    const tr = FXP.track ? 1 - sstep(0.15, 1.0, u) : 0;   // ANTEPRIMA: prima del pugno il guantone segue il mouse
+    g.rotation.set(lerp(-1.25, 0, aim) + 0.22 * back * (1 - hit) + tr * ptr.y * 0.55, lerp(3.0 + Math.sin(t * 0.5) * 0.16 * (1 - tr * 0.7), Math.PI, aim) + GYAW * hit - tr * ptr.x * 1.0, lerp(0.12, 0, aim) + GROLL * hit + tr * ptr.x * 0.2);
+    g.position.x += tr * ptr.x * 0.09; g.position.y -= tr * ptr.y * 0.06;
+    const DS = 2.08, DE = 3.3;   // ANTEPRIMA: finestra del dissolvimento (dopo l'impatto) e del volo delle scintille
+    const G = clamp((u - DS) / (DE - DS), 0, 1), dis = FXP.part ? Math.min(1.05, G / DZ_SPLIT * 1.05) : 0;
+    if (FXP.part) { g.scale.setScalar(1.2); g.visible = dis < 1.04; W.dis.value = dis; }
+    const cast = !(dis > 0); if (cast !== gCast) { gCast = cast; g.traverse((o) => { if (o.isMesh) o.castShadow = cast; }); }   // mentre si dissolve il guantone non fa ombra
+    else { g.visible = true; W.dis.value = 0; g.scale.setScalar(1.2 * (1 - sstep(2.3, 2.85, u))); }   // sito di oggi: il guantone si rimpicciolisce
+    if (W.gdust) {
+      const dm = W.gdust.material.uniforms;
+      if (dis < 1.04 && g.scale.x > 0.5) { g.updateMatrixWorld(true); dm.uM.value.copy(g.matrixWorld); partOn = true; }   // le scintille partono da dove sta il guantone
+      W.gdust.visible = partOn && !!FXP.part && G > 0 && G < 1 && W.Z.bags.visible;
+      dm.uG.value = G; dm.uT.value = t; dm.uPtr.value.set(ptr.x, ptr.y); dm.uSize.value = (mobile ? 20 : 24) * renderer.getPixelRatio();
+      if (FXP.part && prevPP < 0.01 && G >= 0.01 && uT > u) sfx('sizzle');
+      prevPP = G;
+    }
     shake *= Math.exp(-dt * 9); hitAge += dt;
     const pa = hitAge / 0.45;
     for (const s of W.puff) { if (pa >= 1) { s.visible = false; continue; } s.visible = true; s.position.set(0, 1.42, -0.4).addScaledVector(s.userData.d, 0.03 + pa * 0.3); const sc = 0.03 + pa * 0.13; s.scale.set(sc, sc, 1); s.material.opacity = (1 - pa) * (1 - pa) * 0.6; }
@@ -427,10 +581,12 @@ export async function start() {
 
     // --- camera
     posC.getPoint(clamp(u / N, 0, 1), P); tgtC.getPoint(clamp(u / N, 0, 1), T);
-    ptr.x += (ptr.tx - ptr.x) * 0.05; ptr.y += (ptr.ty - ptr.y) * 0.05;
+    const pk = 1 - Math.exp(-dt * 4.0); ptr.x += (ptr.tx - ptr.x) * pk; ptr.y += (ptr.ty - ptr.y) * pk;
     const d = P.distanceTo(T);
     tmp.subVectors(P, T).cross(cam.up).normalize();
-    P.addScaledVector(tmp, ptr.x * d * 0.035); P.y -= ptr.y * d * 0.02;
+    const kx = FXP.par ? 0.17 : 0.035, ky = FXP.par ? 0.09 : 0.02;   // ANTEPRIMA: sito di oggi 0.035 / 0.02
+    P.addScaledVector(tmp, ptr.x * d * kx); P.y -= ptr.y * d * ky;
+    if (FXP.par) { T.addScaledVector(tmp, -ptr.x * d * 0.035); T.y += ptr.y * d * 0.02; }
     P.x += Math.sin(t * 0.31) * d * 0.006; P.y += Math.sin(t * 0.23 + 1) * d * 0.004;
     if (shake > 0.01) { P.x += Math.sin(t * 90) * 0.014 * shake; P.y += Math.cos(t * 70) * 0.012 * shake; P.addScaledVector(tmp.subVectors(T, P).normalize(), 0.06 * shake); }
     cam.position.copy(P); cam.lookAt(T);
