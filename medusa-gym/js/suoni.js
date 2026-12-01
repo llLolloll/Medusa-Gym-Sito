@@ -48,6 +48,10 @@
     var s = noise(white, t, 0.03), hp = filt('highpass', 3000), gs = g(); env(gs, t, 0.001, amp * 0.5, 0.02); s.connect(hp).connect(gs).connect(master);
   }
 
+  // velocita' di scroll: se si scorre veloce il soffio delle sezioni si abbassa (non diventa un rumore continuo)
+  var lastSY = window.scrollY, lastST = performance.now(), sv = 0;
+  addEventListener('scroll', function () { var n = performance.now(), dy = Math.abs(window.scrollY - lastSY), dt = Math.max(16, n - lastST); sv = sv * 0.6 + (dy / dt) * 0.4; lastSY = window.scrollY; lastST = n; }, { passive: true });
+  function fastK() { return sv > 3 ? 0.35 : sv > 1.5 ? 0.6 : 1; }
   var S = {
     // CLICK: jab secco sul pao
     jab: function (t) { thud(t, 190, 70, 0.11, 0.42, 0.35); },
@@ -60,14 +64,14 @@
     whoosh: function (t, o) {
       var d = 0.5, s = noise(white, t, d), bp = filt('bandpass', 300, 1.2), gs = g();
       bp.frequency.setValueAtTime(260, t); bp.frequency.exponentialRampToValueAtTime(1900, t + d * 0.8);
-      env(gs, t, d * 0.45, 0.075 * ((o && o.amp) || 1), d * 0.5); s.connect(bp).connect(gs).connect(master);
+      env(gs, t, d * 0.45, 0.075 * ((o && o.amp) || 1) * fastK(), d * 0.5); s.connect(bp).connect(gs).connect(master);
     },
     // il pugno della scena 3D che colpisce il sacco
     hit: function (t) { thud(t, 120, 38, 0.32, 0.9, 0.55); chain(t, 0.035); },
     // il sacco colpito col mouse (s = forza 0..1)
     bag: function (t, o) { var s = Math.max(0.2, Math.min(1, (o && o.s) || 0.5)); thud(t, 105, 42, 0.24, 0.3 + 0.5 * s, 0.4); chain(t, 0.012 + 0.02 * s); },
     // campana del ring (n colpi)
-    bell: function (t, o) { var n = (o && o.n) || 2; for (var i = 0; i < n; i++) bell(t + i * 0.3, 0.09); },
+    bell: function (t, o) { var n = (o && o.n) || 2; for (var i = 0; i < n; i++) bell(t + i * 0.3, 0.07); },
     // PARTICELLE: crepitio elettrico + scintillio che sale
     sizzle: function (t) {
       for (var i = 0; i < 26; i++) {

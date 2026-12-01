@@ -200,7 +200,9 @@ function heroIntro(){
  tl.fromTo($('hol'),{autoAlpha:0,y:16},{autoAlpha:1,y:0,duration:.45},.05);
  if(cta)tl.fromTo(cta,{autoAlpha:0,y:12},{autoAlpha:1,y:0,duration:.35},.3);
  let split=null;const ht=$('ht');
- if(window.SplitText){gsap.set(ht,{autoAlpha:1,y:0});
+ /* su telefono il titolo resta fermo e visibile da subito: e' il contenuto principale (LCP), animarlo lo faceva "arrivare" dopo 7-8 s sui telefoni lenti */
+ if(matchMedia('(max-width: 900px)').matches)gsap.set(ht,{autoAlpha:1,y:0});
+ else if(window.SplitText){gsap.set(ht,{autoAlpha:1,y:0});
   split=SplitText.create(ht,{type:'chars',mask:'chars'});
   tl.from(split.chars,{yPercent:118,duration:.6,stagger:.025,ease:'expo.out'},.1);
  }else tl.fromTo(ht,{autoAlpha:0,y:16},{autoAlpha:1,y:0,duration:.7},.25);

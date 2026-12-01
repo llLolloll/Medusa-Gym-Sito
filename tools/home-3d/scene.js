@@ -190,9 +190,9 @@ function gloveDust(glove, N) {
         float born = n * ${DZ_SPLIT.toFixed(2)} / 1.05;               // quando la soglia del guantone passa di qui, nasce la scintilla
         float q = clamp((uG - born) / (1.0 - ${DZ_SPLIT.toFixed(2)} + 0.02), 0.0, 1.0);
         vec4 w = uM * vec4(position, 1.0);
-        vec3 drift = vec3(2.4, 0.7, -0.5) * q * q;
+        vec3 drift = vec3(2.4, 0.25, -0.5) * q * q;
         vec3 wob = vec3(sin(uT * 1.7 + aS * 41.0), cos(uT * 1.3 + aS * 29.0), sin(uT * 1.1 + aS * 17.0)) * 0.06 * q;
-        w.xyz += aR * (0.12 * q + 0.7 * q * q) + vec3(0.0, 0.18, 0.0) * q + drift + wob + vec3(uPtr.x * 0.6, -uPtr.y * 0.4, 0.0) * q * q;
+        w.xyz += aR * vec3(1.0, 0.55, 1.0) * (0.12 * q + 0.7 * q * q) + vec3(0.0, 0.06, 0.0) * q + drift + wob + vec3(uPtr.x * 0.6, -uPtr.y * 0.4, 0.0) * q * q;
         vec4 mv = viewMatrix * w;
         gl_Position = projectionMatrix * mv;
         gl_PointSize = uSize * (1.15 - 0.6 * q) * (0.55 + aS * 0.9) / -mv.z;
@@ -259,7 +259,7 @@ async function buildWorld(scene, lod, mobile, M = {}) {
     mkGlove = (dx) => { const g = glove0.clone(); if (!dx) g.scale.x = -1; return g; };
   }
   W.glove = new THREE.Group(); W.glove.add(mkGlove(true)); W.glove.scale.setScalar(1.2); Z.bags.add(W.glove);
-  W.dis = { value: 0 }; makeDissolve(W.glove, W.dis); W.gdust = gloveDust(W.glove, mobile ? 4000 : 12000); Z.bags.add(W.gdust);
+  W.dis = { value: 0 }; makeDissolve(W.glove, W.dis);
   // sbuffo all'impatto
   const puffT = softTex([[0, 'rgba(230,235,228,.55)'], [0.5, 'rgba(200,210,198,.18)'], [1, 'rgba(200,210,198,0)']], 64);
   W.puff = Array.from({ length: mobile ? 6 : 10 }, (_, i) => { const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: puffT, transparent: true, opacity: 0, depthWrite: false, })); const a = i * 2.399; s.userData.d = new THREE.Vector3(Math.cos(a) * 0.9, Math.sin(a) * 0.9 + 0.15, 0.25 + (i % 3) * 0.2); s.visible = false; Z.bags.add(s); return s; });
@@ -268,6 +268,9 @@ async function buildWorld(scene, lod, mobile, M = {}) {
   // Da qui in giu' i pezzi che non si vedono all'apertura finiscono in coda (later): si costruiscono uno alla volta,
   // nei momenti liberi, quando la scena e' gia' comparsa. Ogni pezzo restituisce la zona da preparare per la scheda grafica.
   const later = []; W.later = later;
+  // scintille del dissolvimento: si preparano nei momenti liberi (non nel blocco subito dopo il primo gesto); visibili un attimo solo per compilare lo shader
+  later.unshift(() => { W.gdust = gloveDust(W.glove, mobile ? 4000 : 12000); Z.bags.add(W.gdust); W.gdust.visible = true; return W.gdust; });
+  later.splice(1, 0, () => { W.gdustReady = true; return null; });   // da qui in poi la visibilita' la decide il ciclo
   // i tre ring
   later.push(() => {
     const ring0 = A.ring(THREE, { lod, model: M.ring });
@@ -375,9 +378,7 @@ export async function start() {
       bloom = new UnrealBloomPass(new THREE.Vector2(256, 256), 0.4, 0.5, 1.6); composer.addPass(bloom);
       composer.addPass(new OutputPass());
     }
-    if (W.gdust) W.gdust.visible = true;   // anche lo shader delle scintille si prepara ora, non al momento del pugno
     await comp(scene);   // prepara subito i materiali di quello che si vede all'apertura: niente scatto al primo fotogramma
-    if (W.gdust) W.gdust.visible = false;
   } catch (e) { console.error(e); try { renderer.dispose(); renderer.forceContextLoss(); } catch (e2) {} return; }
 
   document.body.appendChild(canvas);
@@ -443,9 +444,10 @@ export async function start() {
   if (matchMedia('(hover: none)').matches && 'DeviceOrientationEvent' in window) {
     let base = null;
     const onOri = (e) => {
+      if (dead) { removeEventListener('deviceorientation', onOri); return; }   // scena spenta: niente piu' ascolto
       if (e.beta == null || e.gamma == null) return;
       if (!base) base = { b: e.beta, g: e.gamma };
-      let gx = e.gamma - base.g, by = e.beta - base.b;
+      let gx = clamp(e.gamma - base.g, -30, 30), by = clamp(e.beta - base.b, -30, 30);
       const ang = (screen.orientation && screen.orientation.angle) || window.orientation || 0;
       if (ang === 90) { const t0 = gx; gx = by; by = -t0; } else if (ang === -90 || ang === 270) { const t0 = gx; gx = -by; by = t0; }
       base.b += (e.beta - base.b) * 0.004; base.g += (e.gamma - base.g) * 0.004;   // il "centro" segue piano come tieni il telefono
@@ -457,7 +459,7 @@ export async function start() {
   }
   const sfx = (n, o) => { if (window.MSFX && (n === 'bag' || still < 0.3)) window.MSFX.play(n, o); };   // i suoni della scena solo mentre si scorre davvero
   const bagZ = { a: 0, v: 0 }, bagBox = new THREE.Box3(), corner = new THREE.Vector3(), mp = { x: -1, y: -1, px: -1, py: -1, vx: 0, vy: 0, down: false, t: 0 };
-  let bagCool = 0, partOn = false, gCast = true;
+  let bagCool = 0, partOn = false, gCast = true, overBag = false;
   addEventListener('pointermove', (e) => { mp.x = e.clientX; mp.y = e.clientY; }, { passive: true });
   addEventListener('pointerdown', (e) => {
     if (e.target.closest && e.target.closest('a,button,input,select,textarea,label,summary,[role="button"],#fxp')) return;
@@ -540,11 +542,14 @@ export async function start() {
     const mdx = mp.x - mp.px, mdy = mp.y - mp.py; mp.px = mp.x; mp.py = mp.y; bagCool -= dt;
     if (FXP.track && u < 2.4 && W.Z.bags.visible && mp.x >= 0) {
       const sp = Math.hypot(mdx, mdy), r = (sp > 2 || mp.down) ? bagRect() : null;
-      if (r && mp.x > r[0] && mp.x < r[2] && mp.y > r[1] && mp.y < r[3]) {
+      const over = !!(r && mp.x > r[0] && mp.x < r[2] && mp.y > r[1] && mp.y < r[3]);
+      if (r && over !== overBag) { overBag = over; root.classList.toggle('fx-bag', over); }   // manina sopra il sacco
+      if (over) {
         if (mp.down) { bag.v += 1.1; squash = 1; shake = 0.35; bagZ.v += (mp.x < (r[0] + r[2]) / 2 ? 1 : -1) * 0.35; sfx('bag', { s: 1 }); bagCool = 0.12; }
         else if (sp > 6 && bagCool <= 0) { const s = Math.min(1, sp / 60); bagZ.v += Math.sign(mdx || 1) * (0.15 + 0.9 * s) * Math.min(1, Math.abs(mdx) / (sp + 1e-3) + 0.2); bag.v += 0.25 * s * Math.abs(mdy) / (sp + 1e-3) + 0.08 * s; squash = Math.max(squash, 0.35 * s); sfx('bag', { s }); bagCool = 0.18; }
       }
     }
+    if (overBag && !(FXP.track && u < 2.4 && W.Z.bags.visible)) { overBag = false; root.classList.remove('fx-bag'); }
     mp.down = false;
     bagZ.v += (-22 * bagZ.a - 2.2 * bagZ.v) * dt; bagZ.a += bagZ.v * dt;
     prevU = u;
@@ -569,7 +574,7 @@ export async function start() {
     if (W.gdust) {
       const dm = W.gdust.material.uniforms;
       if (dis < 1.04 && g.scale.x > 0.5) { g.updateMatrixWorld(true); dm.uM.value.copy(g.matrixWorld); partOn = true; }   // le scintille partono da dove sta il guantone
-      W.gdust.visible = partOn && !!FXP.part && G > 0 && G < 1 && W.Z.bags.visible;
+      if (W.gdustReady) W.gdust.visible = partOn && !!FXP.part && G > 0 && G < 1 && W.Z.bags.visible;
       dm.uG.value = G; dm.uT.value = t; dm.uPtr.value.set(ptr.x, ptr.y); dm.uSize.value = (mobile ? 20 : 24) * renderer.getPixelRatio();
       if (FXP.part && prevPP < 0.01 && G >= 0.01 && uT > u) sfx('sizzle');
       prevPP = G;
