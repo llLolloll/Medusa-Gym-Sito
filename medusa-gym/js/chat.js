@@ -412,8 +412,8 @@
     '#mg-panel{position:fixed;right:1.5rem;bottom:1.5rem;z-index:9990;width:384px;max-width:calc(100vw - 2rem);height:min(640px,calc(100vh - 3rem));display:none;flex-direction:column;background:var(--mg-bg);border:1px solid var(--mg-bd);border-radius:28px;overflow:hidden;box-shadow:0 24px 64px rgba(0,0,0,.7),0 0 0 1px rgba(57,255,20,.12)}' +
     '#mg-chat.mg-open #mg-panel{display:flex;animation:mgIn .25s ease-out}' +
     '#mg-chat.mg-open #mg-launch{display:none}' +
-    /* computer, home: la chat va in basso a sinistra, i bottoni Prova e WhatsApp restano a destra (niente pila di tre) */
-    '@media(min-width:901px){#mg-chat:not(.mg-solo) #mg-launch{left:1.5rem;right:auto;bottom:1.5rem}}' +
+    /* computer, home: la chat va in basso a sinistra, sopra il pallino dei cookie e il bottone dei suoni, i bottoni Prova e WhatsApp restano a destra (niente pila di tre) */
+    '@media(min-width:901px){#mg-chat:not(.mg-solo) #mg-launch{left:1.5rem;right:auto;bottom:4.75rem}}' +
     /* telefono: la chat entra nella barra fissa in basso, cosi' non copre piu' i testi */
     '@media(max-width:900px){#mg-chat.mg-inbar #mg-launch{display:none}}' +
     '.mg-barbtn{flex:none!important;width:48px;min-width:48px;height:auto;min-height:44px;padding:0!important;display:inline-flex;align-items:center;justify-content:center;border:1px solid rgba(57,255,20,.4);border-radius:999px;background:#141414;color:#F2F2F2;cursor:pointer}' +
