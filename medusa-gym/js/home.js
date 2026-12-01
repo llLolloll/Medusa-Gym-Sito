@@ -36,7 +36,7 @@ if(HAS_GSAP&&'oncontentvisibilityautostatechange' in document.documentElement){l
 function tick(f=1200,d=.04,v=.05){window.MSFX&&MSFX.play('tick',{f:f,d:d,v:v})}
 const sBtn=document.getElementById('soundToggle');
 const SND_ON='<svg class="" aria-hidden="true"><use href="#i-son"></use></svg>',SND_OFF='<svg class="" aria-hidden="true"><use href="#i-soff"></use></svg>';
-function sPaint(on){sBtn.innerHTML=on?SND_ON:SND_OFF;sBtn.classList.toggle('on',on);sBtn.setAttribute('aria-label',on?'Spegni i suoni':'Accendi i suoni');sBtn.setAttribute('aria-pressed',on?'true':'false')}
+function sPaint(on){sBtn.innerHTML=on?SND_ON:SND_OFF+'<span class="st-l">Accendi la palestra</span>';sBtn.classList.toggle('on',on);sBtn.setAttribute('aria-label',on?'Spegni i suoni':'Accendi i suoni');sBtn.setAttribute('aria-pressed',on?'true':'false')}
 sBtn.addEventListener('click',()=>{window.MSFX&&MSFX.set(!MSFX.isOn())});
 window.MSFX&&MSFX.onChange(sPaint);
 
@@ -57,7 +57,7 @@ for(let i=0;i<28;i++){const p=document.createElement('div');p.className='part';p
 if(!HAS_GSAP){addEventListener('scroll',()=>{const y=scrollY;
  document.getElementById('nb').classList.toggle('on',y>80);
  document.getElementById('sticky').classList.toggle('show',y>500);
- document.getElementById('soundToggle').classList.toggle('show',y>500);
+ 
  document.querySelectorAll('.ab-img img').forEach(im=>{const r=im.closest('section').getBoundingClientRect();if(r.top<innerHeight&&r.bottom>0)im.style.transform='scale(1.06) translateY('+(r.top/innerHeight*-12)+'px)'});
 },{passive:true});}
 
@@ -217,7 +217,7 @@ if(HAS_GSAP){
 
  /* Stato UI legato allo scroll (sostituisce il listener 'scroll') */
  ScrollTrigger.create({start:80,end:'max',onToggle:s=>nb.classList.toggle('on',s.isActive)});
- ScrollTrigger.create({start:500,end:'max',onToggle:s=>{sticky.classList.toggle('show',s.isActive);sBtn.classList.toggle('show',s.isActive)}});
+ ScrollTrigger.create({start:500,end:'max',onToggle:s=>{sticky.classList.toggle('show',s.isActive)}});
 
  if(!RM){
   /* Hero: uscendo, il contenuto si allontana e la sala resta sotto (profondità) */

@@ -583,7 +583,6 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
  .tr{font-size:.75rem}
  .sn{font-size:3.4rem}
  .stat{padding:2.5rem 1rem}
- .sound-toggle{display:none!important}
  .sticky-cta{left:0;right:0;bottom:0;flex-direction:row;gap:0;align-items:stretch;background:rgba(8,8,8,.96);backdrop-filter:blur(16px);border-top:1px solid rgba(57,255,20,.25);padding:.6rem .75rem calc(.6rem + env(safe-area-inset-bottom));gap:.6rem;transform:translateY(110%);transition:transform .35s}
  .sticky-cta.show{transform:translateY(0)}
  .sticky-cta.hide-c{transform:translateY(120%)!important;pointer-events:none}
@@ -1597,7 +1596,7 @@ html.fx-on.fx-m #home .hov{background:radial-gradient(ellipse at center,rgba(8,8
   </a>
 </div>
 
-<button class="sound-toggle" id="soundToggle" aria-label="Attiva audio"><svg class="" aria-hidden="true"><use href="#i-soff"></use></svg></button>
+<button class="sound-toggle show" id="soundToggle" type="button" aria-label="Accendi i suoni" aria-pressed="false"><svg class="" aria-hidden="true"><use href="#i-soff"></use></svg><span class="st-l">Accendi la palestra</span></button>
 
 
 <div class="lbox" id="lbox" role="dialog" aria-modal="true" aria-label="Galleria fotografica">
@@ -1628,7 +1627,17 @@ html.fx-on.fx-m #home .hov{background:radial-gradient(ellipse at center,rgba(8,8
 <script src="js/gsap.min.js" defer></script>
 <script src="js/ScrollTrigger.min.js" defer></script>
 <script src="js/SplitText.min.js" defer></script>
-<style>html.fx-bag,html.fx-bag body{cursor:pointer}</style>
+<style>html.fx-bag,html.fx-bag body{cursor:pointer}
+/* bottone dei suoni: "Accendi la palestra" con contorno verde che pulsa piano, sempre visibile (anche su telefono); acceso diventa un pallino */
+.sound-toggle,.sound-toggle.show{opacity:1;transform:none;pointer-events:auto;width:auto;height:42px;padding:0 1.05rem 0 .85rem;gap:.55rem;border-radius:999px;border:1.5px solid rgba(57,255,20,.75);background:rgba(8,10,8,.88);color:#f2f7f0;font-family:var(--fh);font-size:1.05rem;letter-spacing:.07em;line-height:1;white-space:nowrap;animation:stPulse 2.6s ease-in-out infinite}
+.sound-toggle svg{color:var(--g);flex:none}
+.sound-toggle:hover{opacity:1;color:#fff;background:rgba(57,255,20,.14);border-color:var(--g)}
+.sound-toggle.on{width:42px;padding:0;justify-content:center;animation:none;border-color:rgba(57,255,20,.5);box-shadow:0 0 14px rgba(57,255,20,.25)}
+.sound-toggle.on .st-l{display:none}
+@keyframes stPulse{0%,100%{box-shadow:0 0 0 0 rgba(57,255,20,.45),0 0 12px rgba(57,255,20,.18)}50%{box-shadow:0 0 0 7px rgba(57,255,20,0),0 0 26px rgba(57,255,20,.45)}}
+@media(prefers-reduced-motion:reduce){.sound-toggle{animation:none}}
+@media(max-width:900px){.sound-toggle,.sound-toggle.show{left:54px;bottom:calc(84px + env(safe-area-inset-bottom));height:38px;font-size:.95rem;padding:0 .9rem 0 .75rem}.sound-toggle.on{width:38px;padding:0}}
+</style>
 <script>/* foto delle schede corsi: si scaricano solo quando la sezione si avvicina (prima partivano tutte all'apertura, circa 350 KB) */
 (function(){var L=document.querySelectorAll('.cbg[data-bg]');function put(e){e.style.backgroundImage='url('+e.getAttribute('data-bg')+')';e.removeAttribute('data-bg')}
 if(!('IntersectionObserver' in window)){L.forEach(put);return}
@@ -1636,7 +1645,7 @@ var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isInt
 var t=document.getElementById('ctrk');if(t)io.observe(t);else L.forEach(put)})();</script>
 
 <script src="js/suoni.js?v=3" defer></script>
-<script src="js/home.js?v=7" defer></script>
+<script src="js/home.js?v=8" defer></script>
 <script src="/js/orari-filtri.js?v=2" defer></script>
 <script src="/js/palinsesto.js?v=2" defer></script>
 <script src="/js/prova.js?v=5" defer></script>
