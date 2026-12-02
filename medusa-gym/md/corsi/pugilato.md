@@ -1,4 +1,4 @@
-# Pugilato a Roma Cinecittà | Corso di boxe | Medusa Gym
+# Boxe a Roma Cinecittà | Corso di pugilato | Medusa Gym
 
 > Pugilato a Roma Cinecittà con tecnico FPI: lezioni per tutti i livelli, mattina, pranzo, sera e sabato. Boxe amatoriale o agonistica. Prova gratuita.
 

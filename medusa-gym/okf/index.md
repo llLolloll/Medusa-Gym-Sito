@@ -25,7 +25,7 @@ Palestra di Via Quinto Sertorio 24, 00174 Roma (Cinecittà), gestita dall'A.S.D.
 - [Corsi di kickboxing, boxe e fitness a Roma Cinecittà | Medusa Gym](corsi/index.md): Tutti i corsi di Medusa Gym a Roma Cinecittà: kickboxing, pugilato, autodifesa, kids 9-14, functional, calisthenics, sala pesi, posturale e Active Senior. Prova gratuita.
 - [Kickboxing per bambini e ragazzi 9-14 anni a Roma Cinecittà | Medusa Gym](corsi/kickboxing-ragazzi.md): Kickboxing per ragazzi dai 9 ai 14 anni a Roma Cinecittà con Marika Pagliaroli: senza contatto, cinture e gradi. Martedì e giovedì 17.30. Prova gratuita.
 - [Scuola di kickboxing a Roma Cinecittà | Medusa Gym](corsi/kickboxing.md): Scuola di kickboxing a Roma Cinecittà dai 14 anni: full contact, low kick, K-1 e kick light, sparring facoltativo e Team Last Round. Prova gratuita.
-- [Pugilato a Roma Cinecittà | Corso di boxe | Medusa Gym](corsi/pugilato.md): Pugilato a Roma Cinecittà con tecnico FPI: lezioni per tutti i livelli, mattina, pranzo, sera e sabato. Boxe amatoriale o agonistica. Prova gratuita.
+- [Boxe a Roma Cinecittà | Corso di pugilato | Medusa Gym](corsi/pugilato.md): Pugilato a Roma Cinecittà con tecnico FPI: lezioni per tutti i livelli, mattina, pranzo, sera e sabato. Boxe amatoriale o agonistica. Prova gratuita.
 - [Sala pesi a Roma Cinecittà | Scheda gratuita | Medusa Gym](corsi/sala-pesi.md): Sala pesi a Roma Cinecittà, lun-ven 8-22 e sabato 9-17: macchine, bilancieri, rack e scheda personalizzata gratuita. Prima prova gratuita.
 
 ## Zone e come arrivare
