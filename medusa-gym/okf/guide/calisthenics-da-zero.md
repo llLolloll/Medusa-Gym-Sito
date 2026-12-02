@@ -4,7 +4,7 @@ title: "Calisthenics da zero: come iniziare | Medusa Gym"
 description: "Calisthenics da zero: come iniziare senza saper fare una trazione, progressioni, quante volte allenarsi ed errori da evitare. Gruppo base a Roma Cinecittà."
 resource: "https://www.medusagym.it/guide/calisthenics-da-zero.html"
 tags: ["guida", "calisthenics-da-zero"]
-timestamp: "2026-11-12"
+timestamp: "2026-12-02"
 ---
 # Calisthenics da zero: come iniziare | Medusa Gym
 

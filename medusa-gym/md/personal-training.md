@@ -1,6 +1,6 @@
 # Personal Training a Roma Cinecittà | Medusa Gym
 
-> Personal training a Roma Cinecittà con istruttori qualificati: scheda gratuita in sala pesi e soluzioni PT su richiesta. Chiedi in segreteria, prima lezione gratuita.
+> Personal training a Roma Cinecittà con istruttori qualificati: scheda gratuita in sala pesi e PT su richiesta. Chiedi in segreteria, prima lezione gratuita.
 
 Fonte: https://www.medusagym.it/personal-training.html
 

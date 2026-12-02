@@ -1,6 +1,6 @@
-# Giuseppe Rogandelli | Campione italiano WAKO PRO | Medusa Gym Roma
+# Giuseppe Rogandelli | Campione italiano WAKO PRO | Medusa Gym
 
-> Giuseppe Rogandelli, campione italiano WAKO PRO Full Contact (2025), due volte campione italiano di Muay Thai e azzurro ai Mondiali IFMA di Bangkok. Team Last Round, Medusa Gym Roma.
+> Giuseppe Rogandelli, campione italiano WAKO PRO Full Contact 2025, due volte campione italiano di Muay Thai e azzurro ai Mondiali IFMA. Team Last Round.
 
 Fonte: https://www.medusagym.it/giuseppe-rogandelli.html
 

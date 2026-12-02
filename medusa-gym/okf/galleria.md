@@ -4,7 +4,7 @@ title: "Galleria foto della palestra a Roma Cinecittà | Medusa Gym"
 description: "Le foto vere di Medusa Gym a Roma Cinecittà: kickboxing, pugilato, functional, calisthenics, sala pesi, spogliatoi e reception."
 resource: "https://www.medusagym.it/galleria.html"
 tags: ["galleria"]
-timestamp: "2026-11-08"
+timestamp: "2026-12-02"
 ---
 # Galleria foto della palestra a Roma Cinecittà | Medusa Gym
 

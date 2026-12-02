@@ -4,7 +4,7 @@ title: "Guide su kickboxing, pugilato e fitness | Medusa Gym Roma"
 description: "Le guide di Medusa Gym, Roma Cinecittà: kickboxing o pugilato, a che età iniziare, cosa portare alla prima lezione, kickboxing per dimagrire, postura."
 resource: "https://www.medusagym.it/guide/"
 tags: ["guide"]
-timestamp: "2026-11-12"
+timestamp: "2026-12-02"
 ---
 # Guide su kickboxing, pugilato e fitness | Medusa Gym Roma
 
@@ -81,7 +81,11 @@ Non fai ancora una trazione? Progressioni, frequenza ed errori da evitare.](http
 
 ### Pugilato dopo i 40 anni: si può iniziare?
 
-Da zero, senza obbligo di contatto: certificato, cosa aspettarsi e orari comodi.](https://www.medusagym.it/guide/pugilato-dopo-i-40-anni.html) [- Tutte le risposte
+Da zero, senza obbligo di contatto: certificato, cosa aspettarsi e orari comodi.](https://www.medusagym.it/guide/pugilato-dopo-i-40-anni.html) [- Fight
+
+### Differenza tra kickboxing e muay thai
+
+Gomitate, ginocchiate, clinch: cosa cambia davvero e da dove partire.](https://www.medusagym.it/guide/kickboxing-o-muay-thai.html) [- Tutte le risposte
 
 ### Domande frequenti
 

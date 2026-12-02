@@ -4,7 +4,7 @@ title: "Palestra Appio Claudio e Quadraro: kickboxing e pesi | Medusa Gym"
 description: "Palestra ad Appio Claudio, nel quadrante di Cinecittà, vicino a Quadraro, Tuscolano e Appio Latino. Sala pesi, kickboxing, functional. Prima lezione gratuita."
 resource: "https://www.medusagym.it/palestra-quadraro-appio-claudio.html"
 tags: ["zona", "come-arrivare", "palestra-quadraro-appio-claudio"]
-timestamp: "2026-11-23"
+timestamp: "2026-12-02"
 ---
 # Palestra Appio Claudio e Quadraro: kickboxing e pesi | Medusa Gym
 

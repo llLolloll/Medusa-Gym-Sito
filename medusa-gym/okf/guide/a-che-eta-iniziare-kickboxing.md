@@ -1,14 +1,14 @@
 ---
 type: Guide
-title: "Kickboxing: da che età si può iniziare? Dai 9 anni | Medusa Gym"
-description: "Si può iniziare dai 9 anni con il corso Kids senza contatto, dai 14 con gli adulti, e non c'è un'età massima. Cosa cambia a ogni età, a Roma Cinecittà."
+title: "Kickboxing: a che età iniziare? Bambini, adulti e over 50"
+description: "Kick boxing per bambini dai 9 anni senza contatto, adulti dai 14. E a 30, 40, 50 anni o dopo i 55? Cosa cambia a ogni età e come si comincia, a Roma."
 resource: "https://www.medusagym.it/guide/a-che-eta-iniziare-kickboxing.html"
 tags: ["guida", "a-che-eta-iniziare-kickboxing"]
-timestamp: "2026-11-08"
+timestamp: "2026-12-02"
 ---
-# Kickboxing: da che età si può iniziare? Dai 9 anni | Medusa Gym
+# Kickboxing: a che età iniziare? Bambini, adulti e over 50
 
-> Si può iniziare dai 9 anni con il corso Kids senza contatto, dai 14 con gli adulti, e non c'è un'età massima. Cosa cambia a ogni età, a Roma Cinecittà.
+> Kick boxing per bambini dai 9 anni senza contatto, adulti dai 14. E a 30, 40, 50 anni o dopo i 55? Cosa cambia a ogni età e come si comincia, a Roma.
 
 Fonte: https://www.medusagym.it/guide/a-che-eta-iniziare-kickboxing.html
 

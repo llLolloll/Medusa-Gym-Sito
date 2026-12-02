@@ -4,7 +4,7 @@ title: "Abbonamenti ONE, OPEN e FAMILY | Medusa Gym Roma"
 description: "Abbonamenti Medusa Gym a Roma Cinecittà: ONE per una disciplina, OPEN per tutto, FAMILY da 2 a 4 persone a prezzo unico. Prima lezione gratuita."
 resource: "https://www.medusagym.it/abbonamenti.html"
 tags: ["abbonamenti"]
-timestamp: "2026-11-23"
+timestamp: "2026-12-02"
 ---
 # Abbonamenti ONE, OPEN e FAMILY | Medusa Gym Roma
 

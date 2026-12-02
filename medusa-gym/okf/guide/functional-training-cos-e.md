@@ -1,14 +1,14 @@
 ---
 type: Guide
-title: "Functional training: cos'è, benefici e per chi è | Medusa Gym"
-description: "Functional training: cos'è, come si svolge una lezione, benefici, differenze con la sala pesi e per chi è adatto. Orari e prova gratuita a Roma Cinecittà."
+title: "Functional training: cos'è e perché va bene anche da zero"
+description: "Cos'è il functional training spiegato semplice: com'è fatta una lezione, a cosa serve, che differenza c'è con la sala pesi e se puoi farlo anche fuori forma."
 resource: "https://www.medusagym.it/guide/functional-training-cos-e.html"
 tags: ["guida", "functional-training-cos-e"]
-timestamp: "2026-11-08"
+timestamp: "2026-12-02"
 ---
-# Functional training: cos'è, benefici e per chi è | Medusa Gym
+# Functional training: cos'è e perché va bene anche da zero
 
-> Functional training: cos'è, come si svolge una lezione, benefici, differenze con la sala pesi e per chi è adatto. Orari e prova gratuita a Roma Cinecittà.
+> Cos'è il functional training spiegato semplice: com'è fatta una lezione, a cosa serve, che differenza c'è con la sala pesi e se puoi farlo anche fuori forma.
 
 Fonte: https://www.medusagym.it/guide/functional-training-cos-e.html
 
@@ -61,14 +61,14 @@ Con la formula OPEN li hai entrambi, insieme a tutte le altre discipline: trovi 
 
 Per chi riparte da zero, per chi vuole rimettersi in forma con allenamenti vari, per chi fa sport da combattimento e vuole più fiato e più forza, e per chi ha poco tempo. Se hai più di 55 anni e cerchi qualcosa di più dolce, guarda il corso [Active Senior](https://www.medusagym.it/guide/ginnastica-dolce-over-60-roma.html), sempre con Donatella.
 
-## Il functional a Medusa Gym
+## Functional training a Roma Cinecittà da Medusa Gym
 
 Le lezioni sono guidate da [Donatella Vecchioni](https://www.medusagym.it/donatella-vecchioni.html), in gruppi da **massimo 15 persone**, per tutti i livelli. Gli orari:
 
 - Lunedì e venerdì: 19.15-20.15
 - Martedì e giovedì: 13.30-14.30 e 19.15-20.45
 
-Siamo in Via Quinto Sertorio 24, ad Appio Claudio, quadrante di Cinecittà, comodi da Tuscolano, Quadraro e Don Bosco. Porta scarpe da ginnastica, asciugamano e acqua: l’attrezzatura è tutta in sala. Tutti i dettagli sono nella pagina [functional training](https://www.medusagym.it/corsi/functional-training.html).
+Siamo in Via Quinto Sertorio 24, ad Appio Claudio, quadrante di Cinecittà, comodi da Tuscolano, Quadraro e Don Bosco. Porta scarpe da ginnastica, asciugamano e acqua: l’attrezzatura è tutta in sala. Tutti i dettagli sono nella pagina del corso di [functional training a Roma Cinecittà](https://www.medusagym.it/corsi/functional-training.html).
 
 Se hai una patologia, un infortunio o segui una terapia, parlane con il tuo medico prima di iniziare. Per iscriverti serve il [certificato medico non agonistico](https://www.medusagym.it/guide/certificato-medico-palestra.html).
 

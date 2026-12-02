@@ -4,7 +4,7 @@ title: "Pugilato dopo i 40 anni: si può iniziare? | Medusa Gym"
 description: "Pugilato dopo i 40 anni: si può iniziare da zero? Contatto, certificato medico, cosa aspettarsi e orari anche alle 8.30 e in pausa pranzo, a Roma Cinecittà."
 resource: "https://www.medusagym.it/guide/pugilato-dopo-i-40-anni.html"
 tags: ["guida", "pugilato-dopo-i-40-anni"]
-timestamp: "2026-11-12"
+timestamp: "2026-12-02"
 ---
 # Pugilato dopo i 40 anni: si può iniziare? | Medusa Gym
 

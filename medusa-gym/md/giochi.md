@@ -1,6 +1,6 @@
 # I giochi di Medusa Gym | Sfida il sacco, WOD lampo, Tienilo
 
-> Tre giochi da fare dal telefono: Sfida il sacco (kickboxing e pugilato), WOD lampo (functional training) e Tienilo (calisthenics). Fai il tuo record e sfida i tuoi amici. Medusa Gym, Roma Cinecittà.
+> Tre giochi dal telefono: Sfida il sacco (kickboxing e pugilato), WOD lampo (functional) e Tienilo (calisthenics). Fai il record e sfida gli amici.
 
 Fonte: https://www.medusagym.it/giochi.html
 

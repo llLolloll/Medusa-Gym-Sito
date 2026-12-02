@@ -4,7 +4,7 @@ title: "Certificato medico in palestra: serve davvero? | Medusa Gym"
 description: "Per iscriverti a Medusa Gym serve il certificato non agonistico, per le gare quello agonistico. Quando serve, chi lo rilascia e quanto dura."
 resource: "https://www.medusagym.it/guide/certificato-medico-palestra.html"
 tags: ["guida", "certificato-medico-palestra"]
-timestamp: "2026-11-08"
+timestamp: "2026-12-02"
 ---
 # Certificato medico in palestra: serve davvero? | Medusa Gym
 

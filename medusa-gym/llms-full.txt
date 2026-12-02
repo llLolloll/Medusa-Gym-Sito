@@ -62,6 +62,7 @@
 
 ## Guide
 - [Kickboxing o pugilato](https://www.medusagym.it/guide/kickboxing-o-pugilato.html): differenze e come scegliere
+- [Kickboxing o muay thai](https://www.medusagym.it/guide/kickboxing-o-muay-thai.html): differenze (gomitate, clinch, K-1); a Medusa Gym si insegna kickboxing, niente corso di muay thai
 - [A che età iniziare kickboxing](https://www.medusagym.it/guide/a-che-eta-iniziare-kickboxing.html): dai 9 anni (Kids, senza contatto), dai 14 con gli adulti
 - [Prima lezione: cosa portare](https://www.medusagym.it/guide/prima-lezione-cosa-portare.html): lista corso per corso
 - [La kickboxing fa dimagrire?](https://www.medusagym.it/guide/kickboxing-fa-dimagrire.html): cosa può fare e cosa serve oltre
@@ -383,8 +384,6 @@ Verticale, L-sit, bandiera e planche: inclina il telefono (o usa le frecce) e no
 
 Gioca →](https://www.medusagym.it/tienilo.html)
 
-In breve
-
 ## Medusa in 30 secondi
 
 Tutto quello che serve sapere prima di venire a trovarci.
@@ -432,7 +431,13 @@ Domande Frequenti
 
 ## Tutto quello che vuoi sapere
 
-Certo. Una prova è gratuita e senza impegno: vieni in palestra, allenati con uno dei nostri istruttori e capisci se Medusa Gym fa per te. Compila il form della sezione "Prova Gratuita" e ti contattiamo entro 24 ore per fissare il giorno.Sì, per iscriverti serve il certificato medico: per allenarti quello non agonistico, per le gare quello medico-sportivo agonistico. [Come funziona il certificato medico](https://www.medusagym.it/guide/certificato-medico-palestra.html). Ti aiutiamo a capire quale ti serve durante l'iscrizione.Sì. Offriamo formule di pagamento rateizzabili tramite servizi di rateizzazione esterni come AlmaPay, così puoi distribuire la spesa nel tempo senza rinunciare al percorso che ti serve. Parla con i nostri consulenti in segreteria: troveranno insieme a te la soluzione su misura.Per le prime lezioni mettiamo a disposizione tutto noi. Quando decidi di proseguire con i corsi di combattimento ([kickboxing](https://www.medusagym.it/corsi/kickboxing.html), [pugilato](https://www.medusagym.it/corsi/pugilato.html)), guantoni e paradenti sono materiale personale: ti consigliamo dove acquistarli con la qualità giusta al miglior prezzo.Sì, abbiamo [spogliatoi separati uomo/donna](https://www.medusagym.it/palestra-spogliatoi-docce.html) con armadietti personali e docce. Porta lucchetto e asciugamano. Gli armadietti vanno svuotati a fine giornata.Sì. Ogni corso parte da livello base con istruttori che adattano la lezione al gruppo. Va bene anche se non sei mai entrato in una palestra: trovi tutto spiegato nella pagina per [chi parte da zero](https://www.medusagym.it/palestra-principianti.html).Il corso di [Kickboxing Kids](https://www.medusagym.it/corsi/kickboxing-ragazzi.html) è dedicato ai ragazzi dai 9 ai 14 anni, senza contatto. È tenuto da Marika Pagliaroli, Campionessa PRO Italiana e Internazionale, e si concentra su disciplina, rispetto, coordinazione e divertimento. Si lavora con le protezioni e sotto lo sguardo dell'istruttrice.
+Posso fare una prova gratuita?Certo. Una prova è gratuita e senza impegno: vieni in palestra, allenati con uno dei nostri istruttori e capisci se Medusa Gym fa per te. Compila il form della sezione "Prova Gratuita" e ti contattiamo entro 24 ore per fissare il giorno.
+Servono visite mediche per iscriversi?Sì, per iscriverti serve il certificato medico: per allenarti quello non agonistico, per le gare quello medico-sportivo agonistico. [Come funziona il certificato medico](https://www.medusagym.it/guide/certificato-medico-palestra.html). Ti aiutiamo a capire quale ti serve durante l'iscrizione.
+Si paga a rate?Sì. Offriamo formule di pagamento rateizzabili tramite servizi di rateizzazione esterni come AlmaPay, così puoi distribuire la spesa nel tempo senza rinunciare al percorso che ti serve. Parla con i nostri consulenti in segreteria: troveranno insieme a te la soluzione su misura.
+Devo portare attrezzatura mia (guantoni, paradenti)?Per le prime lezioni mettiamo a disposizione tutto noi. Quando decidi di proseguire con i corsi di combattimento ([kickboxing](https://www.medusagym.it/corsi/kickboxing.html), [pugilato](https://www.medusagym.it/corsi/pugilato.html)), guantoni e paradenti sono materiale personale: ti consigliamo dove acquistarli con la qualità giusta al miglior prezzo.
+C'è uno spogliatoio? Le docce?Sì, abbiamo [spogliatoi separati uomo/donna](https://www.medusagym.it/palestra-spogliatoi-docce.html) con armadietti personali e docce. Porta lucchetto e asciugamano. Gli armadietti vanno svuotati a fine giornata.
+I corsi sono adatti ai principianti?Sì. Ogni corso parte da livello base con istruttori che adattano la lezione al gruppo. Va bene anche se non sei mai entrato in una palestra: trovi tutto spiegato nella pagina per [chi parte da zero](https://www.medusagym.it/palestra-principianti.html).
+Da che età accettate i bambini?Il corso di [Kickboxing Kids](https://www.medusagym.it/corsi/kickboxing-ragazzi.html) è dedicato ai ragazzi dai 9 ai 14 anni, senza contatto. È tenuto da Marika Pagliaroli, Campionessa PRO Italiana e Internazionale, e si concentra su disciplina, rispetto, coordinazione e divertimento. Si lavora con le protezioni e sotto lo sguardo dell'istruttrice.
 
 Il Primo Passo
 
@@ -440,18 +445,22 @@ Il Primo Passo
 
 Prima provi gratis, poi se vuoi continuare capiamo insieme il percorso che fa per te.
 
-1. Ci lasci i tuoi dati
-2. Ti ricontattiamo per fissare giorno e orario
-3. Vieni con asciugamano e lucchetto
+1. Scegli corso e orario, poi lasci nome e telefono
+2. Ti confermiamo giorno e orario su WhatsApp
+3. Vieni con scarpe pulite, acqua, asciugamano e lucchetto
 
 ★★★★★
 > Palestra professionale con istruttori veramente preparati, ma la cosa migliore è che si respira aria familiare. Si fatica tanto, ma divertendosi.
 
 Massimiliano Chielli · Recensione Google
 
-123oppure[Preferisci scrivere? Contattaci su WhatsApp](https://wa.me/393920708111?text=Ciao%20Medusa%20Gym!%20Vorrei%20prenotare%20una%20prova%20gratuita.)Richiesta arrivata
+oppure[Preferisci scrivere? Contattaci su WhatsApp](https://wa.me/393920708111?text=Ciao%20Medusa%20Gym!%20Vorrei%20prenotare%20una%20prova%20gratuita.)Ci vediamo in sala!
 
-Entro 24 ore ti contattiamo per fissare giorno e orario della prova.
+Richiesta arrivata. Entro 24 ore ti scriviamo per confermare giorno e orario.
+
+1. Ti confermiamo l'orario su WhatsApp
+2. Porta scarpe pulite, acqua, asciugamano e lucchetto
+3. Arriva 10 minuti prima: ti facciamo vedere la palestra
 
 ### Dove Siamo
 
@@ -472,7 +481,7 @@ Accesso riservato ai soli soci
 ### Contatti
 
 [medusagym2023@gmail.com](mailto:medusagym2023@gmail.com)[Instagram](https://www.instagram.com/medusagym.it/)
-[TikTok](https://www.tiktok.com/@medusagym)[Indicazioni stradali](https://www.google.com/maps/dir/?api=1&destination=Medusa%20Gym%2C%20Via%20Quinto%20Sertorio%2024%2C%2000174%20Roma)
+[YouTube](https://www.youtube.com/@MedusaGym-FightnFitness)[Indicazioni stradali](https://www.google.com/maps/dir/?api=1&destination=Medusa%20Gym%2C%20Via%20Quinto%20Sertorio%2024%2C%2000174%20Roma)
 
 Come arrivare
 
@@ -554,7 +563,7 @@ Grazie per la collaborazione! Il rispetto di queste semplici regole contribuisce
 
 # Corsi di kickboxing, boxe e fitness a Roma Cinecittà | Medusa Gym
 
-> Tutti i corsi di Medusa Gym a Roma Cinecittà: kickboxing, pugilato, autodifesa, kids 9-14, functional, calisthenics, sala pesi, posturale e Active Senior. Prova gratuita.
+> Tutti i corsi di Medusa Gym a Roma Cinecittà: kickboxing, pugilato, autodifesa, kids, functional, calisthenics, pesi, posturale, Active Senior. Prova gratuita.
 
 Fonte: https://www.medusagym.it/corsi/
 
@@ -6415,7 +6424,7 @@ I corsi
 
 # I giochi di Medusa Gym | Sfida il sacco, WOD lampo, Tienilo
 
-> Tre giochi da fare dal telefono: Sfida il sacco (kickboxing e pugilato), WOD lampo (functional training) e Tienilo (calisthenics). Fai il tuo record e sfida i tuoi amici. Medusa Gym, Roma Cinecittà.
+> Tre giochi dal telefono: Sfida il sacco (kickboxing e pugilato), WOD lampo (functional) e Tienilo (calisthenics). Fai il record e sfida gli amici.
 
 Fonte: https://www.medusagym.it/giochi.html
 
@@ -6458,9 +6467,9 @@ Hai fatto il tuo record? Vieni a provarlo sul sacco, sul kettlebell o alla sbarr
 
 ---
 
-# Giuseppe Rogandelli | Campione italiano WAKO PRO | Medusa Gym Roma
+# Giuseppe Rogandelli | Campione italiano WAKO PRO | Medusa Gym
 
-> Giuseppe Rogandelli, campione italiano WAKO PRO Full Contact (2025), due volte campione italiano di Muay Thai e azzurro ai Mondiali IFMA di Bangkok. Team Last Round, Medusa Gym Roma.
+> Giuseppe Rogandelli, campione italiano WAKO PRO Full Contact 2025, due volte campione italiano di Muay Thai e azzurro ai Mondiali IFMA. Team Last Round.
 
 Fonte: https://www.medusagym.it/giuseppe-rogandelli.html
 
@@ -7093,7 +7102,7 @@ I corsi
 
 # Personal Training a Roma Cinecittà | Medusa Gym
 
-> Personal training a Roma Cinecittà con istruttori qualificati: scheda gratuita in sala pesi e soluzioni PT su richiesta. Chiedi in segreteria, prima lezione gratuita.
+> Personal training a Roma Cinecittà con istruttori qualificati: scheda gratuita in sala pesi e PT su richiesta. Chiedi in segreteria, prima lezione gratuita.
 
 Fonte: https://www.medusagym.it/personal-training.html
 
@@ -7453,33 +7462,45 @@ I corsi
 
 # Sfida il sacco | Il gioco di Medusa Gym Roma Cinecittà
 
-> Il coach chiama le combo, tu colpisci il sacco: 3 round e 10 secondi di fuoco. Quanto sei veloce? Il gioco di Medusa Gym, palestra di kickboxing e pugilato a Roma Cinecittà.
+> Il coach chiama le combo, tu colpisci il sacco: 3 round e 10 secondi di fuoco. Quanto sei veloce? Il gioco di kickboxing e pugilato di Medusa Gym, Roma.
 
 Fonte: https://www.medusagym.it/sfida-il-sacco.html
 
 ---
 
-ROUND 1/30IL COACH CHIAMA
+ROUND 1/30IL COACH CHIAMAIL GIOCO DI MEDUSA GYM
+
+# Sfida il sacco
+
+Il gioco di kickboxing e pugilato di Medusa Gym: il coach chiama le combo, tu colpisci il sacco nell'ordine giusto. 3 round sempre più veloci e un finale di 10 secondi di fuoco.
+
+Vuoi provarlo sul sacco vero? I corsi di [kickboxing](https://www.medusagym.it/corsi/kickboxing.html) e [pugilato](https://www.medusagym.it/corsi/pugilato.html) sono ad Appio Claudio, quadrante di Cinecittà, e la prima lezione è gratuita.
 
 
 ---
 
 # Tienilo | Il gioco di calisthenics di Medusa Gym Roma
 
-> Verticale, bandiera e planche inclinando il telefono, L-sit a tocchi: 10 secondi ciascuna, poi 3 muscle-up. Il gioco di calisthenics di Medusa Gym, Roma Cinecittà.
+> Verticale, bandiera e planche inclinando il telefono, L-sit a tocchi: 10 secondi ciascuna, poi 3 muscle-up. Il gioco di calisthenics di Medusa Gym, Roma.
 
 Fonte: https://www.medusagym.it/tienilo.html
 
 ---
 
-ESERCIZIO 1/40,0SECONDITienilo
+ESERCIZIO 1/40,0SECONDITieniloIL GIOCO DI MEDUSA GYM
+
+# Tienilo
+
+Il gioco di calisthenics di Medusa Gym: verticale, bandiera, planche e L-sit, 10 secondi ciascuna inclinando il telefono o col dito, poi 3 muscle-up. Se cadi, è finita.
+
+Vuoi tenerli per davvero? Il corso di [calisthenics](https://www.medusagym.it/corsi/calisthenics.html) è ad Appio Claudio, quadrante di Cinecittà, e la prima lezione è gratuita.
 
 
 ---
 
 # Trova il tuo corso | Quiz di 30 secondi | Medusa Gym Roma
 
-> Non sai da dove iniziare? Rispondi a 5 domande e scopri quali corsi di Medusa Gym fanno per te, con gli orari giusti: kickboxing, pugilato, functional, calisthenics, posturale e altro a Roma Cinecittà.
+> Non sai da dove iniziare? 5 domande e scopri i corsi di Medusa Gym giusti per te, con gli orari: kickboxing, functional, posturale e altro a Roma Cinecittà.
 
 Fonte: https://www.medusagym.it/trova-il-tuo-corso.html
 
@@ -7504,13 +7525,19 @@ Vale per tutti i corsi e va prenotata, così ti aspettiamo con l’istruttore gi
 
 # WOD lampo | Il gioco di functional di Medusa Gym Roma
 
-> 4 stazioni di functional training (kettlebell swing, burpee, box jump, wall ball) e un Tabata finale di 20 secondi. Quante ripetizioni riesci a fare? Il gioco di Medusa Gym, Roma Cinecittà.
+> 4 stazioni di functional (kettlebell swing, burpee, box jump, wall ball) e un Tabata finale. Quante ripetizioni fai? Il gioco di Medusa Gym, Roma Cinecittà.
 
 Fonte: https://www.medusagym.it/wod-lampo.html
 
 ---
 
-STAZIONE 1/40RIPETIZIONIWOD LAMPO
+STAZIONE 1/40RIPETIZIONIWOD LAMPOIL GIOCO DI MEDUSA GYM
+
+# WOD lampo
+
+Il gioco di functional training di Medusa Gym: 4 stazioni da 15 secondi (kettlebell swing, burpee, box jump e wall ball) e un Tabata finale. Conta solo la ripetizione fatta bene.
+
+Vuoi farlo per davvero? Il corso di [functional training](https://www.medusagym.it/corsi/functional-training.html) è ad Appio Claudio, quadrante di Cinecittà, e la prima lezione è gratuita.
 
 
 ---
@@ -7712,7 +7739,11 @@ Non fai ancora una trazione? Progressioni, frequenza ed errori da evitare.](http
 
 ### Pugilato dopo i 40 anni: si può iniziare?
 
-Da zero, senza obbligo di contatto: certificato, cosa aspettarsi e orari comodi.](https://www.medusagym.it/guide/pugilato-dopo-i-40-anni.html) [- Tutte le risposte
+Da zero, senza obbligo di contatto: certificato, cosa aspettarsi e orari comodi.](https://www.medusagym.it/guide/pugilato-dopo-i-40-anni.html) [- Fight
+
+### Differenza tra kickboxing e muay thai
+
+Gomitate, ginocchiate, clinch: cosa cambia davvero e da dove partire.](https://www.medusagym.it/guide/kickboxing-o-muay-thai.html) [- Tutte le risposte
 
 ### Domande frequenti
 
@@ -7731,9 +7762,9 @@ I corsi
 
 ---
 
-# Kickboxing: da che età si può iniziare? Dai 9 anni | Medusa Gym
+# Kickboxing: a che età iniziare? Bambini, adulti e over 50
 
-> Si può iniziare dai 9 anni con il corso Kids senza contatto, dai 14 con gli adulti, e non c'è un'età massima. Cosa cambia a ogni età, a Roma Cinecittà.
+> Kick boxing per bambini dai 9 anni senza contatto, adulti dai 14. E a 30, 40, 50 anni o dopo i 55? Cosa cambia a ogni età e come si comincia, a Roma.
 
 Fonte: https://www.medusagym.it/guide/a-che-eta-iniziare-kickboxing.html
 
@@ -8217,7 +8248,7 @@ I corsi
 
 ---
 
-# Come scegliere una palestra a Roma: 8 domande da fare | Medusa Gym
+# Come scegliere una palestra a Roma: 8 domande | Medusa Gym
 
 > La palestra giusta è quella in cui torni davvero. 8 cose da verificare prima di iscriverti: obiettivo, orari, istruttori, prova gratuita, contratto.
 
@@ -8313,7 +8344,7 @@ Quanto dura, se si rinnova da solo, come si disdice, quali costi si aggiungono e
 
 ### Quanto costa una palestra a Medusa Gym?
 
-L'abbonamento ONE parte da 46 € al mese e l'OPEN da 60 € al mese. Il prezzo esatto dipende dalla durata che scegli e si vede dopo la prova gratuita; si può pagare anche a rate.
+L’abbonamento ONE parte da 46 € al mese e l’OPEN da 60 € al mese. Il prezzo esatto dipende dalla durata che scegli e si vede dopo la prova gratuita; si può pagare anche a rate. [Le formule](https://www.medusagym.it/abbonamenti.html)
 
 Altre domande su iscrizione, orari e pagamenti? [Leggi tutte le domande frequenti](https://www.medusagym.it/domande-frequenti.html).
 
@@ -8328,9 +8359,9 @@ I corsi
 
 ---
 
-# Functional training: cos'è, benefici e per chi è | Medusa Gym
+# Functional training: cos'è e perché va bene anche da zero
 
-> Functional training: cos'è, come si svolge una lezione, benefici, differenze con la sala pesi e per chi è adatto. Orari e prova gratuita a Roma Cinecittà.
+> Cos'è il functional training spiegato semplice: com'è fatta una lezione, a cosa serve, che differenza c'è con la sala pesi e se puoi farlo anche fuori forma.
 
 Fonte: https://www.medusagym.it/guide/functional-training-cos-e.html
 
@@ -8380,14 +8411,14 @@ Con la formula OPEN li hai entrambi, insieme a tutte le altre discipline: trovi 
 
 Per chi riparte da zero, per chi vuole rimettersi in forma con allenamenti vari, per chi fa sport da combattimento e vuole più fiato e più forza, e per chi ha poco tempo. Se hai più di 55 anni e cerchi qualcosa di più dolce, guarda il corso [Active Senior](https://www.medusagym.it/guide/ginnastica-dolce-over-60-roma.html), sempre con Donatella.
 
-## Il functional a Medusa Gym
+## Functional training a Roma Cinecittà da Medusa Gym
 
 Le lezioni sono guidate da [Donatella Vecchioni](https://www.medusagym.it/donatella-vecchioni.html), in gruppi da **massimo 15 persone**, per tutti i livelli. Gli orari:
 
 - Lunedì e venerdì: 19.15-20.15
 - Martedì e giovedì: 13.30-14.30 e 19.15-20.45
 
-Siamo in Via Quinto Sertorio 24, ad Appio Claudio, quadrante di Cinecittà, comodi da Tuscolano, Quadraro e Don Bosco. Porta scarpe da ginnastica, asciugamano e acqua: l’attrezzatura è tutta in sala. Tutti i dettagli sono nella pagina [functional training](https://www.medusagym.it/corsi/functional-training.html).
+Siamo in Via Quinto Sertorio 24, ad Appio Claudio, quadrante di Cinecittà, comodi da Tuscolano, Quadraro e Don Bosco. Porta scarpe da ginnastica, asciugamano e acqua: l’attrezzatura è tutta in sala. Tutti i dettagli sono nella pagina del corso di [functional training a Roma Cinecittà](https://www.medusagym.it/corsi/functional-training.html).
 
 Se hai una patologia, un infortunio o segui una terapia, parlane con il tuo medico prima di iniziare. Per iscriverti serve il [certificato medico non agonistico](https://www.medusagym.it/guide/certificato-medico-palestra.html).
 
@@ -8460,7 +8491,7 @@ I corsi
 
 ---
 
-# Ginnastica dolce over 60: benefici e come iniziare a Roma | Medusa Gym
+# Ginnastica dolce over 60 a Roma: come iniziare | Medusa Gym
 
 > Active Senior: ginnastica dolce per over 55 e over 60, martedì e giovedì 9.30-10.30 a Cinecittà con Donatella Vecchioni. Prima lezione gratuita.
 
@@ -8772,6 +8803,130 @@ Entrambi hanno ritmo alto e coinvolgono tutto il corpo. Conta di più quello che
 ### Devo essere già in forma per iniziare?
 
 No, il corso parte dal livello base e la condizione si costruisce lezione dopo lezione.
+
+Altre domande su iscrizione, orari e pagamenti? [Leggi tutte le domande frequenti](https://www.medusagym.it/domande-frequenti.html).
+
+Il primo passo
+
+## La prima lezione è gratis
+
+Vale per tutti i corsi e va prenotata, così ti aspettiamo con l’istruttore giusto.
+
+I corsi
+
+
+---
+
+# Differenza tra kickboxing e muay thai | Medusa Gym
+
+> Kickboxing e muay thai: colpi ammessi, gomitate, clinch e come si allenano. Cosa fa per te e dove impararle a Roma Cinecittà. Prova gratuita.
+
+Fonte: https://www.medusagym.it/guide/kickboxing-o-muay-thai.html
+
+---
+
+Guide · Fight
+
+# Kickboxing o muay thai? - Le differenze, e da dove partire
+
+Kickboxing e muay thai si somigliano, ma non sono la stessa cosa: colpi ammessi, gomitate, clinch e come si allenano. Cosa fa per te e dove iniziare a Roma Cinecittà.
+
+Le guide di MedusaVia Quinto Sertorio 24 Roma Cinecittà
+
+**In breve.** La differenza principale: nella muay thai, lo sport nazionale della Thailandia, si colpisce con pugni, calci, ginocchiate e gomitate, e si combatte molto nel clinch, la presa corpo a corpo. Nella kickboxing le gomitate non ci sono e il clinch è limitato; nella specialità K-1 si usano pugni, calci anche alle gambe e ginocchiate, ed è la più vicina alla muay thai. Le basi (guardia, pugni, calci) sono le stesse: chi impara la kickboxing ha già metà della strada fatta.
+
+## Differenza tra kickboxing e muay thai in una tabella
+
+|  | Kickboxing | Muay thai |
+| --- | --- | --- |
+| Colpi | Pugni e calci; nel K-1 anche ginocchiate | Pugni, calci, ginocchiate e gomitate |
+| Clinch (presa) | Limitato o non ammesso, secondo la specialità | Parte centrale del combattimento |
+| Specialità | Full contact, low kick, K-1, kick light | Una sola disciplina |
+| Ritmo | Più veloce, tante combinazioni di pugni e calci | Più cadenzato, colpi singoli potenti e lavoro in presa |
+| Origine | Nata dall’incontro tra arti marziali orientali e pugilato | Sport nazionale della Thailandia |
+
+## Cosa hanno in comune
+
+Molto, soprattutto all’inizio. Guardia, spostamenti, pugni, calci circolari e lavoro al sacco e ai pao (i colpitori che tiene l’istruttore) sono la base di tutte e due. Anche la preparazione fisica è simile: fiato, forza delle gambe, core. Per questo chi passa da uno sport all’altro di solito si adatta in fretta.
+
+## Cosa cambia davvero
+
+- **Le gomitate**: ci sono solo nella muay thai, che per questo viene chiamata “l’arte delle otto armi” (pugni, gomiti, ginocchia e piedi).
+- **Il clinch**: nella muay thai si combatte molto in presa, controllando l’avversario e colpendo con le ginocchia. Nella kickboxing la presa è molto più limitata.
+- **Le specialità**: la kickboxing ne ha diverse, dal kick light a contatto leggero al K-1. Puoi scegliere quanto contatto vuoi.
+
+## Scegli la kickboxing se…
+
+- vuoi partire dalle basi e scegliere dopo quanto contatto fare;
+- ti piacciono le combinazioni veloci di pugni e calci;
+- ti interessa la muay thai: il K-1 ne condivide calci alle gambe e ginocchiate, ed è un ottimo punto di partenza.
+
+## La muay thai a Medusa Gym
+
+A Medusa Gym non c’è un corso di muay thai: insegniamo la [kickboxing](https://www.medusagym.it/corsi/kickboxing.html) in tutte le specialità, K-1 compreso. Essendo due sport molto vicini, il nostro team partecipa ogni tanto anche a gare di muay thai. Nel [Team Last Round](https://www.medusagym.it/team-last-round.html) c’è [Giuseppe Rogandelli](https://www.medusagym.it/giuseppe-rogandelli.html), campione italiano WAKO PRO di full contact, che prima ha vinto due titoli italiani di muay thai FIMT (2014 e 2015) e ha vestito la maglia azzurra alla IFMA Royal World Cup di Bangkok nel 2015.
+
+Le lezioni di kickboxing le tengono Lucio Pedana, Head Coach del Team Last Round, e Lorenzo Di Michele, su 3 ring in Via Quinto Sertorio 24, ad Appio Claudio, quadrante di Cinecittà, a 5 minuti a piedi dalla metro A Giulio Agricola:
+
+- Lunedì, mercoledì e venerdì alle 13.30, 18.00 e 20.30.
+- Martedì e giovedì alle 20.30.
+
+Si inizia dai 14 anni, da zero, e lo sparring è facoltativo. Indeciso anche tra pugni e calci? Leggi [la differenza tra boxe e kickboxing](https://www.medusagym.it/guide/kickboxing-o-pugilato.html).
+
+## Il primo passo
+
+La prima lezione è gratuita e senza impegno: [prenotala](https://www.medusagym.it/#prova) e prova la kickboxing sul ring.
+
+A cura dello staff di Medusa Gym, Roma Cinecittà. Aggiornato il 2 dicembre 2026.
+
+Altre guide
+
+## Continua a leggere
+
+ [- Fight
+
+### Kickboxing o pugilato: quale scegliere?
+
+Differenze tra kickboxing e pugilato: colpi, specialità, per chi sono e come scegliere.](https://www.medusagym.it/guide/kickboxing-o-pugilato.html) [- Kickboxing
+
+### A che età si può iniziare kickboxing?
+
+Dai 9 anni con il corso Kids senza contatto, dai 14 con gli adulti. E dopo i 40, i 50, i 60?](https://www.medusagym.it/guide/a-che-eta-iniziare-kickboxing.html) [- Forma fisica
+
+### La kickboxing fa dimagrire?
+
+Cosa può fare davvero la kickboxing per la forma fisica, e cosa serve oltre al ring.](https://www.medusagym.it/guide/kickboxing-fa-dimagrire.html) [- Principianti
+
+### Prima lezione in palestra: cosa portare
+
+La lista per ogni corso, dal certificato medico al lucchetto dell'armadietto.](https://www.medusagym.it/guide/prima-lezione-cosa-portare.html)
+
+Domande
+
+## Domande collegate
+
+### Qual è la differenza tra kickboxing e muay thai?
+
+Nella muay thai si usano anche le gomitate e si combatte molto nel clinch, la presa corpo a corpo. Nella kickboxing le gomitate non ci sono e il clinch è limitato; il K-1 è la specialità più vicina alla muay thai.
+
+### È più dura la muay thai o la kickboxing?
+
+Dipende dalla specialità e dal livello di contatto che scegli. Da amatore, in entrambe ti alleni soprattutto a sacco e pao, e lo sparring è facoltativo.
+
+### Posso passare dalla kickboxing alla muay thai?
+
+Sì. Guardia, pugni e calci sono la stessa base: chi viene dal K-1 conosce già calci alle gambe e ginocchiate.
+
+### A Medusa Gym si fa muay thai?
+
+Non c’è un corso di muay thai: insegniamo kickboxing in tutte le specialità, K-1 compreso. Il nostro team partecipa ogni tanto anche a gare di muay thai.
+
+### Da che età si può iniziare kickboxing a Medusa Gym?
+
+Dai 14 anni con gli adulti; dai 9 ai 14 anni c’è il corso Kickboxing Kids senza contatto.
+
+### Posso provare gratis?
+
+Sì, la prima lezione è gratuita e va prenotata su WhatsApp al 392 070 8111 o dal modulo sul sito.
 
 Altre domande su iscrizione, orari e pagamenti? [Leggi tutte le domande frequenti](https://www.medusagym.it/domande-frequenti.html).
 

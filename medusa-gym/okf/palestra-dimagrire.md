@@ -4,7 +4,7 @@ title: "Palestra per dimagrire a Roma Cinecittà | Medusa Gym"
 description: "Vuoi dimagrire a Roma Cinecittà? Scopri quali corsi scegliere a Medusa Gym tra kickboxing, pugilato, functional e sala pesi. Prova gratuita."
 resource: "https://www.medusagym.it/palestra-dimagrire.html"
 tags: ["palestra-dimagrire"]
-timestamp: "2026-11-23"
+timestamp: "2026-12-02"
 ---
 # Palestra per dimagrire a Roma Cinecittà | Medusa Gym
 

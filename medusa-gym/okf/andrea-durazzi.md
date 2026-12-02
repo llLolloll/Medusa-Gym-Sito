@@ -4,7 +4,7 @@ title: "Andrea Durazzi | Istruttore di pugilato | Medusa Gym Roma"
 description: "Andrea Durazzi, istruttore di pugilato di Medusa Gym a Roma Cinecittà: preparazione atletica, tecnica e tattica. Tecnico FPI. Prima lezione gratis."
 resource: "https://www.medusagym.it/andrea-durazzi.html"
 tags: ["staff", "andrea-durazzi"]
-timestamp: "2026-11-12"
+timestamp: "2026-12-02"
 ---
 # Andrea Durazzi | Istruttore di pugilato | Medusa Gym Roma
 

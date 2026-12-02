@@ -1,6 +1,6 @@
 # Trova il tuo corso | Quiz di 30 secondi | Medusa Gym Roma
 
-> Non sai da dove iniziare? Rispondi a 5 domande e scopri quali corsi di Medusa Gym fanno per te, con gli orari giusti: kickboxing, pugilato, functional, calisthenics, posturale e altro a Roma Cinecittà.
+> Non sai da dove iniziare? 5 domande e scopri i corsi di Medusa Gym giusti per te, con gli orari: kickboxing, functional, posturale e altro a Roma Cinecittà.
 
 Fonte: https://www.medusagym.it/trova-il-tuo-corso.html
 

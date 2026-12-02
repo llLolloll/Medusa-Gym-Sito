@@ -4,7 +4,7 @@ title: "Calisthenics a Roma Cinecittà | Base, avanzato | Medusa Gym"
 description: "Calisthenics a Roma Cinecittà con Yvonne Rivellini: gruppi base, avanzato e misto, dalle prime trazioni alle skill. Prova gratuita su prenotazione."
 resource: "https://www.medusagym.it/corsi/calisthenics.html"
 tags: ["corso", "calisthenics"]
-timestamp: "2026-11-23"
+timestamp: "2026-12-02"
 ---
 # Calisthenics a Roma Cinecittà | Base, avanzato | Medusa Gym
 

@@ -4,7 +4,7 @@ title: "Palestra per ragazzi a Roma Cinecittà, dai 9 anni | Medusa Gym"
 description: "Palestra per ragazzi a Roma Cinecittà: Kickboxing Kids 9-14 anni, senza contatto, con la Maestra Marika Pagliaroli. Martedì e giovedì 17.30. Prova gratuita."
 resource: "https://www.medusagym.it/palestra-ragazzi.html"
 tags: ["palestra-ragazzi"]
-timestamp: "2026-11-23"
+timestamp: "2026-12-02"
 ---
 # Palestra per ragazzi a Roma Cinecittà, dai 9 anni | Medusa Gym
 

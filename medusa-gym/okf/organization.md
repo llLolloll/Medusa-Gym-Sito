@@ -4,7 +4,7 @@ title: "Medusa Gym Roma Cinecittà | Palestra, Kickboxing, Functional"
 description: "Palestra a Roma Cinecittà e Tuscolana: sala pesi con scheda gratuita, functional, calisthenics, posturale, kickboxing e pugilato. 4,8 su Google. Prova gratuita."
 resource: "https://www.medusagym.it/"
 tags: ["palestra", "roma", "cinecitta"]
-timestamp: "2026-11-12"
+timestamp: "2026-12-02"
 ---
 # Medusa Gym Roma Cinecittà | Palestra, Kickboxing, Functional
 
@@ -314,8 +314,6 @@ Verticale, L-sit, bandiera e planche: inclina il telefono (o usa le frecce) e no
 
 Gioca →](https://www.medusagym.it/tienilo.html)
 
-In breve
-
 ## Medusa in 30 secondi
 
 Tutto quello che serve sapere prima di venire a trovarci.
@@ -363,7 +361,13 @@ Domande Frequenti
 
 ## Tutto quello che vuoi sapere
 
-Certo. Una prova è gratuita e senza impegno: vieni in palestra, allenati con uno dei nostri istruttori e capisci se Medusa Gym fa per te. Compila il form della sezione "Prova Gratuita" e ti contattiamo entro 24 ore per fissare il giorno.Sì, per iscriverti serve il certificato medico: per allenarti quello non agonistico, per le gare quello medico-sportivo agonistico. [Come funziona il certificato medico](https://www.medusagym.it/guide/certificato-medico-palestra.html). Ti aiutiamo a capire quale ti serve durante l'iscrizione.Sì. Offriamo formule di pagamento rateizzabili tramite servizi di rateizzazione esterni come AlmaPay, così puoi distribuire la spesa nel tempo senza rinunciare al percorso che ti serve. Parla con i nostri consulenti in segreteria: troveranno insieme a te la soluzione su misura.Per le prime lezioni mettiamo a disposizione tutto noi. Quando decidi di proseguire con i corsi di combattimento ([kickboxing](https://www.medusagym.it/corsi/kickboxing.html), [pugilato](https://www.medusagym.it/corsi/pugilato.html)), guantoni e paradenti sono materiale personale: ti consigliamo dove acquistarli con la qualità giusta al miglior prezzo.Sì, abbiamo [spogliatoi separati uomo/donna](https://www.medusagym.it/palestra-spogliatoi-docce.html) con armadietti personali e docce. Porta lucchetto e asciugamano. Gli armadietti vanno svuotati a fine giornata.Sì. Ogni corso parte da livello base con istruttori che adattano la lezione al gruppo. Va bene anche se non sei mai entrato in una palestra: trovi tutto spiegato nella pagina per [chi parte da zero](https://www.medusagym.it/palestra-principianti.html).Il corso di [Kickboxing Kids](https://www.medusagym.it/corsi/kickboxing-ragazzi.html) è dedicato ai ragazzi dai 9 ai 14 anni, senza contatto. È tenuto da Marika Pagliaroli, Campionessa PRO Italiana e Internazionale, e si concentra su disciplina, rispetto, coordinazione e divertimento. Si lavora con le protezioni e sotto lo sguardo dell'istruttrice.
+Posso fare una prova gratuita?Certo. Una prova è gratuita e senza impegno: vieni in palestra, allenati con uno dei nostri istruttori e capisci se Medusa Gym fa per te. Compila il form della sezione "Prova Gratuita" e ti contattiamo entro 24 ore per fissare il giorno.
+Servono visite mediche per iscriversi?Sì, per iscriverti serve il certificato medico: per allenarti quello non agonistico, per le gare quello medico-sportivo agonistico. [Come funziona il certificato medico](https://www.medusagym.it/guide/certificato-medico-palestra.html). Ti aiutiamo a capire quale ti serve durante l'iscrizione.
+Si paga a rate?Sì. Offriamo formule di pagamento rateizzabili tramite servizi di rateizzazione esterni come AlmaPay, così puoi distribuire la spesa nel tempo senza rinunciare al percorso che ti serve. Parla con i nostri consulenti in segreteria: troveranno insieme a te la soluzione su misura.
+Devo portare attrezzatura mia (guantoni, paradenti)?Per le prime lezioni mettiamo a disposizione tutto noi. Quando decidi di proseguire con i corsi di combattimento ([kickboxing](https://www.medusagym.it/corsi/kickboxing.html), [pugilato](https://www.medusagym.it/corsi/pugilato.html)), guantoni e paradenti sono materiale personale: ti consigliamo dove acquistarli con la qualità giusta al miglior prezzo.
+C'è uno spogliatoio? Le docce?Sì, abbiamo [spogliatoi separati uomo/donna](https://www.medusagym.it/palestra-spogliatoi-docce.html) con armadietti personali e docce. Porta lucchetto e asciugamano. Gli armadietti vanno svuotati a fine giornata.
+I corsi sono adatti ai principianti?Sì. Ogni corso parte da livello base con istruttori che adattano la lezione al gruppo. Va bene anche se non sei mai entrato in una palestra: trovi tutto spiegato nella pagina per [chi parte da zero](https://www.medusagym.it/palestra-principianti.html).
+Da che età accettate i bambini?Il corso di [Kickboxing Kids](https://www.medusagym.it/corsi/kickboxing-ragazzi.html) è dedicato ai ragazzi dai 9 ai 14 anni, senza contatto. È tenuto da Marika Pagliaroli, Campionessa PRO Italiana e Internazionale, e si concentra su disciplina, rispetto, coordinazione e divertimento. Si lavora con le protezioni e sotto lo sguardo dell'istruttrice.
 
 [Tutte le domande frequenti →](https://www.medusagym.it/domande-frequenti.html)
 
@@ -373,18 +377,22 @@ Il Primo Passo
 
 Prima provi gratis, poi se vuoi continuare capiamo insieme il percorso che fa per te.
 
-1. Ci lasci i tuoi dati
-2. Ti ricontattiamo per fissare giorno e orario
-3. Vieni con asciugamano e lucchetto
+1. Scegli corso e orario, poi lasci nome e telefono
+2. Ti confermiamo giorno e orario su WhatsApp
+3. Vieni con scarpe pulite, acqua, asciugamano e lucchetto
 
 ★★★★★
 > Palestra professionale con istruttori veramente preparati, ma la cosa migliore è che si respira aria familiare. Si fatica tanto, ma divertendosi.
 
 Massimiliano Chielli · Recensione Google
 
-123oppure[Preferisci scrivere? Contattaci su WhatsApp](https://wa.me/393920708111?text=Ciao%20Medusa%20Gym!%20Vorrei%20prenotare%20una%20prova%20gratuita.)Richiesta arrivata
+oppure[Preferisci scrivere? Contattaci su WhatsApp](https://wa.me/393920708111?text=Ciao%20Medusa%20Gym!%20Vorrei%20prenotare%20una%20prova%20gratuita.)Ci vediamo in sala!
 
-Entro 24 ore ti contattiamo per fissare giorno e orario della prova.
+Richiesta arrivata. Entro 24 ore ti scriviamo per confermare giorno e orario.
+
+1. Ti confermiamo l'orario su WhatsApp
+2. Porta scarpe pulite, acqua, asciugamano e lucchetto
+3. Arriva 10 minuti prima: ti facciamo vedere la palestra
 
 ### Dove Siamo
 
@@ -408,7 +416,8 @@ Accesso riservato ai soli soci
 [392 070 8111](tel:+393920708111)
 [medusagym2023@gmail.com](mailto:medusagym2023@gmail.com)[Instagram](https://www.instagram.com/medusagym.it/)
 [Facebook](https://www.facebook.com/medusagymroma/)
-[TikTok](https://www.tiktok.com/@medusagym)[Indicazioni stradali](https://www.google.com/maps/dir/?api=1&destination=Medusa%20Gym%2C%20Via%20Quinto%20Sertorio%2024%2C%2000174%20Roma)
+[TikTok](https://www.tiktok.com/@medusagym)
+[YouTube](https://www.youtube.com/@MedusaGym-FightnFitness)[Indicazioni stradali](https://www.google.com/maps/dir/?api=1&destination=Medusa%20Gym%2C%20Via%20Quinto%20Sertorio%2024%2C%2000174%20Roma)
 
 Come arrivare
 

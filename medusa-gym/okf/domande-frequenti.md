@@ -4,7 +4,7 @@ title: "Domande frequenti, prova gratuita e corsi | Medusa Gym Roma"
 description: "Prova gratuita, certificato medico, corsi per principianti, bambini e over 55, orari e rate: le risposte su Medusa Gym, Roma Cinecittà."
 resource: "https://www.medusagym.it/domande-frequenti.html"
 tags: ["faq"]
-timestamp: "2026-11-23"
+timestamp: "2026-12-02"
 ---
 # Domande frequenti, prova gratuita e corsi | Medusa Gym Roma
 

@@ -4,7 +4,7 @@ title: "Palestra Don Bosco Roma | Boxe, Pesi, Functional | Medusa Gym"
 description: "Palestra a Don Bosco e Cinecittà: sala pesi con scheda gratuita, kickboxing, pugilato, functional, calisthenics e posturale. Metro A a 5 minuti. Prova gratuita."
 resource: "https://www.medusagym.it/palestra-don-bosco.html"
 tags: ["zona", "come-arrivare", "palestra-don-bosco"]
-timestamp: "2026-11-23"
+timestamp: "2026-12-02"
 ---
 # Palestra Don Bosco Roma | Boxe, Pesi, Functional | Medusa Gym
 

@@ -4,7 +4,7 @@ title: "Palestra per principianti a Roma Cinecittà | Medusa Gym"
 description: "Mai stato in palestra? A Medusa Gym, Roma Cinecittà, ogni corso parte dal livello base: kickboxing, pugilato, sala pesi, functional. Prima lezione gratuita."
 resource: "https://www.medusagym.it/palestra-principianti.html"
 tags: ["palestra-principianti"]
-timestamp: "2026-11-23"
+timestamp: "2026-12-02"
 ---
 # Palestra per principianti a Roma Cinecittà | Medusa Gym
 

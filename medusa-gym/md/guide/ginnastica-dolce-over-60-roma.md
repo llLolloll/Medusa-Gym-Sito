@@ -1,4 +1,4 @@
-# Ginnastica dolce over 60: benefici e come iniziare a Roma | Medusa Gym
+# Ginnastica dolce over 60 a Roma: come iniziare | Medusa Gym
 
 > Active Senior: ginnastica dolce per over 55 e over 60, martedì e giovedì 9.30-10.30 a Cinecittà con Donatella Vecchioni. Prima lezione gratuita.
 
