@@ -15,7 +15,7 @@ from zoneinfo import ZoneInfo
 ROMA = ZoneInfo('Europe/Rome')
 BASE = 'https://www.medusagym.it/'
 ORG = {
-    '@type': ['ExerciseGym', 'LocalBusiness'],
+    '@type': 'Organization',
     '@id': BASE + '#palestra',
     'name': "Medusa Gym - Fight n' Fitness",
     'url': BASE,
