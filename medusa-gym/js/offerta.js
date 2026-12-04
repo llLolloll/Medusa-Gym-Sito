@@ -110,8 +110,7 @@
   st.textContent = css;
   document.head.appendChild(st);
 
-  var pag = (location.pathname.replace(/^\/|\.html$/g, '') || 'home').replace(/\//g, '-');
-  var link = o.href + (o.href.indexOf('?') < 0 ? '?' : '&') + 'utm_source=sito&utm_medium=blocco_offerta&utm_campaign=' + encodeURIComponent(o.id) + '&utm_content=' + encodeURIComponent(pag);
+  /* niente UTM sui link interni (regola dell'08/11): il clic si misura con offerta_click in js/track.js */
   var sec = document.createElement('section');
   sec.id = 'offerta';
   sec.setAttribute('aria-labelledby', 'of-h');
@@ -124,7 +123,7 @@
     '<p class="of-k"><i aria-hidden="true"></i>' + o.etichetta + ' &middot; ' + urg + '</p>' +
     '<p class="of-h" id="of-h">' + o.titolo + '</p>' +
     '<p>' + o.testo + '</p></div>' +
-    '<div class="of-s"><a class="of-a" href="' + link + '">' + o.cta + ' <b aria-hidden="true">&#8594;</b></a></div></div></div>';
+    '<div class="of-s"><a class="of-a" href="' + o.href + '" data-offerta="' + o.id + '" data-offerta-da="blocco">' + o.cta + ' <b aria-hidden="true">&#8594;</b></a></div></div></div>';
 
   var dopo = document.getElementById('campioni-top') || document.querySelector('section.hero') || document.querySelector('main > section');
   if (dopo && dopo.parentNode) dopo.parentNode.insertBefore(sec, dopo.nextSibling);
