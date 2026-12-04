@@ -4,7 +4,7 @@ title: "Corsi di kickboxing, boxe e fitness a Roma Cinecittà | Medusa Gym"
 description: "Tutti i corsi di Medusa Gym a Roma Cinecittà: kickboxing, pugilato, autodifesa, kids, functional, calisthenics, pesi, posturale, Active Senior. Prova gratuita."
 resource: "https://www.medusagym.it/corsi/index.html"
 tags: ["corso", "index"]
-timestamp: "2026-12-02"
+timestamp: "2026-12-04"
 ---
 # Corsi di kickboxing, boxe e fitness a Roma Cinecittà | Medusa Gym
 

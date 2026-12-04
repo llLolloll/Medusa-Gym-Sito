@@ -4,7 +4,7 @@ title: "Trova il tuo corso | Quiz di 30 secondi | Medusa Gym Roma"
 description: "Non sai da dove iniziare? 5 domande e scopri i corsi di Medusa Gym giusti per te, con gli orari: kickboxing, functional, posturale e altro a Roma Cinecittà."
 resource: "https://www.medusagym.it/trova-il-tuo-corso.html"
 tags: ["trova-il-tuo-corso"]
-timestamp: "2026-12-02"
+timestamp: "2026-12-04"
 ---
 # Trova il tuo corso | Quiz di 30 secondi | Medusa Gym Roma
 

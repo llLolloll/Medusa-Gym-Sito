@@ -20,7 +20,7 @@
       "type": "skill-md",
       "description": "Spiegare la lezione di prova gratuita e le formule di abbonamento ONE, OPEN e FAMILY di Medusa Gym, cosa serve per iscriversi e come si paga, senza inventare prezzi.",
       "url": "/.well-known/agent-skills/medusa-gym-prova-e-abbonamenti/SKILL.md",
-      "digest": "sha256:a094769828cca60ba5102923cc93ba626c3158f47a9aec0e480fee3c54ce79ea"
+      "digest": "sha256:e5cd398eff7c4cc7eadbc541aec6d8636d025c5814aef7bcb177b42b67719fb6"
     },
     {
       "name": "medusa-gym-scegliere-corso",

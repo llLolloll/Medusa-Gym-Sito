@@ -4,7 +4,7 @@ title: "Come arrivare | Metro A, bus e parcheggio | Medusa Gym"
 description: "Medusa Gym, Via Quinto Sertorio 24: a 5 minuti dalla metro Giulio Agricola e a 12 a piedi da Cinecittà Due. Parcheggio e indicazioni da ogni quartiere."
 resource: "https://www.medusagym.it/come-arrivare.html"
 tags: ["zona", "come-arrivare", "come-arrivare"]
-timestamp: "2026-12-02"
+timestamp: "2026-12-04"
 ---
 # Come arrivare | Metro A, bus e parcheggio | Medusa Gym
 

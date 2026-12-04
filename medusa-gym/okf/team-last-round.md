@@ -4,7 +4,7 @@ title: "Team Last Round | Kickboxing agonistica Roma | Medusa Gym"
 description: "Team Last Round, squadra agonistica di kickboxing di Medusa Gym a Roma Cinecittà: campioni WAKO PRO, head coach Lucio Pedana. Come si entra nel team."
 resource: "https://www.medusagym.it/team-last-round.html"
 tags: ["team-last-round"]
-timestamp: "2026-12-02"
+timestamp: "2026-12-04"
 ---
 # Team Last Round | Kickboxing agonistica Roma | Medusa Gym
 

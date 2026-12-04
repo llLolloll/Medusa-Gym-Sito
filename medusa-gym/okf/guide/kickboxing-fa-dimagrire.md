@@ -4,7 +4,7 @@ title: "La kickboxing fa dimagrire? Cosa aspettarti davvero | Medusa Gym"
 description: "Può aiutare: è un allenamento intenso che coinvolge tutto il corpo. Il risultato dipende però da costanza e alimentazione. I consigli di Medusa Gym, Roma."
 resource: "https://www.medusagym.it/guide/kickboxing-fa-dimagrire.html"
 tags: ["guida", "kickboxing-fa-dimagrire"]
-timestamp: "2026-12-02"
+timestamp: "2026-12-04"
 ---
 # La kickboxing fa dimagrire? Cosa aspettarti davvero | Medusa Gym
 

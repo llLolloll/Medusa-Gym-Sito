@@ -4,7 +4,7 @@ title: "Kickboxing: a che età iniziare? Bambini, adulti e over 50"
 description: "Kick boxing per bambini dai 9 anni senza contatto, adulti dai 14. E a 30, 40, 50 anni o dopo i 55? Cosa cambia a ogni età e come si comincia, a Roma."
 resource: "https://www.medusagym.it/guide/a-che-eta-iniziare-kickboxing.html"
 tags: ["guida", "a-che-eta-iniziare-kickboxing"]
-timestamp: "2026-12-02"
+timestamp: "2026-12-04"
 ---
 # Kickboxing: a che età iniziare? Bambini, adulti e over 50
 

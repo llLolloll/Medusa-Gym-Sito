@@ -4,7 +4,7 @@ title: "Orari dei corsi e apertura | Medusa Gym Roma Cinecittà"
 description: "Orari di Medusa Gym a Roma Cinecittà: aperta lun-ven 8-22 e sabato 9-17. Palinsesto giorno per giorno di kickboxing, pugilato, functional, posturale e altri corsi."
 resource: "https://www.medusagym.it/orari.html"
 tags: ["orari"]
-timestamp: "2026-12-02"
+timestamp: "2026-12-04"
 ---
 # Orari dei corsi e apertura | Medusa Gym Roma Cinecittà
 

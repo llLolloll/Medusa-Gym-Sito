@@ -4,7 +4,7 @@ title: "Sfida il sacco | Il gioco di Medusa Gym Roma Cinecittà"
 description: "Il coach chiama le combo, tu colpisci il sacco: 3 round e 10 secondi di fuoco. Quanto sei veloce? Il gioco di kickboxing e pugilato di Medusa Gym, Roma."
 resource: "https://www.medusagym.it/sfida-il-sacco.html"
 tags: ["sfida-il-sacco"]
-timestamp: "2026-12-02"
+timestamp: "2026-12-04"
 ---
 # Sfida il sacco | Il gioco di Medusa Gym Roma Cinecittà
 

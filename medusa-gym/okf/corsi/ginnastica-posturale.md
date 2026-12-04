@@ -4,7 +4,7 @@ title: "Ginnastica posturale ATS a Roma Cinecittà | Medusa Gym"
 description: "Ginnastica posturale metodo ATS a Roma Cinecittà con Ermenegildo Pagliaroli: valutazione iniziale e piccoli gruppi. Prova gratuita su prenotazione."
 resource: "https://www.medusagym.it/corsi/ginnastica-posturale.html"
 tags: ["corso", "ginnastica-posturale"]
-timestamp: "2026-12-02"
+timestamp: "2026-12-04"
 ---
 # Ginnastica posturale ATS a Roma Cinecittà | Medusa Gym
 

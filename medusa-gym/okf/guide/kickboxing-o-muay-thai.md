@@ -4,7 +4,7 @@ title: "Differenza tra kickboxing e muay thai | Medusa Gym"
 description: "Kickboxing e muay thai: colpi ammessi, gomitate, clinch e come si allenano. Cosa fa per te e dove impararle a Roma Cinecittà. Prova gratuita."
 resource: "https://www.medusagym.it/guide/kickboxing-o-muay-thai.html"
 tags: ["guida", "kickboxing-o-muay-thai"]
-timestamp: "2026-12-02"
+timestamp: "2026-12-04"
 ---
 # Differenza tra kickboxing e muay thai | Medusa Gym
 

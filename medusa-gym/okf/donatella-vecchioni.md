@@ -4,7 +4,7 @@ title: "Donatella Vecchioni | Trainer Functional | Medusa Gym Roma"
 description: "Donatella Vecchioni, trainer di functional e Active Senior e consulente a Medusa Gym Roma Cinecittà. Qualifica FIPE personal trainer. Prova gratuita."
 resource: "https://www.medusagym.it/donatella-vecchioni.html"
 tags: ["staff", "donatella-vecchioni"]
-timestamp: "2026-12-02"
+timestamp: "2026-12-04"
 ---
 # Donatella Vecchioni | Trainer Functional | Medusa Gym Roma
 
