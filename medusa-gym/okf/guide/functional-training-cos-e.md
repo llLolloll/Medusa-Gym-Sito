@@ -4,7 +4,7 @@ title: "Functional training: cos'è e perché va bene anche da zero"
 description: "Cos'è il functional training spiegato semplice: com'è fatta una lezione, a cosa serve, che differenza c'è con la sala pesi e se puoi farlo anche fuori forma."
 resource: "https://www.medusagym.it/guide/functional-training-cos-e.html"
 tags: ["guida", "functional-training-cos-e"]
-timestamp: "2026-12-02"
+timestamp: "2026-12-04"
 ---
 # Functional training: cos'è e perché va bene anche da zero
 

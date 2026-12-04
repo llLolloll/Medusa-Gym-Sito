@@ -4,7 +4,7 @@ title: "Sport da combattimento a Roma: kickboxing e pugilato | Medusa Gym"
 description: "Sport da combattimento a Roma Cinecittà: kickboxing, pugilato, autodifesa PATH e Kids. 3 ring, tecnici federali, campioni WAKO PRO. Prima lezione gratuita."
 resource: "https://www.medusagym.it/sport-da-combattimento-roma.html"
 tags: ["sport-da-combattimento-roma"]
-timestamp: "2026-12-02"
+timestamp: "2026-12-04"
 ---
 # Sport da combattimento a Roma: kickboxing e pugilato | Medusa Gym
 

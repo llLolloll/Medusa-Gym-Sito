@@ -4,7 +4,7 @@ title: "I giochi di Medusa Gym | Sfida il sacco, WOD lampo, Tienilo"
 description: "Tre giochi dal telefono: Sfida il sacco (kickboxing e pugilato), WOD lampo (functional) e Tienilo (calisthenics). Fai il record e sfida gli amici."
 resource: "https://www.medusagym.it/giochi.html"
 tags: ["giochi"]
-timestamp: "2026-12-02"
+timestamp: "2026-12-04"
 ---
 # I giochi di Medusa Gym | Sfida il sacco, WOD lampo, Tienilo
 

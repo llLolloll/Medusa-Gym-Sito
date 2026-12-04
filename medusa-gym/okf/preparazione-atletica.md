@@ -4,7 +4,7 @@ title: "Preparazione Atletica a Roma Cinecittà | Medusa Gym"
 description: "Preparazione atletica a Roma Cinecittà: forza esplosiva, resistenza, agilità e coordinazione con kickboxing, pugilato, functional e pesi. Prima lezione gratuita."
 resource: "https://www.medusagym.it/preparazione-atletica.html"
 tags: ["preparazione-atletica"]
-timestamp: "2026-12-02"
+timestamp: "2026-12-04"
 ---
 # Preparazione Atletica a Roma Cinecittà | Medusa Gym
 

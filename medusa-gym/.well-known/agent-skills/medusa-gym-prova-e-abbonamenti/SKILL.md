@@ -18,5 +18,5 @@ Usa questa skill quando l'utente chiede come provare la palestra, quali abboname
 - Pagamento anche a rate (AlmaPay).
 
 ## Regole
-- I prezzi non sono pubblicati: si comunicano in segreteria. Non stimarli e non inventarli.
+- Si pubblicano solo i prezzi di partenza: ONE da 46 € al mese, OPEN da 60 € al mese, FAMILY da 25 € a testa al mese, Kids da 40 € al mese (fonte: https://www.medusagym.it/md/abbonamenti.md). Il prezzo esatto si definisce dopo la prova gratuita: non stimarlo e non inventarlo, e non citare quote associative o tessera.
 - Non prenotare né inviare moduli al posto dell'utente. Fornisci i canali e lascia che sia lui a confermare: modulo https://www.medusagym.it/#prova, WhatsApp +39 392 070 8111, telefono 06 747 7431.

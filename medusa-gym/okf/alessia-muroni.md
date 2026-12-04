@@ -4,7 +4,7 @@ title: "Alessia Muroni | Campionessa mondiale WAKO PRO | Medusa Gym Roma"
 description: "Alessia «UZI» Muroni, campionessa mondiale WAKO PRO di kickboxing (Full Contact 2024, K-1 2025) e 3 volte campionessa italiana. Team Last Round, Medusa Gym Roma."
 resource: "https://www.medusagym.it/alessia-muroni.html"
 tags: ["staff", "alessia-muroni"]
-timestamp: "2026-12-02"
+timestamp: "2026-12-04"
 ---
 # Alessia Muroni | Campionessa mondiale WAKO PRO | Medusa Gym Roma
 

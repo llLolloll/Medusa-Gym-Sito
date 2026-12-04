@@ -1,15 +1,15 @@
 ---
 type: Index
 title: "Medusa Gym - Fight n' Fitness: base di conoscenza"
-description: "Palestra di sport da combattimento e fitness a Roma Cinecittà: corsi, orari, zone servite, istruttori, guide. Nessun prezzo pubblicato."
+description: "Palestra di sport da combattimento e fitness a Roma Cinecittà: corsi, orari, zone servite, istruttori, guide, prezzi di partenza degli abbonamenti."
 resource: "https://www.medusagym.it/"
 tags: ["palestra", "roma", "cinecitta"]
-timestamp: "2026-12-02"
+timestamp: "2026-12-04"
 ---
 
 # Medusa Gym - Fight n' Fitness
 
-Palestra di Via Quinto Sertorio 24, 00174 Roma (Cinecittà), gestita dall'A.S.D. Yama Team. Prima lezione gratuita su prenotazione: WhatsApp +39 392 070 8111, telefono +39 06 747 7431, medusagym2023@gmail.com. Orari: lun-ven 8-22, sab 9-17, domenica chiuso. I prezzi si comunicano solo in segreteria.
+Palestra di Via Quinto Sertorio 24, 00174 Roma (Cinecittà), gestita dall'A.S.D. Yama Team. Prima lezione gratuita su prenotazione: WhatsApp +39 392 070 8111, telefono +39 06 747 7431, medusagym2023@gmail.com. Orari: lun-ven 8-22, sab 9-17, domenica chiuso. Abbonamenti: ONE da 46 € al mese, OPEN da 60 € al mese, FAMILY da 25 € a testa al mese, Kids da 40 € al mese; il prezzo esatto si definisce dopo la prova gratuita.
 
 ## Palestra
 

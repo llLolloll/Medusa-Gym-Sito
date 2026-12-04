@@ -4,7 +4,7 @@ title: "Mal di schiena: la ginnastica posturale aiuta? | Medusa Gym"
 description: "Mal di schiena: quando la ginnastica posturale e l’esercizio aiutano, quando andare prima dal medico e come funziona il corso ATS a Roma Cinecittà."
 resource: "https://www.medusagym.it/guide/mal-di-schiena-ginnastica-posturale.html"
 tags: ["guida", "mal-di-schiena-ginnastica-posturale"]
-timestamp: "2026-12-02"
+timestamp: "2026-12-04"
 ---
 # Mal di schiena: la ginnastica posturale aiuta? | Medusa Gym
 

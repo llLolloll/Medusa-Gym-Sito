@@ -4,7 +4,7 @@ title: "Medusa Gym Roma Cinecittà | Palestra, Kickboxing, Functional"
 description: "Palestra a Roma Cinecittà e Tuscolana: sala pesi con scheda gratuita, functional, calisthenics, posturale, kickboxing e pugilato. 4,8 su Google. Prova gratuita."
 resource: "https://www.medusagym.it/"
 tags: ["palestra", "roma", "cinecitta"]
-timestamp: "2026-12-02"
+timestamp: "2026-12-04"
 ---
 # Medusa Gym Roma Cinecittà | Palestra, Kickboxing, Functional
 
