@@ -40,7 +40,7 @@ window.addEventListener('load',run)})();
 var WEBHOOK = "https://hook.eu1.make.com/s68xfskoce7ts9meiag1zf9lc3ws1hwl"; /* stesso webhook Make "Lead Landing Medusa" della settimana-omaggio */
 var CAMPAGNA = "natale-in-movimento";
 var PIXEL_ID = "314563094697915";
-var POSTI_RIMASTI = 30;           /* aggiorna a mano (contatore di Donatella su Trello); a 0 il modulo diventa lista d'attesa */
+var POSTI_RIMASTI = 17;           /* aggiorna a mano (contatore di Donatella su Trello); a 0 il modulo diventa lista d'attesa */
 var FINE_OFFERTA = "2026-12-24";  /* ultimo giorno (ora di Roma, fino alle 23:59); dal 25/12 modalità "offerta chiusa" */
 var GIORNI_COUNTDOWN = 10;        /* da quanti giorni prima della fine mostrare il conto alla rovescia */
 var WHATSAPP_NUM = "393920708111";
@@ -521,7 +521,7 @@ footer a{color:#cfcfcf}
         <li>Nessun abbonamento, nessun obbligo di restare</li>
       </ul>
       <a class="btn" href="#modulo" id="ctaOfferta"><span data-v="valore famiglia obiezione pugilato senior kick">Blocca il tuo mese</span><span data-v="regalo">Regalalo</span> &#8594;</a>
-      <p class="offer-s">30 posti fino al 24 dicembre</p>
+      <p class="offer-s" id="offerPosti">30 posti fino al 24 dicembre</p>
     </div>
   </div>
 </section>
@@ -861,6 +861,7 @@ if (CHIUSA){
   $("scarsita").textContent = "Posti esauriti: lista d'attesa aperta fino al 24 dicembre.";
 } else {
   var quanti = POSTI_RIMASTI < 30 ? "Ultimi " + POSTI_RIMASTI + " posti" : "30 posti";
+  if ($("offerPosti") && POSTI_RIMASTI < 30) $("offerPosti").textContent = "Ultimi " + POSTI_RIMASTI + " posti, fino al 24 dicembre";
   if (giorniFine <= GIORNI_COUNTDOWN){
     $("scarsita").textContent = quanti + ". " + (giorniFine === 0 ? "Oggi è l'ultimo giorno: si chiude stasera alle 23:59." : giorniFine === 1 ? "Si chiude domani, la Vigilia." : "Si chiude tra " + giorniFine + " giorni, il 24 dicembre.");
   } else if (POSTI_RIMASTI < 30){
