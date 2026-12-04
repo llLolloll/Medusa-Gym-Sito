@@ -434,6 +434,9 @@ var TESTATE = {
 /* ======================= UTILITÀ ======================= */
 function $(id){return document.getElementById(id)}
 var qs = new URLSearchParams(location.search);
+/* Provenienza della prima visita: se si arriva qui da un link interno (senza UTM), si usano gli UTM
+   con cui la persona e' entrata nel sito in questa sessione (salvati da js/track.js). Solo etichette di campagna. */
+(function(){ try { if (/(^|&)utm_/.test(location.search.slice(1))) return; var s = JSON.parse(sessionStorage.getItem("mg_utm") || "null"); if (!s) return; for (var k in s) if (/^utm_/.test(k) && s[k]) qs.set(k, s[k]); } catch(e){} })();
 var chiave = (qs.get("corso") || "generica").toLowerCase();
 if (!TESTATE[chiave]) chiave = "generica";
 var T = TESTATE[chiave];

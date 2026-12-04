@@ -13,6 +13,15 @@
 (function () {
   'use strict';
 
+  /* Provenienza della prima visita della sessione: se la pagina e' aperta con UTM (es. da un annuncio),
+     si ricordano per la sessione, cosi' un lead dalla landing dopo un clic interno resta della sua campagna.
+     Solo le 5 etichette utm_*, niente dati personali; sparisce chiudendo la scheda. */
+  try {
+    var uq = new URLSearchParams(location.search), us = {}, has = false;
+    ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content'].forEach(function (k) { var v = uq.get(k); if (v) { us[k] = v.slice(0, 100); has = true; } });
+    if (has && !sessionStorage.getItem('mg_utm')) sessionStorage.setItem('mg_utm', JSON.stringify(us));
+  } catch (e) {}
+
   function ev(name, params) {
     try {
       if (typeof gtag !== 'function') return;
