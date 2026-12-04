@@ -22,7 +22,7 @@ document.addEventListener('cookieyes_banner_load',run);
 window.addEventListener('load',run)})();
 </script>
 <!-- Eventi del sito (CallClick via tel:, WhatsApp, CtaProva, SectionView 8s, DeepScroll 75%): vedi js/track.js -->
-<script src="js/track.js" defer></script>
+<script src="js/track.js?v=2" defer></script>
 <title>Mese Natale in Movimento · Medusa Gym Cinecittà</title>
 <meta name="description" content="Un mese su tutti i corsi di Medusa Gym a Roma Cinecittà. Paghi solo l'attivazione, nessun vincolo. 30 posti fino al 24 dicembre.">
 <meta name="robots" content="noindex">
@@ -788,6 +788,9 @@ var VIDEO = {
 var C = CFG[V] || CFG.valore;
 function $(id){ return document.getElementById(id); }
 var qs = new URLSearchParams(location.search);
+/* Provenienza della prima visita: se si arriva qui da un link interno (senza UTM), si usano gli UTM
+   con cui la persona e' entrata nel sito in questa sessione (salvati da js/track.js). Solo etichette di campagna. */
+(function(){ try { if (/(^|&)utm_/.test(location.search.slice(1))) return; var s = JSON.parse(sessionStorage.getItem("mg_utm") || "null"); if (!s) return; for (var k in s) if (/^utm_/.test(k) && s[k]) qs.set(k, s[k]); } catch(e){} })();
 var GRUPPI = { "acquisizione":"Acquisizione", "retargeting":"Retargeting" };
 
 /* Meta: solo se il pixel c'e' (cioe' dopo il consenso marketing), come nel resto del sito */
