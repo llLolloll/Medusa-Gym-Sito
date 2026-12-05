@@ -17,7 +17,7 @@ può fare una pagina migliore. Chi non ha un sito con sitemap si guarda su Googl
 | Fitness Academy | Via Quintilio Varo 129 | nessun sito (Facebook, Instagram, Fresha) | no |
 | Fitlandia (S.S.D.) | Via Caio Canuleio | nessun sito (Instagram, Fresha, palestre.fitness) | no |
 
-Da confermare con Lorenzo: "Fitness Accademy" è la Fitness Academy di Via Quintilio Varo?
+"Fitness Accademy" è la Fitness Academy di Via Quintilio Varo 129 (confermato da Lorenzo il 5/12/2026).
 
 ## Prime note (5/12/2026)
 
