@@ -9,5 +9,5 @@ Le modifiche in attesa di ok stanno in `da-fare.md`.
 | (in attesa di ok) | Title, description e primo paragrafo con "allenamento funzionale" | guide/functional-training-cos-e.html | seo-primo-giro-0512 |
 | (in attesa di ok) | Description con metro Giulio Agricola, scheda pesi gratuita, 3 ring e 4,8 su Google | palestra-tuscolana.html | seo-primo-giro-0512 |
 | (in attesa di ok) | Description accorciata da 203 a 152 caratteri | prezzi.html | seo-primo-giro-0512 |
-| (in attesa di ok) | "Roma sud" nel primo paragrafo, in areaServed e nella descrizione del corso; FAQ nuova "calisthenics per principianti a Roma sud" | corsi/calisthenics.html | seo-roma-sud-0512 |
-| (in attesa di ok) | "Roma sud" nel primo paragrafo, in areaServed e nella descrizione; risposta "adatto alle donne" riscritta; FAQ nuova "autodifesa a Roma sud" | corsi/autodifesa-path.html | seo-roma-sud-0512 |
+| 2026-12-05 | "Roma sud" nel primo paragrafo, in areaServed e nella descrizione del corso; FAQ nuova "calisthenics per principianti a Roma sud" | corsi/calisthenics.html | seo-roma-sud-0512 |
+| 2026-12-05 | "Roma sud" nel primo paragrafo, in areaServed e nella descrizione; risposta "adatto alle donne" riscritta; FAQ nuova "autodifesa a Roma sud" | corsi/autodifesa-path.html | seo-roma-sud-0512 |
