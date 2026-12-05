@@ -33,3 +33,4 @@ in `llms.txt`. Se Medusa non c'è, le fonti citate diventano la lista di directo
 | 5/12/2026 | Panoramica AI di Google | functional training cos'è | Non verificato | Definizione generica | |
 
 Il giro completo sugli altri assistenti non è ancora stato fatto (voce 8 di `da-fare.md`).
+| 2026-12-05 | Google (panoramica AI) e ChatGPT, senza account | 25 domande della lista nel vault (1-projects/2026-12-05-domande-ai-geo.md) | Google 15/25, ChatGPT 19/25 | Forte con Cinecittà, Appio Claudio, Quadraro, Tuscolana; assente con "Roma sud" (boxe, calisthenics, autodifesa donne, kickboxing la sera). ChatGPT scrive ancora "MedusA". Prezzi "da" giusti | Boxe Roma sud: Impact Fight Team, Fortitudo Boxe, Corto Circuito, Revolution. Calisthenics: Motus Training Lab, The Body Lab Marconi |
