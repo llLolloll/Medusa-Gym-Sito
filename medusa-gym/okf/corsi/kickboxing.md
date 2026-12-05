@@ -312,7 +312,7 @@ Sì, la prova gratuita vale per tutti i corsi, kickboxing compresa. Va prenotata
 
 Altre domande su iscrizione, orari e pagamenti? [Leggi tutte le domande frequenti](https://www.medusagym.it/domande-frequenti.html).
 
-Vieni da Quadraro, Tuscolano, Appio Claudio o Don Bosco? Siamo tra le fermate Subaugusta e Giulio Agricola della metro A: [ecco come arrivare](https://www.medusagym.it/come-arrivare.html), a 12 minuti a piedi da Cinecittà Due. Prima volta in palestra? [Parti da qui](https://www.medusagym.it/palestra-principianti.html). Sei una donna? Guarda [kickboxing e autodifesa per donne](https://www.medusagym.it/sport-combattimento-donne.html). Indeciso tra le discipline? Leggi [la differenza tra kickboxing e pugilato](https://www.medusagym.it/guide/kickboxing-o-pugilato.html) e [quella tra kickboxing e muay thai](https://www.medusagym.it/guide/kickboxing-o-muay-thai.html).
+Vieni da Quadraro, Tuscolano, Appio Claudio o Don Bosco? Siamo tra le fermate Subaugusta e Giulio Agricola della metro A: [ecco come arrivare](https://www.medusagym.it/come-arrivare.html), a 12 minuti a piedi da Cinecittà Due. Prima volta in palestra? [Parti da qui](https://www.medusagym.it/palestra-principianti.html). Sei una donna? Guarda [kickboxing e autodifesa per donne](https://www.medusagym.it/sport-combattimento-donne.html). Non sai quale disciplina scegliere? Leggi [la differenza tra kickboxing e pugilato](https://www.medusagym.it/guide/kickboxing-o-pugilato.html) e [quella tra kickboxing e muay thai](https://www.medusagym.it/guide/kickboxing-o-muay-thai.html).
 
 Il primo round
 

@@ -33,7 +33,7 @@ Aggiornata il 5/12/2026.
 4. **Guida boxe o kickboxing**: 1.455 impressioni in posizione 7 e solo 3 clic. Probabile risposta
    già data dalla panoramica AI: controllare la ricerca e provare un title con una promessa che la
    panoramica non dà (es. la tabella a confronto, la prova di entrambe).
-5. **Controllo URL una per una** delle 61 pagine della sitemap (oggi "non verificate").
+5. **Controllo URL una per una** delle 63 pagine della sitemap (oggi verificate solo `prezzi.html` e `pugilato-dopo-i-40-anni.html`, non indicizzate).
 6. `galleria.html` in `llms.txt`.
 7. Vecchio indirizzo `/staff/.../28654-sergio-civitella.html` (404): redirect a `istruttori.html`.
 8. Primo giro di `domande-ai.md` su ChatGPT, Gemini, Perplexity e Claude.

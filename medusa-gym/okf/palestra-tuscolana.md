@@ -1,14 +1,14 @@
 ---
 type: Location
 title: "Palestra Tuscolana Roma: kickboxing, pesi e prova gratis"
-description: "Palestra in zona Tuscolana: Medusa Gym è ad Appio Claudio, quadrante di Cinecittà. Sala pesi con scheda gratuita, 3 ring, 4,8 su Google. Prova gratis."
+description: "Palestra in zona Tuscolana ad Appio Claudio, quadrante di Cinecittà, vicino alla metro Giulio Agricola. Scheda pesi gratuita, 3 ring, 4,8 su Google."
 resource: "https://www.medusagym.it/palestra-tuscolana.html"
 tags: ["zona", "come-arrivare", "palestra-tuscolana"]
 timestamp: "2026-12-05"
 ---
 # Palestra Tuscolana Roma: kickboxing, pesi e prova gratis
 
-> Palestra in zona Tuscolana: Medusa Gym è ad Appio Claudio, quadrante di Cinecittà. Sala pesi con scheda gratuita, 3 ring, 4,8 su Google. Prova gratis.
+> Palestra in zona Tuscolana ad Appio Claudio, quadrante di Cinecittà, vicino alla metro Giulio Agricola. Scheda pesi gratuita, 3 ring, 4,8 su Google.
 
 Fonte: https://www.medusagym.it/palestra-tuscolana.html
 

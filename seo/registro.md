@@ -7,5 +7,5 @@ Le modifiche in attesa di ok stanno in `da-fare.md`.
 |---|---|---|---|
 | (in attesa di ok) | Link dalle pagine corso alle guide e scheda delle guide nuove nelle guide correlate | corsi/kickboxing, pugilato, ginnastica-posturale, calisthenics, kickboxing-ragazzi, sala-pesi; guide/kickboxing-o-pugilato, a-che-eta-iniziare-kickboxing, ginnastica-posturale-a-cosa-serve, kickboxing-fa-dimagrire, functional-training-cos-e, come-iniziare-sala-pesi | seo-primo-giro-0512 |
 | (in attesa di ok) | Title, description e primo paragrafo con "allenamento funzionale" | guide/functional-training-cos-e.html | seo-primo-giro-0512 |
-| (in attesa di ok) | Description con scheda gratuita, 3 ring e 4,8 su Google | palestra-tuscolana.html | seo-primo-giro-0512 |
+| (in attesa di ok) | Description con metro Giulio Agricola, scheda pesi gratuita, 3 ring e 4,8 su Google | palestra-tuscolana.html | seo-primo-giro-0512 |
 | (in attesa di ok) | Description accorciata da 203 a 152 caratteri | prezzi.html | seo-primo-giro-0512 |
