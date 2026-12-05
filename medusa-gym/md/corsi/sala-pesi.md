@@ -227,7 +227,7 @@ Sì, un programma di forza fa parte di un percorso per rimettersi in forma; i ri
 
 Altre domande su iscrizione, orari e pagamenti? [Leggi tutte le domande frequenti](https://www.medusagym.it/domande-frequenti.html).
 
-Vieni da Quadraro, Tuscolano, Appio Claudio o Don Bosco? Siamo tra le fermate Subaugusta e Giulio Agricola della metro A: [ecco come arrivare](https://www.medusagym.it/come-arrivare.html). Prima volta in palestra? [Parti da qui](https://www.medusagym.it/palestra-principianti.html).
+Vieni da Quadraro, Tuscolano, Appio Claudio o Don Bosco? Siamo tra le fermate Subaugusta e Giulio Agricola della metro A: [ecco come arrivare](https://www.medusagym.it/come-arrivare.html). Prima volta in palestra? [Parti da qui](https://www.medusagym.it/palestra-principianti.html). Non hai mai fatto pesi? Leggi [come iniziare in sala pesi](https://www.medusagym.it/guide/come-iniziare-sala-pesi.html).
 
 Il primo passo
 

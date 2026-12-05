@@ -4,7 +4,7 @@ title: "Ginnastica posturale: a cosa serve e per chi è | Medusa Gym"
 description: "Per muoversi meglio ogni giorno: più mobilità ed equilibrio, meno tensioni a collo, spalle e schiena. Metodo ATS e valutazione iniziale a Roma Cinecittà."
 resource: "https://www.medusagym.it/guide/ginnastica-posturale-a-cosa-serve.html"
 tags: ["guida", "ginnastica-posturale-a-cosa-serve"]
-timestamp: "2026-12-04"
+timestamp: "2026-12-05"
 ---
 # Ginnastica posturale: a cosa serve e per chi è | Medusa Gym
 
@@ -74,11 +74,11 @@ Dai 9 anni con il corso Kids senza contatto, dai 14 con gli adulti. E dopo i 40,
 
 ### Prima lezione in palestra: cosa portare
 
-La lista per ogni corso, dal certificato medico al lucchetto dell'armadietto.](https://www.medusagym.it/guide/prima-lezione-cosa-portare.html) [- Forma fisica
+La lista per ogni corso, dal certificato medico al lucchetto dell'armadietto.](https://www.medusagym.it/guide/prima-lezione-cosa-portare.html) [- Benessere
 
-### La kickboxing fa dimagrire?
+### Mal di schiena: la ginnastica posturale aiuta?
 
-Cosa può fare davvero la kickboxing per la forma fisica, e cosa serve oltre al ring.](https://www.medusagym.it/guide/kickboxing-fa-dimagrire.html) [- Principianti
+Quando l’esercizio aiuta, quando andare prima dal medico e come si inizia.](https://www.medusagym.it/guide/mal-di-schiena-ginnastica-posturale.html) [- Principianti
 
 ### Come scegliere una palestra: 8 domande da fare
 

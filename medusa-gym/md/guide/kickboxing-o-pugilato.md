@@ -65,19 +65,19 @@ La lista per ogni corso, dal certificato medico al lucchetto dell'armadietto.](h
 
 ### La kickboxing fa dimagrire?
 
-Cosa può fare davvero la kickboxing per la forma fisica, e cosa serve oltre al ring.](https://www.medusagym.it/guide/kickboxing-fa-dimagrire.html) [- Benessere
+Cosa può fare davvero la kickboxing per la forma fisica, e cosa serve oltre al ring.](https://www.medusagym.it/guide/kickboxing-fa-dimagrire.html) [- Fight
 
-### Ginnastica posturale: a cosa serve e per chi è
+### Differenza tra kickboxing e muay thai
 
-Cos'è il metodo ATS, per chi è indicato e cosa aspettarti dalla prima lezione.](https://www.medusagym.it/guide/ginnastica-posturale-a-cosa-serve.html) [- Principianti
+Gomitate, ginocchiate, clinch: cosa cambia davvero e da dove partire.](https://www.medusagym.it/guide/kickboxing-o-muay-thai.html) [- Principianti
 
 ### Come scegliere una palestra: 8 domande da fare
 
-Obiettivo, posizione, orari, istruttori, prova e contratto: cosa chiedere prima di iscriverti.](https://www.medusagym.it/guide/come-scegliere-una-palestra.html) [- Over 55
+Obiettivo, posizione, orari, istruttori, prova e contratto: cosa chiedere prima di iscriverti.](https://www.medusagym.it/guide/come-scegliere-una-palestra.html) [- Fight
 
-### Ginnastica dolce over 60 a Roma
+### Pugilato dopo i 40 anni: si può iniziare?
 
-Come funziona Active Senior: orari, a chi è adatto, cosa portare e come provare gratis.](https://www.medusagym.it/guide/ginnastica-dolce-over-60-roma.html) [- Documenti
+Da zero, senza obbligo di contatto: certificato, cosa aspettarsi e orari comodi.](https://www.medusagym.it/guide/pugilato-dopo-i-40-anni.html) [- Documenti
 
 ### Certificato medico per la palestra: serve?
 

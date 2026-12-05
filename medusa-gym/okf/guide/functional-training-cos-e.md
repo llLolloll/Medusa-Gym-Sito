@@ -1,14 +1,14 @@
 ---
 type: Guide
-title: "Functional training: cos'è e perché va bene anche da zero"
-description: "Cos'è il functional training spiegato semplice: com'è fatta una lezione, a cosa serve, che differenza c'è con la sala pesi e se puoi farlo anche fuori forma."
+title: "Functional training: cos'è l'allenamento funzionale e a cosa serve"
+description: "Functional training o allenamento funzionale: cos'è, a cosa serve, com'è fatta una lezione, differenze con la sala pesi e se va bene anche da zero."
 resource: "https://www.medusagym.it/guide/functional-training-cos-e.html"
 tags: ["guida", "functional-training-cos-e"]
-timestamp: "2026-12-04"
+timestamp: "2026-12-05"
 ---
-# Functional training: cos'è e perché va bene anche da zero
+# Functional training: cos'è l'allenamento funzionale e a cosa serve
 
-> Cos'è il functional training spiegato semplice: com'è fatta una lezione, a cosa serve, che differenza c'è con la sala pesi e se puoi farlo anche fuori forma.
+> Functional training o allenamento funzionale: cos'è, a cosa serve, com'è fatta una lezione, differenze con la sala pesi e se va bene anche da zero.
 
 Fonte: https://www.medusagym.it/guide/functional-training-cos-e.html
 
@@ -25,7 +25,7 @@ Functional training: cos’è, come si svolge una lezione, benefici, differenze 
 
 Le guide di MedusaVia Quinto Sertorio 24 Roma Cinecittà
 
-**In breve.** Il functional training è un allenamento a corpo intero che usa movimenti naturali (spingere, tirare, sollevare, piegarsi, saltare) con kettlebell, bilanciere, corpo libero e piccoli attrezzi. Si fa in gruppo e a tempo, e ogni esercizio ha una versione più facile o più difficile. A Medusa Gym lo guida Donatella Vecchioni, in gruppi da massimo 15 persone.
+**In breve.** Il functional training, in italiano allenamento funzionale, è un allenamento a corpo intero che usa movimenti naturali (spingere, tirare, sollevare, piegarsi, saltare) con kettlebell, bilanciere, corpo libero e piccoli attrezzi. Si fa in gruppo e a tempo, e ogni esercizio ha una versione più facile o più difficile. A Medusa Gym lo guida Donatella Vecchioni, in gruppi da massimo 15 persone.
 
 ## Cos’è il functional training
 
@@ -90,11 +90,11 @@ Prima scheda, quante volte a settimana, quanto peso usare ed errori da evitare.]
 
 ### La kickboxing fa dimagrire?
 
-Cosa può fare davvero la kickboxing per la forma fisica, e cosa serve oltre al ring.](https://www.medusagym.it/guide/kickboxing-fa-dimagrire.html) [- Over 55
+Cosa può fare davvero la kickboxing per la forma fisica, e cosa serve oltre al ring.](https://www.medusagym.it/guide/kickboxing-fa-dimagrire.html) [- Fitness
 
-### Ginnastica dolce over 60 a Roma
+### Calisthenics da zero: come iniziare
 
-Come funziona Active Senior: orari, a chi è adatto, cosa portare e come provare gratis.](https://www.medusagym.it/guide/ginnastica-dolce-over-60-roma.html) [- Principianti
+Non fai ancora una trazione? Progressioni, frequenza ed errori da evitare.](https://www.medusagym.it/guide/calisthenics-da-zero.html) [- Principianti
 
 ### Come scegliere una palestra: 8 domande da fare
 

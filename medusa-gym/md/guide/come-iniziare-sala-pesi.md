@@ -78,11 +78,11 @@ Come si svolge una lezione, benefici, differenze con la sala pesi e per chi è a
 
 ### Prima lezione in palestra: cosa portare
 
-La lista per ogni corso, dal certificato medico al lucchetto dell'armadietto.](https://www.medusagym.it/guide/prima-lezione-cosa-portare.html) [- Principianti
+La lista per ogni corso, dal certificato medico al lucchetto dell'armadietto.](https://www.medusagym.it/guide/prima-lezione-cosa-portare.html) [- Fitness
 
-### Come scegliere una palestra: 8 domande da fare
+### Calisthenics da zero: come iniziare
 
-Obiettivo, posizione, orari, istruttori, prova e contratto: cosa chiedere prima di iscriverti.](https://www.medusagym.it/guide/come-scegliere-una-palestra.html) [- Documenti
+Non fai ancora una trazione? Progressioni, frequenza ed errori da evitare.](https://www.medusagym.it/guide/calisthenics-da-zero.html) [- Documenti
 
 ### Certificato medico per la palestra: serve?
 

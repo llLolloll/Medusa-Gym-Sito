@@ -250,7 +250,7 @@ Il martedì e il giovedì dalle 17.30 alle 19.00, con la Maestra Marika Pagliaro
 
 Altre domande su iscrizione, orari e pagamenti? [Leggi tutte le domande frequenti](https://www.medusagym.it/domande-frequenti.html).
 
-Vieni da Quadraro, Tuscolano, Appio Claudio o Don Bosco? Siamo tra le fermate Subaugusta e Giulio Agricola della metro A: [ecco come arrivare](https://www.medusagym.it/come-arrivare.html). Prima volta in palestra? [Parti da qui](https://www.medusagym.it/palestra-principianti.html).
+Vieni da Quadraro, Tuscolano, Appio Claudio o Don Bosco? Siamo tra le fermate Subaugusta e Giulio Agricola della metro A: [ecco come arrivare](https://www.medusagym.it/come-arrivare.html). Prima volta in palestra? [Parti da qui](https://www.medusagym.it/palestra-principianti.html). Ti chiedi se tuo figlio ha l’età giusta? Leggi [a che età si può iniziare kickboxing](https://www.medusagym.it/guide/a-che-eta-iniziare-kickboxing.html).
 
 Il primo passo
 
