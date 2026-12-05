@@ -1,24 +1,33 @@
 # Concorrenti della zona
 
-**In attesa di conferma di Lorenzo**: finché non conferma, qui non si salvano sitemap.
+Lista confermata da Lorenzo il 5/12/2026. Ogni mese si salva la sitemap in
+`<nome>/AAAA-MM-GG.txt` e si confronta con quella del mese prima: in coda va solo quello per cui si
+può fare una pagina migliore. Chi non ha un sito con sitemap si guarda su Google Maps e sui social.
 
-Quando la lista è confermata, per ogni palestra si salva la sitemap in
-`concorrenti/<nome>/AAAA-MM-GG.xml` e ogni mese si confronta con quella del mese prima: in coda va
-solo quello per cui si può fare una pagina migliore.
+| Palestra | Dove | Sito | Sitemap |
+|---|---|---|---|
+| Passion Fitness | Via Flavio Stilicone 238 | passionfitness.it | sì, 97 indirizzi (molto blog) |
+| Palestre Cinecittà Due | C.C. Cinecittà Due | cinecittaduepalestre.it | no: sito a pagina unica, solo home e privacy |
+| Capital Fitness | Cinecittà / Subaugusta | nessun sito proprio trovato (Facebook, Instagram, palestrearoma.it) | no |
+| Excalibur Fitness Tuscolana | Tuscolana | excaliburtuscolana.com | sì, 27 indirizzi |
+| Tribe Fitness Tuscolana | Tuscolana | tribefitness.net | sì, 73 indirizzi (una pagina per ogni corso) |
+| The Cave CrossFit Cinecittà | Via Silicella | thecavebox.it | no (sitemap e robots.txt non trovati) |
+| Quadraro Gym | Via Treviri | nessun sito (Facebook, Instagram) | no |
+| Revolution Palestra Popolare | Viale Rolando Vignali 48 | revolutionpalpop.it | sì, 77 indirizzi |
+| Fitness Academy | Via Quintilio Varo 129 | nessun sito (Facebook, Instagram, Fresha) | no |
+| Fitlandia (S.S.D.) | Via Caio Canuleio | nessun sito (Instagram, Fresha, palestre.fitness) | no |
 
-## Proposta del 5/12/2026
+Da confermare con Lorenzo: "Fitness Accademy" è la Fitness Academy di Via Quintilio Varo?
 
-Presi dai risultati di Google per "palestra cinecittà" e "palestra tuscolana" e da Search Console
-(ricerche di altri marchi che portano impressioni a Medusa).
+## Prime note (5/12/2026)
 
-| Palestra | Sito | Perché |
-|---|---|---|
-| Passion Fitness | passionfitness.it | Primo per "palestra tuscolana", prima nella panoramica AI |
-| Palestre Cinecittà Due | cinecittaduepalestre.it | Primo per "palestra cinecittà", ha anche kick boxing |
-| Capital Fitness Cinecittà Subaugusta | da trovare | Ricerca del marchio che porta impressioni a Medusa, vicino a Subaugusta |
-| Excalibur Fitness Tuscolana | excaliburtuscolana.com | Tra i primi per "palestra tuscolana" |
-| Tribe Fitness Tuscolana | tribefitness.net | Secondo per "palestra tuscolana" |
-| The Cave CrossFit Cinecittà | da trovare | Nella panoramica AI per "palestra cinecittà" |
-
-Manca un concorrente sugli sport da combattimento: se Lorenzo ne ha uno in mente (una scuola di
-kickboxing o boxe della zona), va aggiunto.
+- Sugli sport da combattimento i concorrenti più vicini sono Quadraro Gym (boxe e kickboxing,
+  titoli italiani, nessun sito) e Revolution (pagine per kickboxing, kickboxing giovanile, pugilato,
+  pugilato giovanile, muay thai, preparazione atletica). Medusa ha già pagine migliori su tutti questi
+  temi tranne la muay thai, che non è un corso.
+- Passion Fitness punta sul blog (allenamento funzionale, esercizi di ginnastica posturale, kick
+  boxing femminile, allenamento boxe, "scelta palestra vicino a me"). È il modello da tenere
+  d'occhio per le guide.
+- Tribe ha una pagina per ogni corso, anche posturale e difesa personale: stessa impostazione di
+  Medusa, con pagine più povere.
+- Quattro concorrenti su dieci non hanno un sito: per loro contano Google Maps e le recensioni.
