@@ -294,4 +294,4 @@ Potrebbe interessarti
 
 Gli altri corsi
 
-Ultimo aggiornamento: 8 novembre 2026
+Ultimo aggiornamento: 5 dicembre 2026
