@@ -43,7 +43,13 @@ Fonti usate:
 - Durate in vendita: mensile, semestrale, annuale. Niente più quadrimestrali (dicembre 2026). [P]
 - Prima lezione gratuita su prenotazione, per tutti i corsi. [P]
 - Offerta d'ingresso attuale: Natale in Movimento (landing `natale-in-movimento.html`, mai
-  indicizzata). Fino a quando dura: **da chiedere a Lorenzo**.
+  indicizzata), fino al 24 dicembre secondo il sito. Cosa viene dopo lo dice la campagna del 23/12
+  (Lorenzo, 5/12). [P]
+- Durata: più è lunga, meno costa al mese, ma il punto è la costanza; per gli agonisti del Team Last
+  Round l'annuale è l'unica scelta sensata (stagione di gare e preparazione). Rate con il pagamento
+  rateale di Alma, dettagli al desk. Inclusi: tutti gli orari del corso, scheda pesi gratuita se c'è
+  la sala pesi, convenzione per il certificato medico. Niente tabella FAMILY per 2/3/4 persone.
+  (Lorenzo, 5/12)
 
 ## Divieti di scrittura
 
@@ -53,6 +59,6 @@ nella scheda. [P]
 
 ## Dati che mancano
 
-- Fine dell'offerta Natale in Movimento e offerta d'ingresso di gennaio.
+- Offerta d'ingresso di gennaio (dopo la campagna del 23/12).
 - Contatti mensili arrivati dal sito (modulo e WhatsApp) per confrontarli con Search Console.
 - Dati del Profilo Google (chiamate, indicazioni stradali, clic al sito): non letti in questo giro.

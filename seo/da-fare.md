@@ -5,14 +5,7 @@ Aggiornata il 5/12/2026.
 
 ## In attesa di Lorenzo
 
-1. **Prezzi e abbonamenti sulla stessa ricerca.** `prezzi.html` non è indicizzata e somiglia per metà
-   ad `abbonamenti.html`, che Google usa già per "medusa gym prezzi". Due strade:
-   a) unire: `prezzi.html` in redirect 301 su `abbonamenti.html#prezzi` (la pagina non ha traffico);
-   b) tenerle tutte e due e dare a `prezzi.html` qualcosa che l'altra non ha (es. cosa cambia tra
-      mensile, semestrale e annuale, come funzionano le rate), con i fatti che dà Lorenzo.
-   Serve la sua scelta prima di toccare.
-2. **Concorrenti**: confermare la lista proposta il 5/12 (vedi `concorrenti/LEGGIMI.md`).
-3. **`priceRange "€€"` nei dati strutturati della home**: tenerlo o toglierlo.
+Niente.
 
 ## Da fare
 
@@ -41,5 +34,10 @@ Aggiornata il 5/12/2026.
 
 ## Fatto
 
+- 5/12/2026: prezzi.html con durata, rate, cosa è incluso e FAQ (PR #3). Al prossimo giro: controllare in Search Console se passa a "indicizzata".
+
+- 5/12/2026: `priceRange "€€"` nella home resta (decisione di Lorenzo).
+- 5/12/2026: concorrenti confermati, vedi `concorrenti/LEGGIMI.md`.
+
 - 5/12/2026: link tra corsi e guide, snippet guida functional, snippet pagina Tuscolana,
-  description di `prezzi.html` (PR `seo-primo-giro-0512`).
+  description di `prezzi.html` (PR #1, pubblicata il 5/12 con l'ok di Lorenzo).
