@@ -4,7 +4,7 @@ title: "Autodifesa PATH a Roma Cinecittà | Medusa Gym"
 description: "Autodifesa PATH a Roma Cinecittà con il Maestro Roberto Boi: difesa personale per tutti, martedì e giovedì 20.30-22.00. Prova gratuita su prenotazione."
 resource: "https://www.medusagym.it/corsi/autodifesa-path.html"
 tags: ["corso", "autodifesa-path"]
-timestamp: "2026-12-04"
+timestamp: "2026-12-05"
 ---
 # Autodifesa PATH a Roma Cinecittà | Medusa Gym
 
@@ -18,7 +18,7 @@ Fight · Roma Cinecittà
 
 # Autodifesa PATH - Difesa personale per la vita di tutti i giorni
 
-Un corso di difesa personale pensato per la vita di tutti i giorni e aperto a tutti: non serve essere allenati né avere mai fatto sport da combattimento. Con il Maestro Roberto Boi impari a riconoscere il pericolo, a gestirlo e, se serve, a reagire.
+Un corso di difesa personale pensato per la vita di tutti i giorni e aperto a tutti: non serve essere allenati né avere mai fatto sport da combattimento. Con il Maestro Roberto Boi impari a riconoscere il pericolo, a gestirlo e, se serve, a reagire. Siamo a Roma Cinecittà, in zona Appio Claudio: comodi da tutta Roma sud, a pochi minuti dalla metro A Giulio Agricola.
 
 [Prenota la prova gratuita di autodifesa →](https://www.medusagym.it/corsi/autodifesa-path.html#prova)
 [Guarda gli orari](https://www.medusagym.it/corsi/autodifesa-path.html#orari)
@@ -217,7 +217,11 @@ Il martedì e il giovedì dalle 20.30 alle 22.00.
 
 ### Il corso di autodifesa è adatto alle donne?
 
-Sì, il corso è aperto a tutti, donne e uomini, di qualsiasi livello.
+Sì. È un corso di autodifesa adatto alle donne e aperto a tutti, donne e uomini, di qualsiasi livello e senza preparazione atletica. Si tiene alla Medusa Gym di Roma Cinecittà, comoda da tutta Roma sud, il martedì e il giovedì dalle 20.30 alle 22.00. La prima lezione è gratuita.
+
+### Dove si fa un corso di autodifesa a Roma sud?
+
+Alla Medusa Gym di Roma Cinecittà, in Via Quinto Sertorio 24 (zona Appio Claudio): il corso di autodifesa PATH con il Maestro Roberto Boi si tiene il martedì e il giovedì dalle 20.30 alle 22.00, è aperto a donne e uomini e non richiede preparazione. Si arriva con la metro A, fermate Giulio Agricola e Subaugusta.
 
 ### Cosa serve per iniziare?
 
@@ -244,4 +248,4 @@ Potrebbe interessarti
 
 Gli altri corsi
 
-Ultimo aggiornamento: 8 novembre 2026
+Ultimo aggiornamento: 5 dicembre 2026

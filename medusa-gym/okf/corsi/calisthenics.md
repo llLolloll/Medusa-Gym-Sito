@@ -18,7 +18,7 @@ Fitness · Roma Cinecittà
 
 # Calisthenics - Corpo libero alla sbarra, dal base all’avanzato
 
-Trazioni, dip, piegamenti e skill a corpo libero, dal primo appeso alla sbarra fino agli elementi avanzati. Con Yvonne Rivellini ti alleni nel gruppo base, avanzato o misto, qualunque sia il tuo obiettivo.
+Trazioni, dip, piegamenti e skill a corpo libero, dal primo appeso alla sbarra fino agli elementi avanzati. Con Yvonne Rivellini ti alleni nel gruppo base, avanzato o misto, qualunque sia il tuo obiettivo. Siamo a Roma Cinecittà, in zona Appio Claudio: comodi da tutta Roma sud, a pochi minuti dalla metro A Giulio Agricola.
 
 [Prenota la prova gratuita di calisthenics →](https://www.medusagym.it/corsi/calisthenics.html#prova)
 [Guarda gli orari](https://www.medusagym.it/corsi/calisthenics.html#orari)
@@ -265,6 +265,10 @@ Sì, vale per tutti i corsi e va prenotata: compila il [modulo sul sito](https:/
 
 Alla Medusa Gym, in Via Quinto Sertorio 24, a pochi minuti dalla metro A Giulio Agricola, con Yvonne Rivellini.
 
+### C’è un corso di calisthenics per principianti a Roma sud?
+
+Sì: alla Medusa Gym di Roma Cinecittà, in Via Quinto Sertorio 24, il gruppo base del martedì e del giovedì dalle 18.00 alle 19.00 parte da zero, anche se non sai ancora fare una trazione. È comoda da Tuscolano, Quadraro, Don Bosco, Appio Claudio e dal resto di Roma sud con la metro A, fermata Giulio Agricola. La prima lezione è gratuita.
+
 ### Devo saper fare le trazioni per iniziare?
 
 No. Il gruppo base parte dai fondamentali, con progressioni ed elastici quando servono.
@@ -290,4 +294,4 @@ Potrebbe interessarti
 
 Gli altri corsi
 
-Ultimo aggiornamento: 8 novembre 2026
+Ultimo aggiornamento: 5 dicembre 2026

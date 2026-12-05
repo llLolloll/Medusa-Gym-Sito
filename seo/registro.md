@@ -9,3 +9,6 @@ Le modifiche in attesa di ok stanno in `da-fare.md`.
 | 5/12/2026 | Title, description e primo paragrafo con "allenamento funzionale" | guide/functional-training-cos-e.html | #1 |
 | 5/12/2026 | Description con metro Giulio Agricola, scheda pesi gratuita, 3 ring e 4,8 su Google | palestra-tuscolana.html | #1 |
 | 5/12/2026 | Description accorciata da 203 a 152 caratteri | prezzi.html | #1 |
+| 2026-12-05 | "Roma sud" nel primo paragrafo, in areaServed e nella descrizione del corso; FAQ nuova "calisthenics per principianti a Roma sud" | corsi/calisthenics.html | seo-roma-sud-0512 |
+| 2026-12-05 | "Roma sud" nel primo paragrafo, in areaServed e nella descrizione; risposta "adatto alle donne" riscritta; FAQ nuova "autodifesa a Roma sud" | corsi/autodifesa-path.html | seo-roma-sud-0512 |
+| 5/12/2026 | Sezioni durata, rate (Alma), cosa è incluso e 6 FAQ visibili | prezzi.html | #3 |

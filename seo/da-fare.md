@@ -5,9 +5,7 @@ Aggiornata il 5/12/2026.
 
 ## In attesa di Lorenzo
 
-1. **Ok alla PR `seo-prezzi-0512`**: `prezzi.html` con durata, rate, cosa è incluso e FAQ visibili.
-   Decisione del 5/12: le due pagine restano, `prezzi.html` riceve contenuto che `abbonamenti.html`
-   non ha. Dopo la pubblicazione, ricontrollare in Search Console se passa a "indicizzata".
+Niente.
 
 ## Da fare
 
@@ -35,6 +33,8 @@ Aggiornata il 5/12/2026.
 9. Lista directory e portali con il testo pronto (dopo il giro delle domande AI).
 
 ## Fatto
+
+- 5/12/2026: prezzi.html con durata, rate, cosa è incluso e FAQ (PR #3). Al prossimo giro: controllare in Search Console se passa a "indicizzata".
 
 - 5/12/2026: `priceRange "€€"` nella home resta (decisione di Lorenzo).
 - 5/12/2026: concorrenti confermati, vedi `concorrenti/LEGGIMI.md`.
