@@ -4,7 +4,7 @@ title: "Calisthenics a Roma Cinecittà | Base, avanzato | Medusa Gym"
 description: "Calisthenics a Roma Cinecittà con Yvonne Rivellini: gruppi base, avanzato e misto, dalle prime trazioni alle skill. Prova gratuita su prenotazione."
 resource: "https://www.medusagym.it/corsi/calisthenics.html"
 tags: ["corso", "calisthenics"]
-timestamp: "2026-12-04"
+timestamp: "2026-12-05"
 ---
 # Calisthenics a Roma Cinecittà | Base, avanzato | Medusa Gym
 
@@ -275,7 +275,7 @@ Dopo il gruppo base o con esperienza precedente, su valutazione dell’istruttri
 
 Altre domande su iscrizione, orari e pagamenti? [Leggi tutte le domande frequenti](https://www.medusagym.it/domande-frequenti.html).
 
-Vieni da Quadraro, Tuscolano, Appio Claudio o Don Bosco? Siamo tra le fermate Subaugusta e Giulio Agricola della metro A: [ecco come arrivare](https://www.medusagym.it/come-arrivare.html). Prima volta in palestra? [Parti da qui](https://www.medusagym.it/palestra-principianti.html).
+Vieni da Quadraro, Tuscolano, Appio Claudio o Don Bosco? Siamo tra le fermate Subaugusta e Giulio Agricola della metro A: [ecco come arrivare](https://www.medusagym.it/come-arrivare.html). Prima volta in palestra? [Parti da qui](https://www.medusagym.it/palestra-principianti.html). Non fai ancora una trazione? Leggi [come iniziare calisthenics da zero](https://www.medusagym.it/guide/calisthenics-da-zero.html).
 
 Il primo passo
 

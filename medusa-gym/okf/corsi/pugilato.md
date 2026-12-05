@@ -4,7 +4,7 @@ title: "Boxe a Roma Cinecittà | Corso di pugilato | Medusa Gym"
 description: "Pugilato a Roma Cinecittà con tecnico FPI: lezioni per tutti i livelli, mattina, pranzo, sera e sabato. Boxe amatoriale o agonistica. Prova gratuita."
 resource: "https://www.medusagym.it/corsi/pugilato.html"
 tags: ["corso", "pugilato"]
-timestamp: "2026-12-04"
+timestamp: "2026-12-05"
 ---
 # Boxe a Roma Cinecittà | Corso di pugilato | Medusa Gym
 
@@ -247,7 +247,7 @@ Sì, vale per tutti i corsi e va prenotata: compila il [modulo sul sito](https:/
 
 Altre domande su iscrizione, orari e pagamenti? [Leggi tutte le domande frequenti](https://www.medusagym.it/domande-frequenti.html).
 
-Vieni da Quadraro, Tuscolano, Appio Claudio o Don Bosco? Siamo tra le fermate Subaugusta e Giulio Agricola della metro A: [ecco come arrivare](https://www.medusagym.it/come-arrivare.html). Prima volta in palestra? [Parti da qui](https://www.medusagym.it/palestra-principianti.html).
+Vieni da Quadraro, Tuscolano, Appio Claudio o Don Bosco? Siamo tra le fermate Subaugusta e Giulio Agricola della metro A: [ecco come arrivare](https://www.medusagym.it/come-arrivare.html). Prima volta in palestra? [Parti da qui](https://www.medusagym.it/palestra-principianti.html). Hai più di 40 anni? [Si può iniziare pugilato anche dopo i 40](https://www.medusagym.it/guide/pugilato-dopo-i-40-anni.html). Non sai se scegliere pugilato o kickboxing? Ecco [le differenze tra boxe e kickboxing](https://www.medusagym.it/guide/kickboxing-o-pugilato.html).
 
 Il primo passo
 

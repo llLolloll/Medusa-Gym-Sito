@@ -1,6 +1,6 @@
 # Prezzi abbonamenti palestra | Medusa Gym Roma Cinecittà
 
-> Prezzi degli abbonamenti Medusa Gym a Roma Cinecittà: ONE da 46 € al mese, OPEN da 60 € al mese, FAMILY da 25 € al mese a testa per 2, 3 o 4 persone dello stesso nucleo familiare. Prima lezione gratuita.
+> Prezzi Medusa Gym a Roma Cinecittà: ONE da 46 € al mese, OPEN da 60 € al mese, FAMILY da 25 € al mese a testa (stesso nucleo familiare). Prova gratuita.
 
 Fonte: https://www.medusagym.it/prezzi.html
 

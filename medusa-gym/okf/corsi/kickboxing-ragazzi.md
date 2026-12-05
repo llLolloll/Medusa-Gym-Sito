@@ -4,7 +4,7 @@ title: "Kickboxing bambini 9-14 anni a Roma Cinecittà | Medusa Gym"
 description: "Kickboxing per ragazzi dai 9 ai 14 anni a Roma Cinecittà con Marika Pagliaroli: senza contatto, cinture e gradi. Martedì e giovedì 17.30. Prova gratuita."
 resource: "https://www.medusagym.it/corsi/kickboxing-ragazzi.html"
 tags: ["corso", "kickboxing-ragazzi"]
-timestamp: "2026-12-04"
+timestamp: "2026-12-05"
 ---
 # Kickboxing bambini 9-14 anni a Roma Cinecittà | Medusa Gym
 
@@ -258,7 +258,7 @@ Il martedì e il giovedì dalle 17.30 alle 19.00, con la Maestra Marika Pagliaro
 
 Altre domande su iscrizione, orari e pagamenti? [Leggi tutte le domande frequenti](https://www.medusagym.it/domande-frequenti.html).
 
-Vieni da Quadraro, Tuscolano, Appio Claudio o Don Bosco? Siamo tra le fermate Subaugusta e Giulio Agricola della metro A: [ecco come arrivare](https://www.medusagym.it/come-arrivare.html). Prima volta in palestra? [Parti da qui](https://www.medusagym.it/palestra-principianti.html).
+Vieni da Quadraro, Tuscolano, Appio Claudio o Don Bosco? Siamo tra le fermate Subaugusta e Giulio Agricola della metro A: [ecco come arrivare](https://www.medusagym.it/come-arrivare.html). Prima volta in palestra? [Parti da qui](https://www.medusagym.it/palestra-principianti.html). Ti chiedi se tuo figlio ha l’età giusta? Leggi [a che età si può iniziare kickboxing](https://www.medusagym.it/guide/a-che-eta-iniziare-kickboxing.html).
 
 Il primo passo
 

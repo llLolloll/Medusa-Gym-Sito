@@ -4,7 +4,7 @@ title: "Ginnastica posturale ATS a Roma Cinecittà | Medusa Gym"
 description: "Ginnastica posturale metodo ATS a Roma Cinecittà con Ermenegildo Pagliaroli: valutazione iniziale e piccoli gruppi. Prova gratuita su prenotazione."
 resource: "https://www.medusagym.it/corsi/ginnastica-posturale.html"
 tags: ["corso", "ginnastica-posturale"]
-timestamp: "2026-12-04"
+timestamp: "2026-12-05"
 ---
 # Ginnastica posturale ATS a Roma Cinecittà | Medusa Gym
 
@@ -253,7 +253,7 @@ Dipende dalla persona e dalla costanza. Cataldo, classe 1957, frequenta due o tr
 
 Altre domande su iscrizione, orari e pagamenti? [Leggi tutte le domande frequenti](https://www.medusagym.it/domande-frequenti.html).
 
-Vieni da Quadraro, Tuscolano, Appio Claudio o Don Bosco? Siamo tra le fermate Subaugusta e Giulio Agricola della metro A: [ecco come arrivare](https://www.medusagym.it/come-arrivare.html). Prima volta in palestra? [Parti da qui](https://www.medusagym.it/palestra-principianti.html).
+Vieni da Quadraro, Tuscolano, Appio Claudio o Don Bosco? Siamo tra le fermate Subaugusta e Giulio Agricola della metro A: [ecco come arrivare](https://www.medusagym.it/come-arrivare.html). Prima volta in palestra? [Parti da qui](https://www.medusagym.it/palestra-principianti.html). Vuoi capire meglio? Leggi [a cosa serve la ginnastica posturale](https://www.medusagym.it/guide/ginnastica-posturale-a-cosa-serve.html) e [se aiuta con il mal di schiena](https://www.medusagym.it/guide/mal-di-schiena-ginnastica-posturale.html).
 
 Il primo passo
 

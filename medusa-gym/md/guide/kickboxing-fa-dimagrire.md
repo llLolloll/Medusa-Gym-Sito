@@ -66,11 +66,11 @@ Cos'è il metodo ATS, per chi è indicato e cosa aspettarti dalla prima lezione.
 
 ### Come scegliere una palestra: 8 domande da fare
 
-Obiettivo, posizione, orari, istruttori, prova e contratto: cosa chiedere prima di iscriverti.](https://www.medusagym.it/guide/come-scegliere-una-palestra.html) [- Over 55
+Obiettivo, posizione, orari, istruttori, prova e contratto: cosa chiedere prima di iscriverti.](https://www.medusagym.it/guide/come-scegliere-una-palestra.html) [- Fight
 
-### Ginnastica dolce over 60 a Roma
+### Differenza tra kickboxing e muay thai
 
-Come funziona Active Senior: orari, a chi è adatto, cosa portare e come provare gratis.](https://www.medusagym.it/guide/ginnastica-dolce-over-60-roma.html) [- Documenti
+Gomitate, ginocchiate, clinch: cosa cambia davvero e da dove partire.](https://www.medusagym.it/guide/kickboxing-o-muay-thai.html) [- Documenti
 
 ### Certificato medico per la palestra: serve?
 
