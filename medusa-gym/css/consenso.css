@@ -86,3 +86,5 @@
 #cc-main .pm .pm__btn[data-role="necessary"],#cc-main .pm .pm__btn[data-role="save"]{background:var(--cc-btn-secondary-bg);color:var(--cc-btn-secondary-color);border-color:var(--cc-btn-secondary-border-color)}
 #cc-main .pm .pm__btn[data-role="necessary"]:hover,#cc-main .pm .pm__btn[data-role="save"]:hover{background:var(--cc-btn-secondary-hover-bg);color:#fff;border-color:var(--cc-btn-secondary-hover-border-color)}
 #cc-main .pm .pm__btn[data-role="all"]{background:var(--cc-btn-primary-bg);color:var(--cc-btn-primary-color);border-color:var(--cc-btn-primary-border-color)}
+/* PC: un po' di spazio tra il link in alto e "Accetta tutto" */
+@media (min-width:641px){#cc-main .cm.cm--cloud .cm__btns{padding-top:34px!important}}
