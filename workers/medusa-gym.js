@@ -173,7 +173,8 @@ async function conta(request, env) {
   if (!EVENTI_CONTA.includes(e)) return new Response(null, { status: 400 });
   const riga = { e, p: pulisci(d.p, 80) || '/', c: pulisci(d.c, 60), dove: pulisci(d.dove, 30) };
   const giorno = new Date(Date.now() + 3600 * 1000).toISOString().slice(0, 10); // ora italiana (circa)
-  const chiave = 'conta:' + giorno + ':' + e + ':' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+  // tutto nel nome della chiave (i metadati non sempre tornano nella lista): conta:giorno:evento:dove:campagna:pagina:casuale
+  const chiave = ['conta', giorno, e, riga.dove, riga.c, riga.p, Date.now().toString(36) + Math.random().toString(36).slice(2, 6)].join(':');
   if (env.CONSENSI) await env.CONSENSI.put(chiave, '1', { metadata: riga, expirationTtl: 60 * 60 * 24 * 400 });
   else console.log('conta', JSON.stringify(riga));
   return new Response(null, { status: 204, headers: { 'cache-control': 'no-store' } });
@@ -185,17 +186,14 @@ async function reportConta(url, env) {
   const giorni = Math.min(Math.max(parseInt(url.searchParams.get('giorni') || '30', 10) || 30, 1), 400);
   const dal = new Date(Date.now() + 3600 * 1000 - (giorni - 1) * 86400000).toISOString().slice(0, 10);
   const righe = [];
-  let cursor, diag = '';
-  if (url.searchParams.get('diag') && env.CONSENSI) {
-    try {
-      const l1 = await env.CONSENSI.list({ limit: 20 });
-      diag = 'chiavi totali (prime 20): ' + l1.keys.length + ' · ' + l1.keys.map((k) => k.name.slice(0, 30)).join(' | ');
-    } catch (e) { diag = 'errore: ' + e.message; }
-  }
+  let cursor;
   if (env.CONSENSI) {
     do {
       const r = await env.CONSENSI.list({ prefix: 'conta:', cursor });
-      for (const k of r.keys) { const g = k.name.slice(6, 16); if (g >= dal && k.metadata) righe.push({ g, ...k.metadata }); }
+      for (const k of r.keys) {
+        const [, g, e, dove, c, p] = k.name.split(':');
+        if (g >= dal && EVENTI_CONTA.includes(e)) righe.push({ g, e, dove, c, p });
+      }
       cursor = r.list_complete ? null : r.cursor;
     } while (cursor);
   }
@@ -216,7 +214,7 @@ async function reportConta(url, env) {
     '<style>body{font-family:system-ui,sans-serif;background:#0a0a0a;color:#eee;margin:0;padding:20px;max-width:900px}h1{color:#39FF14}h2{margin-top:28px;font-size:1.1rem}table{border-collapse:collapse;width:100%;font-size:14px}td,th{border-bottom:1px solid #333;padding:6px 8px;text-align:right}td:first-child,th:first-child{text-align:left}th{color:#39FF14}a{color:#39FF14}</style></head><body>' +
     '<h1>Contatore anonimo Medusa</h1><p>Clic su WhatsApp, chiamate e moduli inviati da tutti i visitatori, anche da chi rifiuta i cookie. Nessun dato personale. Periodo: ' + giorni + ' giorni (dal ' + dal + '). ' +
     '<a href="?k=' + esc(url.searchParams.get('k')) + '&giorni=7">7 gg</a> · <a href="?k=' + esc(url.searchParams.get('k')) + '&giorni=30">30 gg</a> · <a href="?k=' + esc(url.searchParams.get('k')) + '&giorni=90">90 gg</a></p>' +
-    '<p style="color:#888;font-size:12px">Archivio: ' + (env.CONSENSI ? 'collegato' : 'NON collegato') + ' · eventi letti: ' + righe.length + (diag ? ' · ' + esc(diag) : '') + '</p>' +
+    '<p style="color:#888;font-size:12px">Archivio: ' + (env.CONSENSI ? 'collegato' : 'NON collegato') + ' · eventi: ' + righe.length + '</p>' +
     tab('Totale', tutti, 'Periodo') +
     tab('Per giorno', somma((r) => r.g).sort((a, b) => (a[0] < b[0] ? 1 : -1)), 'Giorno') +
     tab('Per campagna (utm_campaign)', ord(somma((r) => r.c)), 'Campagna') +
