@@ -192,7 +192,7 @@ async function reportConta(url, env) {
       const r = await env.CONSENSI.list({ prefix: 'conta:', cursor });
       for (const k of r.keys) {
         const parti = k.name.split(':');
-        if (parti.length !== 8) continue; // prove vecchie
+        if (parti.length !== 7) continue; // prove vecchie
         const [, g, e, dove, c, p] = parti;
         if (g >= dal && EVENTI_CONTA.includes(e) && !c.startsWith('test')) righe.push({ g, e, dove, c, p });
       }
