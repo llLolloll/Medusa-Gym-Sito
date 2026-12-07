@@ -44,7 +44,7 @@
 }
 #cc-main .cm,#cc-main .pm{border:1px solid rgba(57,255,20,.28);box-shadow:0 10px 40px rgba(0,0,0,.6),0 0 24px rgba(57,255,20,.08)}
 #cc-main .cm__title,#cc-main .pm__title,#cc-main .pm__section-title{font-family:'Bebas Neue',sans-serif;font-weight:400;letter-spacing:.04em}
-#cc-main .cm__title{font-size:1.45rem;line-height:1.1;padding-right:170px}
+#cc-main .cm .cm__title{font-size:1.45rem;line-height:1.1;padding-right:170px!important}
 #cc-main .pm__title{font-size:1.6rem}
 #cc-main .pm__section-title{font-size:1.15rem}
 #cc-main .cm__btn,#cc-main .pm__btn{font-family:'Bebas Neue',sans-serif;font-weight:400;font-size:1.05rem;letter-spacing:.06em;min-height:44px}
@@ -57,12 +57,14 @@
 /* Telefono: banner compatto, bottoni affiancati */
 @media (max-width:640px){
   #cc-main .cm{left:8px!important;right:8px!important;bottom:8px!important;max-width:none;width:auto}
-  #cc-main .cm__texts{padding-top:12px}
-  #cc-main .cm__title{font-size:1.2rem;padding-right:160px}
-  #cc-main .cm__desc{font-size:12px;line-height:1.4;max-height:none}
-  #cc-main .cm__btn-group{flex-direction:row}
-  #cc-main .cm__btn{font-size:.98rem}
+  #cc-main .cm .cm__texts{padding:12px 14px 4px!important}
+  #cc-main .cm .cm__title{font-size:1.1rem;padding:0 150px 0 0!important;margin:0 0 6px}
+  #cc-main .cm .cm__desc{font-size:12px;line-height:1.38;padding:0!important;max-height:none;margin:0}
+  #cc-main .cm .cm__btns{flex-direction:row!important;gap:8px;padding:10px 14px 10px!important;border-top:0}
+  #cc-main .cm .cm__btn-group{flex:1 1 0;margin:0}
+  #cc-main .cm .cm__btn{font-size:.95rem;min-height:42px;padding:0 6px;margin:0}
   #cc-main .cm__btn[data-role="necessary"]{top:6px;right:6px;font-size:12px}
+  #cc-main .cm .cm__footer{padding:4px 14px 8px}
 }
 /* Pallino per cambiare scelta: in basso a sinistra, sopra la barra del telefono */
 #mg-ck-badge{position:fixed;left:20px;bottom:20px;z-index:880;width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(15,15,15,.85);color:#39FF14;border:1px solid rgba(57,255,20,.35);box-shadow:0 4px 16px rgba(0,0,0,.5);cursor:pointer;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
