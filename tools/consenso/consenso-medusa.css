@@ -88,3 +88,5 @@
 /* PC: un po' di spazio tra il link in alto e "Accetta tutto" */
 /* spazio sopra il titolo per il link in alto a sinistra */
 #cc-main .cm .cm__texts{padding-top:34px!important}
+/* PC: link staccato dal bordo in alto */
+@media (min-width:641px){#cc-main .cm__btn[data-role="necessary"]{top:8px}#cc-main .cm .cm__texts{padding-top:40px!important}}
