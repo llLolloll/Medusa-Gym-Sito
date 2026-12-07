@@ -53,7 +53,7 @@
 #cc-main .cm__footer{font-size:.78rem}
 /* "Continua senza accettare": link piccolo in alto a destra, come prima */
 #cc-main .cm__body{position:relative}
-#cc-main .cm__btn[data-role="necessary"]{position:absolute;top:14px;right:14px;width:auto;min-height:44px;padding:0 6px;margin:0;background:transparent;border:0;box-shadow:none;color:#d0d0d0;font-family:'Archivo',system-ui,sans-serif;font-size:12.5px;letter-spacing:0;text-decoration:underline;text-underline-offset:2px;white-space:nowrap}
+#cc-main .cm__btn[data-role="necessary"]{position:absolute;top:6px;right:10px;width:auto;min-height:32px;padding:0 4px;margin:0;background:transparent;border:0;box-shadow:none;color:#a8a8a8;font-family:'Archivo',system-ui,sans-serif;font-size:11.5px;letter-spacing:0;text-decoration:underline;text-underline-offset:2px;white-space:nowrap}
 #cc-main .cm__btn[data-role="necessary"]:hover{color:#fff;background:transparent}
 /* PC: banner al centro in basso, largo e basso, lontano dai bottoni WhatsApp e Prova gratis a destra */
 @media (min-width:901px){
@@ -72,7 +72,7 @@
   #cc-main .cm .cm__btns{flex-direction:row!important;gap:8px;padding:10px 14px 10px!important;border-top:0}
   #cc-main .cm .cm__btn-group{flex:1 1 0;margin:0}
   #cc-main .cm .cm__btn{font-size:.95rem;min-height:44px;height:44px;padding:0 6px;margin:0!important}
-  #cc-main .cm__btn[data-role="necessary"]{top:6px;right:6px;font-size:12px}
+  #cc-main .cm__btn[data-role="necessary"]{top:2px;right:6px;font-size:11px}
   #cc-main .cm .cm__footer{padding:4px 14px 8px}
   /* sopra la barra in basso con WhatsApp e Prova gratis */
   body:has(.sticky-cta,.sticky) #cc-main .cm{bottom:calc(80px + env(safe-area-inset-bottom))!important}
@@ -81,3 +81,8 @@
 #mg-ck-badge{position:fixed;left:20px;bottom:20px;z-index:880;width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(15,15,15,.85);color:#39FF14;border:1px solid rgba(57,255,20,.35);box-shadow:0 4px 16px rgba(0,0,0,.5);cursor:pointer;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
 #mg-ck-badge:hover{border-color:#39FF14}
 @media (max-width:900px){#mg-ck-badge{left:10px;bottom:calc(78px + env(safe-area-inset-bottom));transform:scale(.85);transform-origin:left bottom}}
+
+/* Pannello Personalizza: solo "Accetta tutto" in verde, "Rifiuta tutto" e "Salva le scelte" grigi */
+#cc-main .pm .pm__btn[data-role="necessary"],#cc-main .pm .pm__btn[data-role="save"]{background:var(--cc-btn-secondary-bg);color:var(--cc-btn-secondary-color);border-color:var(--cc-btn-secondary-border-color)}
+#cc-main .pm .pm__btn[data-role="necessary"]:hover,#cc-main .pm .pm__btn[data-role="save"]:hover{background:var(--cc-btn-secondary-hover-bg);color:#fff;border-color:var(--cc-btn-secondary-hover-border-color)}
+#cc-main .pm .pm__btn[data-role="all"]{background:var(--cc-btn-primary-bg);color:var(--cc-btn-primary-color);border-color:var(--cc-btn-primary-border-color)}
