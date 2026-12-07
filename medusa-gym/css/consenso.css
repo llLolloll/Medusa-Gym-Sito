@@ -45,7 +45,7 @@
 }
 #cc-main .cm,#cc-main .pm{border:1px solid rgba(57,255,20,.28);box-shadow:0 10px 40px rgba(0,0,0,.6),0 0 24px rgba(57,255,20,.08)}
 #cc-main .cm__title,#cc-main .pm__title,#cc-main .pm__section-title{font-family:'Bebas Neue',sans-serif;font-weight:400;letter-spacing:.04em}
-#cc-main .cm .cm__title{font-size:1.45rem;line-height:1.1;padding-right:170px!important}
+#cc-main .cm .cm__title{font-size:1.45rem;line-height:1.1;padding-right:0!important}
 #cc-main .pm__title{font-size:1.6rem}
 #cc-main .pm__section-title{font-size:1.15rem}
 #cc-main .cm__btn,#cc-main .pm__btn{font-family:'Bebas Neue',sans-serif;font-weight:400;font-size:1.05rem;letter-spacing:.06em;min-height:44px}
@@ -53,7 +53,7 @@
 #cc-main .cm__footer{font-size:.78rem}
 /* "Continua senza accettare": link piccolo in alto a destra, come prima */
 #cc-main .cm__body{position:relative}
-#cc-main .cm__btn[data-role="necessary"]{position:absolute;top:6px;right:10px;width:auto;min-height:32px;padding:0 4px;margin:0;background:transparent;border:0;box-shadow:none;color:#a8a8a8;font-family:'Archivo',system-ui,sans-serif;font-size:11.5px;letter-spacing:0;text-decoration:underline;text-underline-offset:2px;white-space:nowrap}
+#cc-main .cm__btn[data-role="necessary"]{position:absolute;top:4px;left:18px;right:auto;width:auto;min-height:32px;padding:0 4px;margin:0;background:transparent;border:0;box-shadow:none;color:#a8a8a8;font-family:'Archivo',system-ui,sans-serif;font-size:11.5px;letter-spacing:0;text-decoration:underline;text-underline-offset:2px;white-space:nowrap}
 #cc-main .cm__btn[data-role="necessary"]:hover{color:#fff;background:transparent}
 /* PC: banner al centro in basso, largo e basso, lontano dai bottoni WhatsApp e Prova gratis a destra */
 @media (min-width:901px){
@@ -67,12 +67,12 @@
 @media (max-width:640px){
   #cc-main .cm{left:8px!important;right:8px!important;bottom:8px!important;max-width:none;width:auto}
   #cc-main .cm .cm__texts{padding:12px 14px 4px!important}
-  #cc-main .cm .cm__title{font-size:1.1rem;padding:0 150px 0 0!important;margin:0 0 6px}
+  #cc-main .cm .cm__title{font-size:1.1rem;padding:0!important;margin:0 0 6px}
   #cc-main .cm .cm__desc{font-size:12px;line-height:1.38;padding:0!important;max-height:none;margin:0}
   #cc-main .cm .cm__btns{flex-direction:row!important;gap:8px;padding:10px 14px 10px!important;border-top:0}
   #cc-main .cm .cm__btn-group{flex:1 1 0;margin:0}
   #cc-main .cm .cm__btn{font-size:.95rem;min-height:44px;height:44px;padding:0 6px;margin:0!important}
-  #cc-main .cm__btn[data-role="necessary"]{top:2px;right:6px;font-size:11px}
+  #cc-main .cm__btn[data-role="necessary"]{top:0;left:10px;right:auto;font-size:11px}
   #cc-main .cm .cm__footer{padding:4px 14px 8px}
   /* sopra la barra in basso con WhatsApp e Prova gratis */
   body:has(.sticky-cta,.sticky) #cc-main .cm{bottom:calc(80px + env(safe-area-inset-bottom))!important}
@@ -87,4 +87,5 @@
 #cc-main .pm .pm__btn[data-role="necessary"]:hover,#cc-main .pm .pm__btn[data-role="save"]:hover{background:var(--cc-btn-secondary-hover-bg);color:#fff;border-color:var(--cc-btn-secondary-hover-border-color)}
 #cc-main .pm .pm__btn[data-role="all"]{background:var(--cc-btn-primary-bg);color:var(--cc-btn-primary-color);border-color:var(--cc-btn-primary-border-color)}
 /* PC: un po' di spazio tra il link in alto e "Accetta tutto" */
-@media (min-width:641px){#cc-main .cm.cm--cloud .cm__btns{padding-top:34px!important}}
+/* spazio sopra il titolo per il link in alto a sinistra */
+#cc-main .cm .cm__texts{padding-top:30px!important}
