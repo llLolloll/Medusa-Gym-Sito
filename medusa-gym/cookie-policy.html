@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<!-- CookieYes: consenso cookie. Caricato async: GA4, GTM e Meta Pixel partono da soli solo dopo il consenso -->
-<script id="cookieyes" type="text/javascript" async src="https://cdn-cookieyes.com/client_data/6d690cd2734fc923af3cc2489d1ef379/script.js"></script>
+<!-- Consenso cookie (CookieConsent, servito dal sito, dal 12/2026 al posto di CookieYes): GA4 e Meta Pixel partono solo dopo il consenso -->
+<script src="/js/consenso.js?v=1" defer></script>
 <!-- Google Analytics 4 (G-9VVW0Y5M3H): si carica solo se l'utente accetta i cookie analitici (CookieYes) -->
 <script>
 (function(){var ID='G-9VVW0Y5M3H',on=false;
@@ -64,7 +64,7 @@ h1{font-family:var(--fh);font-size:clamp(2.4rem,7vw,3.6rem);letter-spacing:.02em
 footer{border-top:1px solid var(--bd);padding:2.5rem 1.5rem;text-align:center;color:var(--mut);font-size:.78rem}
 footer a{color:var(--mut);text-decoration:none}footer a:hover{color:var(--g)}
 
-/* Override dello stile iniettato da CookieYes */
+/* Stile del testo della policy */
 .ckbox #cky-policy-container{color:var(--txt2)}
 .ckbox #cky-policy-container h1,.ckbox .policy-content h1{font-size:1.9rem!important;line-height:1.2!important;font-family:var(--fh);letter-spacing:.04em;color:var(--txt);margin:0 0 1rem}
 .ckbox #cky-policy-container h2,.ckbox .policy-content h2{font-size:1.6rem!important;line-height:1.25!important;font-family:var(--fh);letter-spacing:.04em;color:var(--txt);margin:2rem 0 .8rem}
@@ -99,13 +99,45 @@ footer a{color:var(--mut);text-decoration:none}footer a:hover{color:var(--g)}
   <p class="lead">Qui trovi l'elenco dei cookie utilizzati su medusagym.it, a cosa servono e come puoi modificare in ogni momento le tue preferenze.</p>
 
   <div class="ckbox">
-    <!-- Start CookieYes cookie policy -->
-    <script id="cky-cookie-policy" title="false" type="text/javascript" src="https://cdn-cookieyes.com/client_data/6d690cd2734fc923af3cc2489d1ef379/cookie-policy/script.js"></script>
-    <!-- End CookieYes cookie policy -->
+    <div class="policy-content">
+      <p><strong>Data di entrata in vigore:</strong> 18 settembre 2026<br><strong>Ultimo aggiornamento:</strong> dicembre 2026</p>
+      <h2>Cosa sono i cookie?</h2>
+      <p>La presente Informativa sui cookie spiega cosa sono i cookie, come li utilizziamo, i tipi di cookie che utilizziamo (ovvero le informazioni che raccogliamo utilizzando i cookie e come tali informazioni vengono utilizzate) e come gestire le impostazioni dei cookie.</p>
+      <p>I cookie sono piccoli file di testo utilizzati per memorizzare piccole informazioni. Vengono memorizzati sul dispositivo dell'utente quando un sito web viene caricato nel browser. Questi cookie contribuiscono a garantire il corretto funzionamento del sito web, migliorano la sicurezza, offrono un'esperienza utente migliore e analizzano le prestazioni per identificare cosa funziona e dove sono necessari miglioramenti.</p>
+      <h2>Come utilizziamo i cookie?</h2>
+      <p>Come la maggior parte dei servizi online, il nostro sito web utilizza cookie di prima parte e di terze parti per vari scopi. I cookie di prima parte sono necessari principalmente per il corretto funzionamento del sito web e non raccolgono dati personali identificabili.</p>
+      <p>I cookie di terze parti utilizzati sul nostro sito web ci aiutano principalmente a comprendere le prestazioni del sito web, a tracciare il modo in cui interagisci con esso, a garantire la sicurezza dei nostri servizi, a fornire annunci pubblicitari pertinenti e a migliorare la tua esperienza complessiva, ottimizzando al contempo la velocità delle tue interazioni future con il nostro sito web.</p>
+      <h2>Tipi di cookie utilizzati</h2>
+      <h3>Necessari</h3>
+      <p>I cookie necessari sono fondamentali per le funzioni di base del sito web e il sito non funzionerà nel modo previsto senza di essi. Questi cookie non memorizzano dati identificativi personali.</p>
+      <table><thead><tr><th>Cookie</th><th>Durata</th><th>Descrizione</th></tr></thead><tbody>
+        <tr><td>mg_consenso</td><td>6 mesi</td><td>Ricorda la tua scelta sui cookie (quali categorie hai accettato e quando), così il banner non ti viene riproposto a ogni pagina. Contiene un codice casuale, nessun dato personale.</td></tr>
+      </tbody></table>
+      <h3>Analitici</h3>
+      <p>I cookie analitici vengono utilizzati per comprendere come i visitatori interagiscono con il sito web. Questi cookie aiutano a fornire informazioni sulle metriche di numero di visitatori, frequenza di rimbalzo, fonte di traffico, ecc.</p>
+      <table><thead><tr><th>Cookie</th><th>Durata</th><th>Descrizione</th></tr></thead><tbody>
+        <tr><td>_ga</td><td>1 anno 1 mese 4 giorni</td><td>Google Analytics utilizza questo cookie per calcolare i dati relativi ai visitatori, alle sessioni e alle campagne e per tracciare l'utilizzo del sito per il report analitico del sito. Il cookie memorizza le informazioni in forma anonima e assegna un numero generato in modo casuale per riconoscere i visitatori unici.</td></tr>
+        <tr><td>_ga_*</td><td>1 anno 1 mese 4 giorni</td><td>Google Analytics utilizza questo cookie per memorizzare e contare le pagine viste.</td></tr>
+      </tbody></table>
+      <h3>Pubblicitari</h3>
+      <p>I cookie pubblicitari vengono utilizzati per fornire ai visitatori annunci pubblicitari personalizzati in base alle pagine visitate in precedenza e per analizzare l'efficacia della campagna pubblicitaria.</p>
+      <table><thead><tr><th>Cookie</th><th>Durata</th><th>Descrizione</th></tr></thead><tbody>
+        <tr><td>_fbp</td><td>3 mesi</td><td>Facebook utilizza questo cookie per visualizzare annunci pubblicitari quando si è su Facebook o su una piattaforma digitale alimentata dalla pubblicità di Facebook dopo aver visitato il sito web.</td></tr>
+      </tbody></table>
+      <h2>Gestire le preferenze dei cookie</h2>
+      <h3>Preferenze relative al consenso</h3>
+      <p>Puoi modificare le impostazioni dei cookie in qualsiasi momento con il tasto &ldquo;Gestisci le preferenze cookie&rdquo; qui sotto o con l'icona in basso a sinistra in ogni pagina. Si riaprirà la finestra del consenso, dove puoi aggiornare le tue preferenze o revocare immediatamente il tuo consenso. Teniamo un registro anonimo delle scelte (codice casuale, data, categorie scelte), senza indirizzo IP né altri dati personali, per poter dimostrare il consenso come richiesto dal GDPR.</p>
+      <p>Inoltre, diversi browser offrono vari metodi per bloccare ed eliminare i cookie utilizzati dai siti web. È possibile modificare le impostazioni del browser per bloccare o eliminare i cookie. Di seguito sono riportati i link ai documenti di assistenza su come gestire ed eliminare i cookie nei principali browser web.</p>
+      <p>Chrome: <a href="https://support.google.com/accounts/answer/32050" target="_blank" rel="noopener nofollow">https://support.google.com/accounts/answer/32050</a></p>
+      <p>Safari: <a href="https://support.apple.com/en-in/guide/safari/sfri11471/mac" target="_blank" rel="noopener nofollow">https://support.apple.com/en-in/guide/safari/sfri11471/mac</a></p>
+      <p>Firefox: <a href="https://support.mozilla.org/en-US/kb/clear-cookies-and-site-data-firefox?redirectslug=delete-cookies-remove-info-websites-stored&amp;redirectlocale=en-US" target="_blank" rel="noopener nofollow">support.mozilla.org</a></p>
+      <p>Microsoft Edge: <a href="https://support.microsoft.com/en-us/microsoft-edge/delete-cookies-in-microsoft-edge-63947406-40ac-c3b8-57b9-2a946a29ae09" target="_blank" rel="noopener nofollow">support.microsoft.com</a></p>
+      <p>Qualora si stia utilizzando un browser web diverso, si prega di fare riferimento alla documentazione di assistenza ufficiale.</p>
+    </div>
   </div>
 
   <div class="prefs">
-    <button class="prefs-btn" onclick="if(window.revisitCkyConsent){revisitCkyConsent()}else{document.querySelector('.cky-btn-revisit-wrapper button,.cky-btn-revisit')?.click()}">Gestisci le preferenze cookie</button>
+    <button class="prefs-btn" onclick="if(window.CookieConsent){CookieConsent.showPreferences()}">Gestisci le preferenze cookie</button>
     <a class="prefs-btn" href="privacy-policy.html" style="text-decoration:none">Vedi la privacy policy</a>
   </div>
 </main>

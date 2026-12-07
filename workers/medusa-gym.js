@@ -51,6 +51,9 @@ async function gestisci(request, env) {
     const url = new URL(request.url);
     const path = url.pathname;
 
+    // --- Registro dei consensi cookie (banner CookieConsent, js/consenso.js) ---
+    if (path === '/api/consenso') return registraConsenso(request, env);
+
     // --- Redirect fissi ---
     if (path === '/contatti.html') return redirect301(url, '/#contatti');
     // Dal 20/11/2026 00:00 (Roma) la settimana omaggio cede il posto a Natale in Movimento (stessi parametri UTM)
@@ -114,4 +117,33 @@ async function gestisci(request, env) {
       out.headers.set('Vary', 'Accept');
     }
     return out;
+}
+
+// Registro dei consensi: salva id casuale, data, categorie, versione del banner e pagina. Niente IP, niente dati personali.
+// Se esiste il KV "CONSENSI" (wrangler.jsonc) la riga resta salvata 2 anni; senza KV finisce solo nei log del Worker.
+async function registraConsenso(request, env) {
+  if (request.method !== 'POST') return new Response(null, { status: 405, headers: { Allow: 'POST' } });
+  let d;
+  try {
+    const txt = await request.text();
+    if (txt.length > 2000) return new Response(null, { status: 413 });
+    d = JSON.parse(txt);
+  } catch (e) {
+    return new Response(null, { status: 400 });
+  }
+  const cat = Array.isArray(d.categorie) ? d.categorie.filter((c) => ['necessary', 'analytics', 'advertisement'].includes(c)) : [];
+  const riga = {
+    id: String(d.id || '').slice(0, 64),
+    tipo: d.tipo === 'modifica' ? 'modifica' : 'prima',
+    categorie: cat,
+    rev: Number(d.rev) || 0,
+    data_utente: String(d.data || '').slice(0, 40),
+    data_server: new Date().toISOString(),
+    pagina: String(d.pagina || '').slice(0, 200),
+  };
+  if (!/^[0-9a-f-]{8,64}$/i.test(riga.id)) return new Response(null, { status: 400 });
+  const chiave = riga.data_server.slice(0, 10) + ':' + riga.id + ':' + Date.now();
+  if (env.CONSENSI) await env.CONSENSI.put(chiave, JSON.stringify(riga), { expirationTtl: 60 * 60 * 24 * 730 });
+  else console.log('consenso', JSON.stringify(riga));
+  return new Response(null, { status: 204, headers: { 'cache-control': 'no-store' } });
 }

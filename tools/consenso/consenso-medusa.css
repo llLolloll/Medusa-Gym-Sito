@@ -1,0 +1,70 @@
+/* Medusa Gym: stile del banner cookie (nero, verde #39FF14, Bebas Neue + Archivo) */
+#cc-main{
+  --cc-font-family:'Archivo',system-ui,sans-serif;
+  --cc-bg:#0E0E0E;
+  --cc-primary-color:#F2F2F2;
+  --cc-secondary-color:#C8C8C8;
+  --cc-link-color:#39FF14;
+  --cc-modal-border-radius:18px;
+  --cc-btn-border-radius:999px;
+  --cc-btn-primary-bg:#39FF14;
+  --cc-btn-primary-color:#041004;
+  --cc-btn-primary-border-color:#39FF14;
+  --cc-btn-primary-hover-bg:#8CFF7B;
+  --cc-btn-primary-hover-color:#041004;
+  --cc-btn-primary-hover-border-color:#8CFF7B;
+  --cc-btn-secondary-bg:#1C1C1C;
+  --cc-btn-secondary-color:#F2F2F2;
+  --cc-btn-secondary-border-color:rgba(255,255,255,.14);
+  --cc-btn-secondary-hover-bg:#262626;
+  --cc-btn-secondary-hover-color:#fff;
+  --cc-btn-secondary-hover-border-color:rgba(57,255,20,.5);
+  --cc-separator-border-color:rgba(255,255,255,.08);
+  --cc-toggle-on-bg:#39FF14;
+  --cc-toggle-off-bg:#4a4a4a;
+  --cc-toggle-on-knob-bg:#0E0E0E;
+  --cc-toggle-off-knob-bg:#F2F2F2;
+  --cc-toggle-enabled-icon-color:#0E0E0E;
+  --cc-toggle-disabled-icon-color:#F2F2F2;
+  --cc-toggle-readonly-bg:#2a5a22;
+  --cc-toggle-readonly-knob-bg:#0E0E0E;
+  --cc-toggle-readonly-knob-icon-color:#8CFF7B;
+  --cc-section-category-border:rgba(255,255,255,.08);
+  --cc-cookie-category-block-bg:#161616;
+  --cc-cookie-category-block-border:rgba(255,255,255,.08);
+  --cc-cookie-category-block-hover-bg:#1C1C1C;
+  --cc-cookie-category-block-hover-border:rgba(57,255,20,.35);
+  --cc-cookie-category-expanded-block-bg:#161616;
+  --cc-cookie-category-expanded-block-hover-bg:#1C1C1C;
+  --cc-overlay-bg:rgba(0,0,0,.7);
+  --cc-footer-bg:#0A0A0A;
+  --cc-footer-color:#9A9A9A;
+  --cc-footer-border-color:rgba(255,255,255,.08);
+  --cc-z-index:2147483000;
+}
+#cc-main .cm,#cc-main .pm{border:1px solid rgba(57,255,20,.28);box-shadow:0 10px 40px rgba(0,0,0,.6),0 0 24px rgba(57,255,20,.08)}
+#cc-main .cm__title,#cc-main .pm__title,#cc-main .pm__section-title{font-family:'Bebas Neue',sans-serif;font-weight:400;letter-spacing:.04em}
+#cc-main .cm__title{font-size:1.45rem;line-height:1.1;padding-right:170px}
+#cc-main .pm__title{font-size:1.6rem}
+#cc-main .pm__section-title{font-size:1.15rem}
+#cc-main .cm__btn,#cc-main .pm__btn{font-family:'Bebas Neue',sans-serif;font-weight:400;font-size:1.05rem;letter-spacing:.06em;min-height:44px}
+#cc-main .pm__badge{background:rgba(57,255,20,.14);color:#8CFF7B}
+#cc-main .cm__footer{font-size:.78rem}
+/* "Continua senza accettare": link piccolo in alto a destra, come prima */
+#cc-main .cm__body{position:relative}
+#cc-main .cm__btn[data-role="necessary"]{position:absolute;top:14px;right:14px;width:auto;min-height:44px;padding:0 6px;margin:0;background:transparent;border:0;box-shadow:none;color:#d0d0d0;font-family:'Archivo',system-ui,sans-serif;font-size:12.5px;letter-spacing:0;text-decoration:underline;text-underline-offset:2px;white-space:nowrap}
+#cc-main .cm__btn[data-role="necessary"]:hover{color:#fff;background:transparent}
+/* Telefono: banner compatto, bottoni affiancati */
+@media (max-width:640px){
+  #cc-main .cm{left:8px!important;right:8px!important;bottom:8px!important;max-width:none;width:auto}
+  #cc-main .cm__texts{padding-top:12px}
+  #cc-main .cm__title{font-size:1.2rem;padding-right:160px}
+  #cc-main .cm__desc{font-size:12px;line-height:1.4;max-height:none}
+  #cc-main .cm__btn-group{flex-direction:row}
+  #cc-main .cm__btn{font-size:.98rem}
+  #cc-main .cm__btn[data-role="necessary"]{top:6px;right:6px;font-size:12px}
+}
+/* Pallino per cambiare scelta: in basso a sinistra, sopra la barra del telefono */
+#mg-ck-badge{position:fixed;left:20px;bottom:20px;z-index:880;width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(15,15,15,.85);color:#39FF14;border:1px solid rgba(57,255,20,.35);box-shadow:0 4px 16px rgba(0,0,0,.5);cursor:pointer;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+#mg-ck-badge:hover{border-color:#39FF14}
+@media (max-width:900px){#mg-ck-badge{left:10px;bottom:calc(78px + env(safe-area-inset-bottom));transform:scale(.85);transform-origin:left bottom}}
