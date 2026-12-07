@@ -63,7 +63,7 @@
     if (loaded) { go(); }
     else {
       window.MG_PROVA_CORSO = corso || ''; window.MG_PROVA_LEZ = lez || '';
-      var then = function () { load('/js/prova.js?v=5', function () { loaded = true; go(); }); };
+      var then = function () { load('/js/prova.js?v=6', function () { loaded = true; go(); }); };
       if (window.MG_PALINSESTO) then(); else load('/js/palinsesto.js?v=2', then);
     }
     try { if (window.mgTrack) window.mgTrack('form_sheet_open', { corso: corso || 'nessuno', lezione: lez ? 'scelta' : 'no' }); } catch (e) {}

@@ -293,6 +293,7 @@
     try { s.focus({ preventScroll: true }); } catch (e) {}
     if (SHEET) frm.closest('.pvs-body').scrollTop = 0;
     else { var top = s.getBoundingClientRect().top + scrollY - 120; scrollTo({ top: top, behavior: 'smooth' }); }
+    try { if (window.mgConta) window.mgConta('modulo', SHEET ? 'pagina' : 'home'); } catch (e) {}
     try { if (typeof fbq === 'function') fbq('track', 'Lead'); } catch (e) {}
     try { if (typeof gtag === 'function') gtag('event', 'generate_lead', { form_name: 'prova-gratuita', form_location: SHEET ? 'pagina' : 'home', course: F.corso || 'non_indicato', lezione: x ? 'scelta' : 'da_concordare' }); } catch (e) {}
     var ic = $('pvIcs'); if (ic) ic.addEventListener('click', function () { track('calendar_add', { corso: F.corso }); });

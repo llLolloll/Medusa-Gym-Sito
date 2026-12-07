@@ -22,7 +22,7 @@ document.addEventListener('mg_consenso_load',run);
 window.addEventListener('load',run)})();
 </script>
 <!-- Eventi del sito (CallClick via tel:, WhatsApp, CtaProva, SectionView 8s, DeepScroll 75%): vedi js/track.js -->
-<script src="js/track.js?v=2" defer></script>
+<script src="js/track.js?v=3" defer></script>
 <title>Mese Natale in Movimento · Medusa Gym Cinecittà</title>
 <meta name="description" content="Un mese su tutti i corsi di Medusa Gym a Roma Cinecittà. Paghi solo l'attivazione, nessun vincolo. 30 posti fino al 24 dicembre.">
 <meta name="robots" content="noindex">
@@ -983,6 +983,7 @@ function mostraConferma(nome, corso, g, dest){
 
   /* Conversione: parte solo qui, a invio completato (non per lista d'attesa e offerta chiusa, come nella settimana-omaggio) */
   if (!CHIUSA && !ATTESA){
+    try { if (window.mgConta) window.mgConta('modulo', 'landing'); } catch (e) {}
     try { if (typeof gtag === "function") gtag("event","generate_lead",{ form_name:"natale-in-movimento", content_category:corso }); } catch(e){}
     meta("track","Lead",{ content_name:"natale-in-movimento", content_category:corso, utm_content:qs.get("utm_content") || "nessuno", variante:V, per_chi:g ? "regalo" : "per_me" });
   }

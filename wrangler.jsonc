@@ -4,6 +4,7 @@
   "previews": {},
   "compatibility_date": "2026-10-01",
   "observability": { "enabled": true },
+  "vars": { "CONTA_CHIAVE": "OSF47VNwOftAMuxhhLhbr8fB" },
   "kv_namespaces": [{ "binding": "CONSENSI", "id": "a00c6bf1518c4bbd8151380dca658a23" }],
   "assets": {
     "directory": "./medusa-gym",

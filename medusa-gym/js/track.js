@@ -30,7 +30,19 @@
       gtag('event', name, p);
     } catch (e) {}
   }
-  window.mgTrack = ev; /* usabile dalle pagine: mgTrack('nome_evento', {parametro: 'valore'}) */
+  window.mgTrack = ev;
+
+  /* Contatore anonimo del sito (senza cookie, vale per tutti i visitatori anche senza consenso):
+     solo evento, pagina, punto della pagina e campagna utm. Niente id, niente dati del modulo. */
+  function conta(e, dove) {
+    try {
+      var c = ''; try { c = (JSON.parse(sessionStorage.getItem('mg_utm') || '{}').utm_campaign) || ''; } catch (x) {}
+      var b = JSON.stringify({ e: e, p: location.pathname.replace(/\.html$/, '') || '/', c: c, dove: dove || '' });
+      if (navigator.sendBeacon) navigator.sendBeacon('/api/conta', new Blob([b], { type: 'application/json' }));
+      else fetch('/api/conta', { method: 'POST', body: b, keepalive: true, headers: { 'content-type': 'application/json' } });
+    } catch (x) {}
+  }
+  window.mgConta = conta; /* le pagine con un modulo chiamano mgConta('modulo') dopo l'invio riuscito */ /* usabile dalle pagine: mgTrack('nome_evento', {parametro: 'valore'}) */
 
   /* Meta Pixel: eventi personalizzati per i pubblici di retargeting.
      fbq esiste solo dopo il consenso marketing, quindi senza consenso non parte nulla.
@@ -69,8 +81,8 @@
       if (a) {
         var h = a.getAttribute('href') || '';
         var where = place(a);
-        if (h.indexOf('wa.me') > -1) ev('whatsapp_click', { link_location: where });
-        else if (h.indexOf('tel:') === 0) ev('phone_click', { link_location: where });
+        if (h.indexOf('wa.me') > -1) { ev('whatsapp_click', { link_location: where }); if (/wa\.me\/\d/.test(h)) conta('whatsapp', where); }
+        else if (h.indexOf('tel:') === 0) { ev('phone_click', { link_location: where }); conta('telefono', where); }
         else if (h.indexOf('mailto:') === 0) ev('email_click', { link_location: where });
         else if (h.indexOf('google.com/maps/dir') > -1) ev('directions_click', { link_location: where });
         else {

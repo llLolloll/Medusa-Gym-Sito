@@ -23,7 +23,7 @@ document.addEventListener('mg_consenso_load',run);
 window.addEventListener('load',run)})();
 </script>
 <!-- GA4: eventi del sito: vedi js/track.js -->
-<script src="/js/track.js?v=2" defer></script>
+<script src="/js/track.js?v=3" defer></script>
 <title>Una settimana da Medusa Gym, in omaggio</title>
 <script>
 /* Precarica subito la foto della testata (prima del resto della pagina) */
@@ -683,6 +683,7 @@ function mostraConferma(nome, corso, scad){
   $("wa").href = "https://wa.me/" + WHATSAPP_NUM + "?text=" + encodeURIComponent(msgWa);
 
   /* Evento di conversione Meta: parte solo qui, a invio completato */
+  try { if (window.mgConta) window.mgConta('modulo', 'landing'); } catch (e) {}
   try { if (typeof gtag === "function" && !listaAttesa) gtag("event","generate_lead",{form_name:"settimana-omaggio",content_category:corso}); } catch(e){}
   try { if (typeof fbq === "function" && !listaAttesa) fbq("track", "Lead", {content_name: "settimana-omaggio-ott-2026", content_category: corso}); } catch(e){}
 }
