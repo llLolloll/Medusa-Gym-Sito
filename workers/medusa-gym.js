@@ -185,7 +185,13 @@ async function reportConta(url, env) {
   const giorni = Math.min(Math.max(parseInt(url.searchParams.get('giorni') || '30', 10) || 30, 1), 400);
   const dal = new Date(Date.now() + 3600 * 1000 - (giorni - 1) * 86400000).toISOString().slice(0, 10);
   const righe = [];
-  let cursor;
+  let cursor, diag = '';
+  if (url.searchParams.get('diag') && env.CONSENSI) {
+    try {
+      const l1 = await env.CONSENSI.list({ limit: 20 });
+      diag = 'chiavi totali (prime 20): ' + l1.keys.length + ' · ' + l1.keys.map((k) => k.name.slice(0, 30)).join(' | ');
+    } catch (e) { diag = 'errore: ' + e.message; }
+  }
   if (env.CONSENSI) {
     do {
       const r = await env.CONSENSI.list({ prefix: 'conta:', cursor });
@@ -210,7 +216,7 @@ async function reportConta(url, env) {
     '<style>body{font-family:system-ui,sans-serif;background:#0a0a0a;color:#eee;margin:0;padding:20px;max-width:900px}h1{color:#39FF14}h2{margin-top:28px;font-size:1.1rem}table{border-collapse:collapse;width:100%;font-size:14px}td,th{border-bottom:1px solid #333;padding:6px 8px;text-align:right}td:first-child,th:first-child{text-align:left}th{color:#39FF14}a{color:#39FF14}</style></head><body>' +
     '<h1>Contatore anonimo Medusa</h1><p>Clic su WhatsApp, chiamate e moduli inviati da tutti i visitatori, anche da chi rifiuta i cookie. Nessun dato personale. Periodo: ' + giorni + ' giorni (dal ' + dal + '). ' +
     '<a href="?k=' + esc(url.searchParams.get('k')) + '&giorni=7">7 gg</a> · <a href="?k=' + esc(url.searchParams.get('k')) + '&giorni=30">30 gg</a> · <a href="?k=' + esc(url.searchParams.get('k')) + '&giorni=90">90 gg</a></p>' +
-    '<p style="color:#888;font-size:12px">Archivio: ' + (env.CONSENSI ? 'collegato' : 'NON collegato') + ' · eventi letti: ' + righe.length + '</p>' +
+    '<p style="color:#888;font-size:12px">Archivio: ' + (env.CONSENSI ? 'collegato' : 'NON collegato') + ' · eventi letti: ' + righe.length + (diag ? ' · ' + esc(diag) : '') + '</p>' +
     tab('Totale', tutti, 'Periodo') +
     tab('Per giorno', somma((r) => r.g).sort((a, b) => (a[0] < b[0] ? 1 : -1)), 'Giorno') +
     tab('Per campagna (utm_campaign)', ord(somma((r) => r.c)), 'Campagna') +
