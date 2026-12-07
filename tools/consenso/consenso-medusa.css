@@ -87,4 +87,4 @@
 #cc-main .pm .pm__btn[data-role="all"]{background:var(--cc-btn-primary-bg);color:var(--cc-btn-primary-color);border-color:var(--cc-btn-primary-border-color)}
 /* PC: un po' di spazio tra il link in alto e "Accetta tutto" */
 /* spazio sopra il titolo per il link in alto a sinistra */
-#cc-main .cm .cm__texts{padding-top:22px!important}
+#cc-main .cm .cm__texts{padding-top:34px!important}
