@@ -23,7 +23,7 @@ var e,t;e=this,t=function(e){'use strict';const t='opt-in',o='opt-out',n='show--
   try {
     var l = document.createElement('link');
     l.rel = 'stylesheet';
-    l.href = '/css/consenso.css?v=3';
+    l.href = '/css/consenso.css?v=4';
     document.head.appendChild(l);
   } catch (e) {}
 
@@ -94,7 +94,7 @@ var e,t;e=this,t=function(e){'use strict';const t='opt-in',o='opt-out',n='show--
     disablePageInteraction: false,
     cookie: { name: 'mg_consenso', expiresAfterDays: 182, sameSite: 'Lax' },
     guiOptions: {
-      consentModal: { layout: 'box inline', position: 'bottom right', equalWeightButtons: false, flipButtons: false },
+      consentModal: { layout: 'cloud inline', position: 'bottom center', equalWeightButtons: false, flipButtons: false },
       preferencesModal: { layout: 'box', equalWeightButtons: true, flipButtons: false }
     },
     categories: {
