@@ -46,8 +46,8 @@
 
   function busy() {
     if (document.querySelector('.mg-open,#mg-panel.on,.modal.open,.no-scroll')) return true;
-    var ck = document.querySelector('.cky-consent-container,.cky-modal.cky-modal-open');
-    if (ck && ck.offsetParent !== null && !ck.classList.contains('cky-hide')) return true;
+    var h = document.documentElement.classList;
+    if (h.contains('show--consent') || h.contains('show--preferences')) return true;
     var a = document.activeElement;
     if (a && /INPUT|TEXTAREA|SELECT/.test(a.tagName)) return true;
     return false;

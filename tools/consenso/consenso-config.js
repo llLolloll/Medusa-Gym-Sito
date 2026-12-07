@@ -1,7 +1,7 @@
 /* Medusa Gym - consenso cookie (al posto di CookieYes, dicembre 2026)
    Libreria: CookieConsent 3.1.0 di Orest Bida (MIT), servita dal nostro sito: nessun servizio esterno, nessun limite di visite.
-   Compatibilita: espone window.getCkyConsent() e gli eventi "cookieyes_banner_load" / "cookieyes_consent_update",
-   cosi il codice gia presente nelle pagine (GA4 e pixel Meta) funziona senza modifiche.
+   Le pagine leggono lo stato con window.mgConsenso() e ascoltano gli eventi "mg_consenso_load" / "mg_consenso_update" (GA4 e pixel Meta).
+   Chi aveva gia scelto su CookieYes (cookie "cookieyes-consent") viene migrato una volta sola, senza rivedere il banner.
    Registro dei consensi: ogni scelta va a /api/consenso (id casuale, data, scelte, versione del banner; nessun IP, nessun dato personale).
    File generato da tools/build_consenso.py: si modifica tools/consenso/consenso-config.js e si rigenera. */
 (function () {
@@ -15,7 +15,7 @@
   try {
     var l = document.createElement('link');
     l.rel = 'stylesheet';
-    l.href = '/css/consenso.css?v=6';
+    l.href = '/css/consenso.css?v=7';
     document.head.appendChild(l);
   } catch (e) {}
 
@@ -30,8 +30,7 @@
     };
   }
   // Compatibilita con il vecchio codice CookieYes delle pagine
-  window.getCkyConsent = stato;
-  window.revisitCkyConsent = function () { CC.showPreferences(); };
+  window.mgConsenso = stato;
 
   function avvisa(nome) {
     try { document.dispatchEvent(new CustomEvent(nome, { detail: stato() })); } catch (e) {}
@@ -95,8 +94,8 @@
       advertisement: { autoClear: { cookies: [{ name: '_fbp' }] } }
     },
     onFirstConsent: function () { registra('prima'); },
-    onConsent: function () { avvisa('cookieyes_consent_update'); },
-    onChange: function () { avvisa('cookieyes_consent_update'); registra('modifica'); },
+    onConsent: function () { avvisa('mg_consenso_update'); },
+    onChange: function () { avvisa('mg_consenso_update'); registra('modifica'); },
     language: {
       default: 'it',
       translations: {
@@ -136,6 +135,6 @@
       }
     }
     badge();
-    avvisa('cookieyes_banner_load');
+    avvisa('mg_consenso_load');
   });
 })();

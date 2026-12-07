@@ -1,5 +1,5 @@
 /* Medusa Gym - tracciamento eventi GA4
-   Invia eventi a GA4 solo se gtag esiste, cioe' solo dopo il consenso analitico (CookieYes).
+   Invia eventi a GA4 solo se gtag esiste, cioe' solo dopo il consenso analitico.
    Nessun dato personale: mai testi scritti dall'utente, mai dati del form, solo etichette fisse.
    Eventi: whatsapp_click, phone_click, email_click, directions_click, social_click, cta_click,
            form_step, generate_lead (da index.html), chat_open, chat_chip, chat_message,
@@ -33,7 +33,7 @@
   window.mgTrack = ev; /* usabile dalle pagine: mgTrack('nome_evento', {parametro: 'valore'}) */
 
   /* Meta Pixel: eventi personalizzati per i pubblici di retargeting.
-     fbq esiste solo dopo il consenso marketing (CookieYes), quindi senza consenso non parte nulla.
+     fbq esiste solo dopo il consenso marketing, quindi senza consenso non parte nulla.
      Mai dati personali: solo nome della sezione, pagina e corso. */
   function meta(name, params) {
     try { if (typeof fbq === 'function') fbq('trackCustom', name, params || {}); } catch (e) {}
