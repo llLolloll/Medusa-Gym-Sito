@@ -15,7 +15,7 @@
   try {
     var l = document.createElement('link');
     l.rel = 'stylesheet';
-    l.href = '/css/consenso.css?v=8';
+    l.href = '/css/consenso.css?v=9';
     document.head.appendChild(l);
   } catch (e) {}
 
