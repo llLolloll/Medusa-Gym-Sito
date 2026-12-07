@@ -63,7 +63,7 @@
   #cc-main .cm .cm__desc{font-size:12px;line-height:1.38;padding:0!important;max-height:none;margin:0}
   #cc-main .cm .cm__btns{flex-direction:row!important;gap:8px;padding:10px 14px 10px!important;border-top:0}
   #cc-main .cm .cm__btn-group{flex:1 1 0;margin:0}
-  #cc-main .cm .cm__btn{font-size:.95rem;min-height:42px;padding:0 6px;margin:0}
+  #cc-main .cm .cm__btn{font-size:.95rem;min-height:44px;height:44px;padding:0 6px;margin:0!important}
   #cc-main .cm__btn[data-role="necessary"]{top:6px;right:6px;font-size:12px}
   #cc-main .cm .cm__footer{padding:4px 14px 8px}
 }
