@@ -1,6 +1,6 @@
 /* Medusa Gym - consenso cookie (al posto di CookieYes, dicembre 2026)
    Libreria: CookieConsent 3.1.0 di Orest Bida (MIT), servita dal nostro sito: nessun servizio esterno, nessun limite di visite.
-   Le pagine leggono lo stato con window.mgConsenso() e ascoltano gli eventi "mg_consenso_load" / "mg_consenso_update" (GA4 e pixel Meta).
+   Le pagine leggono lo stato con window.mgConsenso() e ascoltano gli eventi "mg_consenso_load" / "mg_consenso_update" (GA4, Google Ads e pixel Meta).
    Chi aveva gia scelto su CookieYes (cookie "cookieyes-consent") viene migrato una volta sola, senza rivedere il banner.
    Registro dei consensi: ogni scelta va a /api/consenso (id casuale, data, scelte, versione del banner; nessun IP, nessun dato personale).
    File generato da tools/build_consenso.py: si modifica tools/consenso/consenso-config.js e si rigenera. */
@@ -9,7 +9,7 @@
   var CC = window.CookieConsent;
   if (!CC) return;
 
-  var REV = 1; // versione del banner: se cambia testo o categorie, si alza e il banner viene richiesto di nuovo
+  var REV = 2; // versione del banner: se cambia testo o categorie, si alza e il banner viene richiesto di nuovo
 
   // CSS caricato dal JS: non blocca la pagina (meglio per Lighthouse)
   try {
@@ -74,7 +74,7 @@
     if (o.action !== 'yes') return null;
     var cat = ['necessary'];
     if (o.analytics === 'yes') cat.push('analytics');
-    if (o.advertisement === 'yes') cat.push('advertisement');
+    // Marketing non si riprende da CookieYes: dal 8/12/2026 include anche Google Ads, va richiesto di nuovo
     return cat;
   }
 
@@ -91,7 +91,7 @@
     categories: {
       necessary: { enabled: true, readOnly: true },
       analytics: { autoClear: { cookies: [{ name: /^_ga/ }] } },
-      advertisement: { autoClear: { cookies: [{ name: '_fbp' }] } }
+      advertisement: { autoClear: { cookies: [{ name: '_fbp' }, { name: /^_gcl/ }] } }
     },
     onFirstConsent: function () { registra('prima'); },
     onConsent: function () { avvisa('mg_consenso_update'); },
@@ -102,7 +102,7 @@
         it: {
           consentModal: {
             title: 'Diamo valore alla tua privacy',
-            description: 'Usiamo cookie tecnici necessari al sito e, solo con il tuo consenso, cookie di analisi (Google Analytics) e di marketing (Meta) per capire come viene usato il sito e mostrarti annunci pertinenti. Puoi cambiare scelta quando vuoi dall\'icona in basso a sinistra.',
+            description: 'Usiamo cookie tecnici necessari al sito e, solo con il tuo consenso, cookie di analisi (Google Analytics) e di marketing (Google Ads e Meta) per capire come viene usato il sito e mostrarti annunci pertinenti. Puoi cambiare scelta quando vuoi dall\'icona in basso a sinistra.',
             acceptAllBtn: 'Accetta tutto',
             acceptNecessaryBtn: 'Continua senza accettare',
             showPreferencesBtn: 'Personalizza',
@@ -119,7 +119,7 @@
               { description: 'Scegli quali cookie attivare. Puoi cambiare idea in ogni momento dall\'icona in basso a sinistra o dalla <a href="/cookie-policy.html">cookie policy</a>.' },
               { title: 'Necessari <span class="pm__badge">Sempre attivi</span>', description: 'Servono al funzionamento del sito e a ricordare la tua scelta sui cookie. Non raccolgono dati per analisi o pubblicità.', linkedCategory: 'necessary' },
               { title: 'Analisi', description: 'Google Analytics: ci dice quante persone visitano il sito, quali pagine leggono e quali bottoni usano, in forma aggregata.', linkedCategory: 'analytics' },
-              { title: 'Marketing', description: 'Pixel di Meta: misura i risultati dei nostri annunci su Facebook e Instagram e ci aiuta a mostrarli a chi può essere interessato.', linkedCategory: 'advertisement' },
+              { title: 'Marketing', description: 'Google Ads e pixel di Meta: misurano i risultati dei nostri annunci su Google, Facebook e Instagram e ci aiutano a mostrarli a chi può essere interessato.', linkedCategory: 'advertisement' },
               { title: 'Più informazioni', description: 'Per domande sui tuoi dati scrivi a <a href="mailto:medusagym2023@gmail.com">medusagym2023@gmail.com</a>. Dettagli nella <a href="/cookie-policy.html">cookie policy</a>.' }
             ]
           }
