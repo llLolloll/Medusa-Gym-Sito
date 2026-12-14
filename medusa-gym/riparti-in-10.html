@@ -524,7 +524,81 @@ footer a{color:var(--txt2)}
   .desk-ph{display:block}
   footer{padding-bottom:2.5rem}
 }
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.rv{opacity:1;transform:none;transition:none}.days i,.bubble,.price,.mq,.stage::before,.seal svg,.lim::before{animation:none!important}.bubble{opacity:1}.chart .ln{stroke-dashoffset:0;transition:none}.chart .pin{opacity:1}.msg{opacity:1;transform:none}}
+/* ===== terzo giro esperti + taste/unslop (14/12): gerarchie, ritmo, chrome quieto, un solo colore forte ===== */
+body{font-weight:400}
+.rv{transform:translateY(10px);transition:opacity .55s ease,transform .55s cubic-bezier(.2,.7,.2,1)}
+.blk{padding:3.25rem 0}
+.dreams{padding:2.5rem 0}
+#offerta.inv{margin:0}
+#include{background:var(--s1)}
+#recensioni{background:var(--s1);padding-top:3.25rem!important}
+.fear .k{color:var(--txt2)}
+.fear::after{-webkit-text-stroke:1px rgba(255,255,255,.18)}
+.fq-r{margin-top:.8rem;padding-top:.7rem;border-top:1px solid var(--bd);font-size:.9rem;font-style:normal;color:var(--txt)}
+.fq-r span{display:block;margin-top:.2rem;font-size:.75rem;color:var(--mut)}
+.strip{margin-top:1.6rem;border-radius:var(--r-lg);overflow:hidden;border:1px solid var(--bd);aspect-ratio:21/9}
+.strip img{width:100%;height:100%;object-fit:cover;object-position:50% 45%}
+.anch{margin-top:.5rem;font-size:.9rem;color:var(--txt2)}
+.offer-s{font-size:.85rem;line-height:1.45}
+.rv-all{min-height:44px;font:500 .9rem/1.2 var(--fb);letter-spacing:0;color:var(--txt2);text-decoration:underline;text-underline-offset:3px}
+.rv-all:hover{color:var(--txt)}
+.cta-mid{margin-top:1.6rem;display:grid;gap:.5rem;justify-items:start}
+.cta-mid p{font-size:.9rem;color:var(--txt2)}
+.faq-more{margin-top:1.4rem;font-size:.95rem;color:var(--txt2)}
+.faq-more a{display:inline-flex;align-items:center;min-height:44px;color:var(--g);font-weight:600}
+.usp .ph-card img{width:calc(100% + 2.4rem);margin:-1.3rem -1.2rem 1rem;aspect-ratio:16/9;object-fit:cover;max-width:none}
+.usp .ph-card{overflow:hidden}
+.tl li.rv.in .dd{box-shadow:0 0 0 4px rgba(57,255,20,.12)}
+.tl .box,.usp article,.fear,.rv-q{transition:border-color .2s ease,transform .2s ease}
+@media (hover:hover){.tl .box:hover,.usp article:hover,.fear:hover,.rv-q:hover{border-color:rgba(57,255,20,.35)}}
+.chat-b .msg:nth-child(n+9){transition-delay:1.6s}
+.oppure{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:0 1.1rem}
+.oppure b{flex-basis:100%;font-weight:500;color:var(--txt2)}
+.oppure .btn,.oppure .btn-o,.oppure .btn-wa{width:auto;min-height:44px;padding:0 .2rem;background:none!important;border:0!important;box-shadow:none!important;font-size:.92rem;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.oppure .btn-o{color:var(--txt)}
+.oppure .btn-wa{color:#25D366}
+.video{max-width:360px}
+@media (max-width:899px){
+  h2 .o{color:var(--g);-webkit-text-stroke:0}
+  .inv h2 .o{color:#041004}
+  .sub,.fear p,.tl p,.usp p,.perchi p{font-size:1rem}
+  .ph{aspect-ratio:16/9}
+  .price{left:auto;right:-.2rem;top:-.7rem}
+  .hd-cta.off{opacity:0;pointer-events:none}
+  .hd-cta{transition:opacity .2s}
+}
+@media (max-width:480px){
+  .deal{display:none}
+  .cal{padding:.55rem .7rem .5rem}
+  .cal-h{margin-bottom:.35rem}
+}
+@media (min-width:900px){
+  .blk{padding:4.5rem 0}
+  #recensioni{padding-top:4.5rem!important}
+  .tl li.w .box{grid-template-columns:1fr 1fr}
+  .tl li.w .box img{aspect-ratio:4/3!important;max-height:420px;min-height:0}
+  #problema .wrap{display:grid;grid-template-columns:1fr 1fr;gap:0 3rem;align-items:start}
+  #problema .wrap>.eyebrow,#problema .wrap>h2,#problema .wrap>.sub{grid-column:1}
+  #problema .chart{grid-column:2;grid-row:1/span 4;margin-top:0}
+  #problema .strip,#problema .fears{grid-column:1/-1}
+  #faq .wrap{max-width:1100px!important}
+  .usp{grid-template-columns:1fr 1fr;grid-auto-flow:dense}
+  .usp .ph-card{grid-row:span 2;grid-column:2}
+  .usp .ph-card img{aspect-ratio:4/3}
+  #faq .fqs{display:grid;grid-template-columns:1fr 1fr;gap:0 2rem;align-items:start}
+}
+.offer-q{margin-top:.9rem;font-size:.9rem;color:var(--txt)}
+.offer-q span{display:block;margin-top:.15rem;font-size:.75rem;color:var(--mut)}
+.lim{font-size:.9rem}
+.passi em{font-size:.8rem;color:var(--txt2)}
+@media (max-width:899px){.chat-b .msg:nth-child(3),.chat-b .msg:nth-child(4),.chat-b .msg:nth-child(13),.chat-b .msg:nth-child(14){display:none}}
+@media (min-width:900px){
+  .blk{padding:clamp(3.5rem,5vw,4.75rem) 0}
+  .wrap{width:min(1240px,100%)}
+  #problema h2,#perche h2,#obiezioni h2,#include h2{font-size:clamp(3rem,4.6vw,4.4rem)}
+  .rv-q blockquote,.usp p,.tl p,.fear p{font-size:.98rem}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.rv{opacity:1;transform:none;transition:none}.days i,.bubble,.price,.mq,.stage::before,.seal svg,.lim::before{animation:none!important}.bubble{opacity:1}.chart .ln{stroke-dashoffset:0;transition:none}.chart .pin{opacity:1}.msg{opacity:1;transform:none}.tl .box,.usp article,.fear,.rv-q{transition:none}}
 </style>
 <link rel="stylesheet" href="css/ux.css?v=20261207" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="css/ux.css?v=20261207"></noscript>
 <link rel="stylesheet" href="css/effects.css?v=9" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="css/effects.css?v=9"></noscript>
@@ -549,16 +623,16 @@ footer a{color:var(--txt2)}
       <span class="eyebrow">Riparti in 10 · Roma Cinecittà</span>
       <a class="gpill" href="#recensioni"><i>&#9733;&#9733;&#9733;&#9733;&#9733;</i>4,8 su Google · 100+ recensioni</a>
       <h1>
-        <span data-v="generale">Riparti in <span class="o">10</span> giorni.<span class="l2">Stavolta non da solo.</span></span>
-        <span data-v="google">Palestra a <span class="o">Cinecittà</span>.<span class="l2">10 giorni a 10 €.</span></span>
-        <span data-v="giapagato">Un anno pagato. <span class="o">Tre</span> settimane.<span class="l2">Stavolta ce ne accorgiamo.</span></span>
-        <span data-v="obiezione">Non serve essere <span class="o">in forma</span><span class="l2">per iniziare.</span></span>
-        <span data-v="pugilato">Gennaio ti ha già <span class="o">stancato</span>?<span class="l2">Lascialo sul sacco.</span></span>
-        <span data-v="kick">Mai tirato un <span class="o">calcio</span>?<span class="l2">Il primo te lo insegniamo noi.</span></span>
-        <span data-v="functional">Fiato corto <span class="o">dopo</span> le feste?<span class="l2">Si riparte piano.</span></span>
-        <span data-v="posturale">Schiena <span class="o">rigida</span> dopo le feste?<span class="l2">Riparti con calma.</span></span>
-        <span data-v="calisthenics">Pensi di dover essere <span class="o">già</span> allenato?<span class="l2">Si parte dalle basi.</span></span>
-        <span data-v="senior">Muoversi <span class="o">senza</span> fretta,<span class="l2">con persone della tua età.</span></span>
+        <span data-v="generale">Riparti in <span class="o">10</span> giorni.<span class="l2">Stavolta non da solo</span></span>
+        <span data-v="google">Palestra a <span class="o">Cinecittà</span>.<span class="l2">10 giorni a 10 €</span></span>
+        <span data-v="giapagato">Un anno pagato. <span class="o">Tre</span> settimane.<span class="l2">Stavolta ce ne accorgiamo</span></span>
+        <span data-v="obiezione">Non serve essere <span class="o">in forma</span><span class="l2">per iniziare</span></span>
+        <span data-v="pugilato">Gennaio ti ha già <span class="o">stancato</span>?<span class="l2">Lascialo sul sacco</span></span>
+        <span data-v="kick">Mai tirato un <span class="o">calcio</span>?<span class="l2">Il primo te lo insegniamo noi</span></span>
+        <span data-v="functional">Fiato corto <span class="o">dopo</span> le feste?<span class="l2">Si riparte piano</span></span>
+        <span data-v="posturale">Schiena <span class="o">rigida</span> dopo le feste?<span class="l2">Riparti con calma</span></span>
+        <span data-v="calisthenics">Pensi di dover essere <span class="o">già</span> allenato?<span class="l2">Si parte dalle basi</span></span>
+        <span data-v="senior">Muoversi <span class="o">senza</span> fretta,<span class="l2">con persone della tua età</span></span>
       </h1>
       <p class="lead" data-v="generale">10 giorni su tutti i corsi, con un istruttore che il primo giorno ti dice cosa fare. E se sparisci, ti scriviamo noi.</p>
       <p class="lead" data-v="google">Tutti i corsi per 10 giorni, un istruttore dal primo giorno, a due passi dalla metro Giulio Agricola.</p>
@@ -566,7 +640,7 @@ footer a{color:var(--txt2)}
       <p class="lead" data-v="obiezione">Si parte da come sei oggi. Il primo giorno nessuno ti guarda: qualcuno ti segue.</p>
       <p class="lead" data-v="pugilato">Pugilato da zero con Andrea Durazzi, tecnico FPI. Nessuno ti obbliga a fare sparring.</p>
       <p class="lead" data-v="kick">Kickboxing da zero: si parte dalla tecnica, nessuno ti butta sul ring.</p>
-      <p class="lead" data-v="functional">Functional e sala pesi con la tua scheda, e un istruttore che il primo giorno ti dice cosa fare.</p>
+      <p class="lead" data-v="functional">Functional e sala pesi, con una scheda costruita su di te dal primo giorno.</p>
       <p class="lead" data-v="posturale">Una lezione di posturale con Gildo è compresa, e per 10 giorni provi anche tutti gli altri corsi, al tuo ritmo.</p>
       <p class="lead" data-v="calisthenics">Calisthenics con Yvonne Rivellini. Il primo giorno ti segue lei, poi per 10 giorni provi anche tutti gli altri corsi.</p>
       <p class="lead" data-v="senior">Active Senior, la ginnastica dolce over 55 con Donatella. Si parte piano, e nessuno ti mette fretta.</p>
@@ -580,7 +654,7 @@ footer a{color:var(--txt2)}
         <a class="btn btn-g" href="#modulo" id="ctaHero"><span class="solo-aperta">Prenota i tuoi 10 giorni</span><span class="solo-chiusa">Avvisami alla prossima</span> &#8594;</a>
       </div>
       <p class="gar-line solo-aperta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l8 3v6c0 5-3.4 9.4-8 11-4.6-1.6-8-6-8-11V5z" fill="#39FF14"/><path d="M8 12.2l2.6 2.6L16 9.5" stroke="#0a0a0a" stroke-width="2" fill="none"/></svg><span><b>Garanzia prima lezione:</b> se non fa per te, ti ridiamo i 10 €.</span></p>
-      <p class="solo-aperta"><span class="lim" id="limHero">Posti limitati per gennaio · attivi entro 3 giorni</span></p>
+      <p class="solo-aperta"><span class="lim" id="limHero">Posti limitati per gennaio: ogni nuovo ha un istruttore il primo giorno</span></p>
       <p class="chiusa-msg solo-chiusa">Riparti in 10 si è chiuso il 31 gennaio. Lascia i tuoi dati: ti avvisiamo alla prossima occasione.</p>
       <ul class="facts" aria-label="Dove siamo">
         <li><b>Metro A</b> Giulio Agricola</li>
@@ -610,13 +684,13 @@ footer a{color:var(--txt2)}
 <section class="blk" id="problema">
   <div class="wrap">
     <span class="eyebrow rv">Il copione di gennaio</span>
-    <h2 class="rv">Lo conosci <span class="o">già</span>.</h2>
-    <p class="sub rv">Il 2 gennaio parti carico. A metà mese arriva il primo "stasera salto". A febbraio l'abbonamento è pagato e la palestra è un ricordo.</p>
+    <h2 class="rv">Lo conosci <span class="o">già</span></h2>
+    <p class="sub rv">Il 2 gennaio parti carico. A metà mese arriva il primo "stasera salto". A febbraio l'abbonamento è pagato e la palestra è un ricordo. E ogni lunedì rimandato diventa un altro "da lunedì".</p>
 
     <figure class="chart rv" id="chart">
       <svg viewBox="0 0 640 270" role="img" aria-label="Come va di solito: la voglia di allenarsi cala da inizio gennaio a febbraio. Con qualcuno che si accorge di te, resta alta.">
         <g stroke="rgba(255,255,255,.08)"><line x1="40" y1="40" x2="620" y2="40"/><line x1="40" y1="110" x2="620" y2="110"/><line x1="40" y1="180" x2="620" y2="180"/><line x1="40" y1="230" x2="620" y2="230"/></g>
-        <text class="lab" x="40" y="22" fill="rgba(242,242,242,.5)">VOGLIA DI ANDARCI</text>
+        <text class="lab" x="40" y="22" fill="rgba(242,242,242,.5)">VOGLIA DI ALLENARTI</text>
         <path class="ln" stroke="#ff6b5e" d="M40 50 C110 52 150 70 200 100 S290 150 340 172 S470 214 620 222"/>
         <path class="ln ln2" stroke="#39FF14" d="M40 58 C120 66 170 78 230 74 S360 62 430 66 S560 54 620 50"/>
         <g class="pin">
@@ -629,21 +703,22 @@ footer a{color:var(--txt2)}
       </svg>
       <div class="leg"><span style="--c:#ff6b5e">Da solo</span><span style="--c:#39FF14">Con qualcuno che si accorge di te</span></div>
     </figure>
+    <figure class="strip"><img src="images/riparti/kick-guantoni-s.webp" srcset="images/riparti/kick-guantoni-s.webp 640w, images/riparti/kick-guantoni.webp 1200w" sizes="(min-width:900px) 1100px, 92vw" width="1200" height="800" loading="lazy" decoding="async" alt="Guantoni da kickboxing in palestra a Medusa Gym"></figure>
 
     <div class="fears" data-v="generale google giapagato obiezione functional posturale calisthenics">
-      <article class="fear rv" data-n="01"><span class="k">La paura</span><h3>"Il primo giorno non saprei cosa fare."</h3><p>Entrare e sentirsi l'unico fuori posto blocca più della fatica.</p></article>
-      <article class="fear rv" data-n="02"><span class="k">Il dubbio</span><h3>"Ho già pagato una palestra e non ci sono andato."</h3><p>Un anno pagato, tre settimane di presenze. Non per pigrizia: nessuno si è accorto che eri sparito.</p></article>
-      <article class="fear rv" data-n="03"><span class="k">Il peso</span><h3>"Dopo le feste mi sento pesante."</h3><p>Il fiato corto sulle scale, i pantaloni che tirano, una stanchezza che non passa.</p></article>
+      <article class="fear rv" data-n="01"><span class="k">La paura</span><h3>"Il primo giorno non saprei cosa fare."</h3><p>Entrare e sentirsi l'unico fuori posto blocca più della fatica.</p><p class="fq-r">"Staff sempre gentile, cordiale e attento all'esigenza di ogni suo membro."<span>Patrizia · recensione Google</span></p></article>
+      <article class="fear rv" data-n="02"><span class="k">Il dubbio</span><h3>"Ho già pagato una palestra e non ci sono andato."</h3><p>Un anno pagato, tre settimane di presenze. Non per pigrizia: nessuno si è accorto che eri sparito.</p><p class="fq-r">"Ho trovato la dimensione adatta alle mie esigenze, un gruppo attivo."<span>Tiziano · recensione Google</span></p></article>
+      <article class="fear rv" data-n="03"><span class="k">Il peso</span><h3>"Dopo le feste mi sento pesante."</h3><p>Il fiato corto sulle scale, i pantaloni che tirano, una stanchezza che non passa.</p><p class="fq-r">"Si fatica tanto, ma divertendosi."<span>Massimiliano · recensione Google</span></p></article>
     </div>
     <div class="fears" data-v="pugilato kick">
-      <article class="fear rv" data-n="01"><span class="k">La paura</span><h3>"Ho paura di prendere colpi."</h3><p>Ti immagini il ring e gli agonisti dal primo giorno.</p></article>
+      <article class="fear rv" data-n="01"><span class="k">La paura</span><h3>"Ho paura di prendere colpi."</h3><p>Ti immagini il ring e gli agonisti dal primo giorno.</p><p class="fq-r">"Istruttori che ti danno il massimo per seguire i tuoi obiettivi."<span>Francesco · recensione Google</span></p></article>
       <article class="fear rv" data-n="02"><span class="k">Il dubbio</span><h3>"Non ho mai messo i guantoni."</h3><p>E non sai nemmeno come si sta in guardia.</p></article>
       <article class="fear rv" data-n="03"><span class="k">Il peso</span><h3>"Ho bisogno di sfogarmi."</h3><p>Traffico, lavoro, conti delle feste: te li porti dietro tutto il giorno.</p></article>
     </div>
     <div class="fears" data-v="senior">
-      <article class="fear rv" data-n="01"><span class="k">La paura</span><h3>"Ho paura di farmi male."</h3><p>Ginocchia, schiena, equilibrio: meglio stare fermi, ti dici.</p></article>
+      <article class="fear rv" data-n="01"><span class="k">La paura</span><h3>"Ho paura di farmi male."</h3><p>Ginocchia, schiena, equilibrio: meglio stare fermi, ti dici.</p><p class="fq-r">"Bellissimo ambiente, ottimi istruttori, Donatella magica!"<span>Lucia · recensione Google</span></p></article>
       <article class="fear rv" data-n="02"><span class="k">Il dubbio</span><h3>"Alla mia età è tardi."</h3><p>Pensi che certe cose ormai non siano più per te.</p></article>
-      <article class="fear rv" data-n="03"><span class="k">Il peso</span><h3>"In palestra sono tutti giovani."</h3><p>E non vuoi sentirti fuori posto.</p></article>
+      <article class="fear rv" data-n="03"><span class="k">Il peso</span><h3>"In palestra sono tutti giovani."</h3><p>E non vuoi sentirti fuori posto.</p><p class="fq-r">"Ambiente familiare e istruttori eccezionali!"<span>Eleonora · recensione Google</span></p></article>
     </div>
   </div>
 </section>
@@ -652,7 +727,7 @@ footer a{color:var(--txt2)}
 <section class="dreams mg-aur" id="sogni" aria-labelledby="sogniT">
   <div class="wrap">
     <span class="eyebrow rv">Quello che vuoi davvero</span>
-    <h2 class="rv" id="sogniT">Non un anno di abbonamento.</h2>
+    <h2 class="rv" id="sogniT">Non un anno di abbonamento</h2>
   </div>
   <div class="tilt" aria-hidden="true">
     <div class="mq"><span>Salire le scale senza fiatone</span><span>Staccare la testa</span><span>Sentirti chiamare per nome</span><span>Dormire meglio</span><span>Tirare il primo pugno</span><span>Ritrovare il ritmo</span><span>Salire le scale senza fiatone</span><span>Staccare la testa</span><span>Sentirti chiamare per nome</span><span>Dormire meglio</span><span>Tirare il primo pugno</span><span>Ritrovare il ritmo</span></div>
@@ -666,12 +741,12 @@ footer a{color:var(--txt2)}
 <!-- ================= 4. OFFERTA (card con pulsante e garanzia) ================= -->
 <section class="blk solo-aperta inv" id="offerta">
   <div class="wrap">
-    <span class="eyebrow rv">Per questo c'è</span>
-    <h2 class="rv">Riparti in <span class="o">10</span></h2>
+    <span class="eyebrow rv">Riparti in 10</span>
+    <h2 class="rv">Cosa c'è nei tuoi <span class="o">10 giorni</span></h2>
     <div class="offer rv">
       <div class="offer-top">
-        <div><h3>10 giorni su tutti i corsi</h3><p>Nessun rinnovo automatico. Nessuna quota da aggiungere.</p></div>
-        <div class="big">10 €<small>È l'unico costo</small></div>
+        <div><h3>10 giorni su tutti i corsi</h3><p>Nessun rinnovo automatico. Nessuna quota da aggiungere.</p><p class="anch">Gli abbonamenti partono da 46 € al mese. Qui provi tutto per 10 giorni, istruttore compreso, a 10 €.</p></div>
+        <div class="big">10 €<small>È l'unico costo · 1 € al giorno</small></div>
       </div>
       <ul class="stack">
         <li><span class="n">01</span><div><b>Tutti i corsi per 10 giorni</b><span>Kickboxing, pugilato, sala pesi, functional, calisthenics, Active Senior, autodifesa e Kick Kids per i ragazzi.</span></div></li>
@@ -686,7 +761,8 @@ footer a{color:var(--txt2)}
           <div><b>Garanzia prima lezione</b><span>Vieni, ti alleni e, se non fa per te, lo dici al desk: ti ridiamo i 10 €. E restiamo amici.</span></div>
         </div>
         <a class="btn btn-g" href="#modulo" id="ctaOfferta">Prenota i tuoi 10 giorni &#8594;</a>
-        <p class="offer-s" id="offerPosti"><b>Posti limitati per gennaio</b> · attivi entro 3 giorni</p>
+        <p class="offer-q">"Si respira aria familiare. Si fatica tanto, ma divertendosi."<span>Massimiliano · recensione Google</span></p>
+        <p class="offer-s" id="offerPosti"><b>Posti limitati per gennaio:</b> il primo giorno ogni nuovo ha un istruttore, e non possiamo seguirne troppi. Attivi entro 3 giorni.</p>
       </div>
     </div>
   </div>
@@ -707,9 +783,9 @@ footer a{color:var(--txt2)}
       <li class="rv"><div class="dd"><b>OGGI</b><small>30 SEC</small></div><div class="box"><div class="tx"><h3>Prenoti in 30 secondi</h3><p>Lasci nome e numero e scegli se preferisci un messaggio WhatsApp o una telefonata. Ti scriviamo noi dal 392 070 8111.</p></div></div></li>
       <li class="rv"><div class="dd"><b>3</b><small>GIORNI</small></div><div class="box"><div class="tx"><h3>Vieni e attivi</h3><p>Entro 3 giorni passi in palestra e attivi i tuoi 10 giorni. <span id="notaRiapertura">Se prenoti prima del 2 gennaio, i 3 giorni partono dalla riapertura.</span></p></div></div></li>
       <li class="rv hot w"><div class="dd"><b>1</b><small>GIORNO</small></div><div class="box"><img src="images/riparti/primo-giorno-s.webp" srcset="images/riparti/primo-giorno-s.webp 427w, images/riparti/primo-giorno.webp 800w" sizes="(min-width:900px) 1100px, 92vw" width="800" height="1200" loading="lazy" decoding="async" alt="Un istruttore di Medusa Gym spiega l'allenamento alla lavagna" style="aspect-ratio:16/9;object-position:50% 35%"><div class="tx"><h3>Il primo giorno non sei da solo</h3><p>Ti accoglie un istruttore: capisce da dove parti e ti dice cosa fare e quando. In sala pesi, la tua scheda è costruita su di te.</p></div></div></li>
-      <li class="rv"><div class="dd"><b>2-9</b><small>GIORNI</small></div><div class="box"><div class="tx"><h3>Provi quello che vuoi</h3><p>Tutti i corsi, negli orari che hai. Più di 40 lezioni a settimana.</p><div class="chips"><span>Kickboxing</span><span>Pugilato</span><span>Sala pesi</span><span>Functional</span><span>Calisthenics</span><span>Active Senior</span><span>Autodifesa</span><span>Kick Kids</span><span>Posturale · 1 volta</span></div></div></div></li>
+      <li class="rv"><div class="dd"><b>2-9</b><small>GIORNI</small></div><div class="box"><img src="images/riparti/functional-s.webp" srcset="images/riparti/functional-s.webp 640w, images/riparti/functional.webp 1200w" sizes="(min-width:900px) 540px, 92vw" width="1200" height="800" loading="lazy" decoding="async" alt="Una lezione di functional a Medusa Gym"><div class="tx"><h3>Provi quello che vuoi</h3><p>Tutti i corsi, negli orari che hai. Più di 40 lezioni a settimana.</p><div class="chips"><span>Kickboxing</span><span>Pugilato</span><span>Sala pesi</span><span>Functional</span><span>Calisthenics</span><span>Active Senior</span><span>Autodifesa</span><span>Kick Kids</span><span>Posturale · 1 volta</span></div></div></div></li>
       <li class="rv"><div class="dd"><b>?</b><small>SE SALTI</small></div><div class="box"><div class="tx"><h3>Ti scriviamo noi</h3><p>Se non ti vediamo per qualche giorno, ce ne accorgiamo.</p><div class="wa-msg"><small>Medusa Gym</small>Ciao! Sono tre giorni che non ti vediamo, tutto bene? Domani alle 19 c'è functional, ti teniamo il posto?<em>12:40 ✓✓</em></div></div></div></li>
-      <li class="rv"><div class="dd"><b>10</b><small>GIORNI</small></div><div class="box"><div class="tx"><h3>Decidi tu</h3><p>Nessun rinnovo automatico. Se ti è piaciuto, scegli come continuare. Se no, nessun problema.</p></div></div></li>
+      <li class="rv"><div class="dd"><b>10</b><small>GIORNI</small></div><div class="box"><img src="images/riparti/pausa-s.webp" srcset="images/riparti/pausa-s.webp 640w, images/riparti/pausa.webp 1200w" sizes="(min-width:900px) 540px, 92vw" width="1200" height="800" loading="lazy" decoding="async" alt="Una pausa tra un esercizio e l'altro in palestra"><div class="tx"><h3>Decidi tu</h3><p>Nessun rinnovo automatico. Se ti è piaciuto, scegli come continuare. Se no, nessun problema.</p></div></div></li>
     </ol>
 
     <div class="vidwrap">
@@ -722,7 +798,7 @@ footer a{color:var(--txt2)}
         <h2 class="rv" style="font-size:clamp(2.2rem,5vw,3.2rem)">Fatto per chi <span class="o">riparte</span></h2>
         <div class="perchi" id="perchi">
           <article class="rv" data-p="ripartenza"><b>Chi riparte dopo le feste</b><p>Si comincia da come sei oggi, senza dover essere già in forma.</p></article>
-          <article class="rv" data-p="mollato"><b>Chi ha già mollato una palestra</b><p>10 giorni e non un anno. E se sparisci, ce ne accorgiamo.</p></article>
+          <article class="rv" data-p="mollato"><b>Chi ha già mollato una palestra</b><p>Si parte con 10 giorni, e se manchi qualcuno se ne accorge.</p></article>
           <article class="rv" data-p="sfogo"><b>Chi vuole sfogarsi</b><p>Pugilato e kickboxing da zero, senza sparring obbligato.</p></article>
           <article class="rv" data-p="dolce"><b>Chi vuole ripartire piano</b><p>Una lezione di posturale e l'Active Senior, al tuo ritmo.</p></article>
         </div>
@@ -740,12 +816,12 @@ footer a{color:var(--txt2)}
     <div class="mosaic">
       <figure class="a rv"><img src="images/riparti/squadra-pugilato-s.webp" srcset="images/riparti/squadra-pugilato-s.webp 640w, images/riparti/squadra-pugilato.webp 1200w" sizes="(min-width:700px) 50vw, 92vw" width="1200" height="800" loading="lazy" decoding="async" alt="La squadra di pugilato di Medusa Gym"><figcaption>La squadra</figcaption></figure>
       <figure class="b rv"><img src="images/riparti/sparring-s.webp" srcset="images/riparti/sparring-s.webp 640w, images/riparti/sparring.webp 1200w" sizes="(min-width:700px) 50vw, 46vw" width="1200" height="800" loading="lazy" decoding="async" alt="Allenamento di kickboxing sul ring"><figcaption>3 ring</figcaption></figure>
-      <figure class="b rv"><img src="images/riparti/sala-bici-s.webp" srcset="images/riparti/sala-bici-s.webp 640w, images/riparti/sala-bici.webp 1200w" sizes="(min-width:700px) 25vw, 46vw" width="1200" height="800" loading="lazy" decoding="async" alt="La sala attrezzi di Medusa Gym"><figcaption>Sala attrezzi</figcaption></figure>
-      <figure class="c rv"><img src="images/riparti/docce-s.webp" srcset="images/riparti/docce-s.webp 640w, images/riparti/docce.webp 1200w" sizes="(min-width:700px) 25vw, 46vw" width="1200" height="800" loading="lazy" decoding="async" alt="Gli spogliatoi con le docce"><figcaption>Spogliatoi e docce</figcaption></figure>
+      <figure class="b rv"><img src="images/riparti/docce-s.webp" srcset="images/riparti/docce-s.webp 640w, images/riparti/docce.webp 1200w" sizes="(min-width:700px) 25vw, 46vw" width="1200" height="800" loading="lazy" decoding="async" alt="Gli spogliatoi con le docce"><figcaption>Spogliatoi e docce</figcaption></figure>
+      <figure class="c rv"><img src="images/riparti/sala-bici-s.webp" srcset="images/riparti/sala-bici-s.webp 640w, images/riparti/sala-bici.webp 1200w" sizes="(min-width:700px) 25vw, 46vw" width="1200" height="800" loading="lazy" decoding="async" alt="La sala attrezzi di Medusa Gym"><figcaption>Sala attrezzi</figcaption></figure>
     </div>
     <div class="usp" id="usp">
       <article class="rv" data-usp="community"><span class="n">Community</span><h3>Una famiglia, non un tornello</h3><p>Al desk ti salutano, in sala ti presentano agli altri. Chi arriva nuovo non resta in un angolo.</p></article>
-      <article class="rv" data-usp="tecnici"><span class="n">Tecnici veri</span><h3>Tecnici da gara, lezioni da zero</h3><p>Pugilato con Andrea Durazzi, tecnico FPI. Kickboxing con Lucio Pedana, head coach del Team Last Round. E chi parte da zero comincia dalla tecnica.</p></article>
+      <article class="rv ph-card" data-usp="tecnici"><img src="images/riparti/andrea-pao-s.webp" srcset="images/riparti/andrea-pao-s.webp 640w, images/riparti/andrea-pao.webp 1200w" sizes="(min-width:700px) 33vw, 92vw" width="1200" height="800" loading="lazy" decoding="async" alt="Andrea Durazzi, tecnico FPI, durante una lezione di pugilato"><span class="n">Tecnici veri</span><h3>Tecnici da gara, lezioni da zero</h3><p>Pugilato con Andrea Durazzi, tecnico FPI. Kickboxing con Lucio Pedana, head coach del Team Last Round. E chi parte da zero comincia dalla tecnica.</p></article>
       <article class="rv" data-usp="scelta"><span class="n">Scelta</span><h3>9 discipline, 40+ lezioni</h3><p>Aperti dal lunedì al venerdì 8:00-22:00 e il sabato 9:00-17:00, con lezioni anche in pausa pranzo.</p></article>
     </div>
   </div>
@@ -766,6 +842,7 @@ footer a{color:var(--txt2)}
       <figure class="rv-q" data-r="eleonora"><div class="st" aria-label="5 stelle su 5">&#9733;&#9733;&#9733;&#9733;&#9733;</div><blockquote>Palestra con tutto ciò che serve per un allenamento al top! Ambiente familiare e istruttori eccezionali! Straconsigliata!</blockquote><figcaption>Eleonora Zinno · Recensione Google</figcaption></figure>
     </div>
     <a class="rv-all" href="https://maps.app.goo.gl/vgp136BAqStgtGny5" target="_blank" rel="noopener">Leggi tutte le recensioni su Google &#8594;</a>
+    <div class="cta-mid solo-aperta"><a class="btn btn-g" href="#modulo" id="ctaRecensioni">Prenota i tuoi 10 giorni &#8594;</a><p>Se dopo la prima lezione non fa per te, ti ridiamo i 10 €.</p></div>
   </div>
 </section>
 
@@ -794,6 +871,8 @@ footer a{color:var(--txt2)}
         <p class="msg a">No. Ti scriviamo per fissare il primo giorno e, se salti, per sapere come stai. Se ti è piaciuto scegli tu come continuare, se no ci salutiamo e basta.<em>21:21</em></p>
         <p class="msg q">Perché i posti sono limitati?<em>21:22</em></p>
         <p class="msg a">Perché il primo giorno ogni nuovo ha un istruttore che capisce da dove parte. Non possiamo prenderne troppi, e non possiamo garantirti che più avanti ci sia ancora posto.<em>21:22</em></p>
+        <p class="msg q">Lavoro fino a tardi, ho poco tempo<em>21:22</em></p>
+        <p class="msg a">Siamo aperti dal lunedì al venerdì 8-22 e il sabato 9-17, con lezioni anche in pausa pranzo: basta un'ora.<em>21:23</em></p>
         <p class="msg q">Cosa devo portare?<em>21:23</em></p>
         <p class="msg a">Abbigliamento comodo, scarpe pulite, asciugamano e acqua. Guantoni e bendaggi te li prestiamo noi 🥊<em>21:23</em></p>
       </div>
@@ -807,12 +886,15 @@ footer a{color:var(--txt2)}
   <div class="wrap" style="max-width:860px">
     <span class="eyebrow">FAQ</span>
     <h2>Domande frequenti</h2>
+    <div class="fqs">
     <details class="fq"><summary>Quanto costa?</summary><p>10 € per 10 giorni su tutti i corsi. È l'unico costo: niente abbonamento, niente quote da aggiungere.</p></details>
     <details class="fq"><summary>E dopo i 10 giorni?</summary><p>Nessun rinnovo automatico, non paghi niente se non vuoi. Se ti è piaciuto scegli tu come continuare: gli abbonamenti partono da 46 € al mese. Trovi tutto nella pagina <a href="prezzi.html">Prezzi</a>.</p></details>
     <details class="fq"><summary>Il posturale è compreso?</summary><p>Sì, nei 10 giorni puoi provare una lezione di ginnastica posturale con Gildo. Tutti gli altri corsi li provi quante volte vuoi.</p></details>
     <details class="fq"><summary>Vale anche per mio figlio?</summary><p>Sì, c'è anche Kick Kids, la kickboxing per ragazzi dai 9 ai 14 anni. Prenota con i tuoi dati e nel modulo scegli Kick Kids: ti diciamo noi giorni e orari.</p></details>
-    <details class="fq"><summary>Entro quando devo venire?</summary><p>Si prenota per tutto gennaio, fino al 31. Dopo la prenotazione hai 3 giorni per venire in palestra e attivare i tuoi 10 giorni, altrimenti il posto passa a chi aspetta. Se prenoti prima del 2 gennaio, i 3 giorni partono dalla riapertura. Il 6 gennaio siamo chiusi.</p></details>
+    <details class="fq"><summary>Entro quando devo venire?</summary><p>Si prenota per tutto gennaio, fino al 31. Dopo la prenotazione hai 3 giorni per venire in palestra e attivare i tuoi 10 giorni, altrimenti il posto passa a chi aspetta. Se prenoti prima del 2 gennaio, i 3 giorni partono dalla riapertura. Il 6 gennaio siamo chiusi. Se i posti finiscono prima, lo scriviamo su questa pagina e apriamo una lista d'attesa.</p></details>
     <details class="fq"><summary>Dove siete?</summary><p>Via Quinto Sertorio 24, Roma, ad Appio Claudio, quadrante di Cinecittà. Vicini alle metro A Giulio Agricola e Subaugusta, e nelle vie intorno si parcheggia facilmente. <a href="come-arrivare.html">Come arrivare</a>.</p></details>
+    </div>
+    <p class="faq-more">Non trovi la tua domanda? <a href="#modulo" id="faqPrenota">Prenota e chiedila all'istruttore il primo giorno &#8594;</a></p>
   </div>
 </section>
 
@@ -839,19 +921,19 @@ footer a{color:var(--txt2)}
             <div><label for="nome">Nome</label><input type="text" id="nome" name="nome" autocomplete="given-name" required></div>
             <div><label for="cognome">Cognome</label><input type="text" id="cognome" name="cognome" autocomplete="family-name" required></div>
           </div>
-          <label for="telefono">Telefono (WhatsApp)</label>
-          <input type="tel" id="telefono" name="telefono" autocomplete="tel" inputmode="tel" required>
+          <label for="telefono">Telefono</label>
+          <input type="tel" id="telefono" name="telefono" autocomplete="tel" inputmode="tel" placeholder="es. 333 123 4567" required>
+          <button class="btn btn-g" type="button" id="avanti">Blocca il mio posto &#8594;</button>
+          <p class="small">Poi 3 domande veloci e hai finito.</p>
+          </div>
+          <div id="passo2" hidden>
+          <p class="riep"><span id="riepTxt"></span> <button type="button" id="modifica">Modifica</button></p>
 
           <span class="lg" id="contattoL">Come preferisci essere contattato?</span>
           <div class="seg" role="radiogroup" aria-labelledby="contattoL">
             <label><input type="radio" name="contatto" value="WhatsApp" checked> WhatsApp</label>
             <label><input type="radio" name="contatto" value="Telefonata"> Telefonata</label>
           </div>
-          <button class="btn btn-g" type="button" id="avanti">Blocca il mio posto &#8594;</button>
-          <p class="small">Ancora 3 domande veloci e hai finito.</p>
-          </div>
-          <div id="passo2" hidden>
-          <p class="riep"><span id="riepTxt"></span> <button type="button" id="modifica">Modifica</button></p>
 
           <label for="email">Email (facoltativa)</label>
           <input type="email" id="email" name="email" autocomplete="email" inputmode="email">
@@ -918,7 +1000,7 @@ footer a{color:var(--txt2)}
 
       <div id="conferma" role="status" aria-live="polite">
         <span class="eyebrow">Riparti in 10</span>
-        <h3 id="confTitolo">Fatto!</h3>
+        <h3 id="confTitolo">Fatto</h3>
         <p class="lead" id="confSub">Ti scriviamo noi per fissare il primo giorno.</p>
         <div class="voucher" id="voucherBox">
           <div class="k">Riparti in 10 · 10 giorni, 10 €</div>
@@ -957,7 +1039,7 @@ footer a{color:var(--txt2)}
 /* ======================= DATI PER VARIANTE ======================= */
 var V = window.VAR, CHIUSA = window.CHIUSA, ATTESA = window.ATTESA;
 var CFG = {
-  generale:     { corso:"",                        usp:["community","scelta","tecnici"], video:"trailer",   per:"ripartenza", rev:["massimiliano","francesco","patrizia","lucia","tiziano","eleonora"] },
+  generale:     { corso:"",                        usp:["community","scelta","tecnici"], video:"trailer",   per:"ripartenza", rev:["patrizia","massimiliano","francesco","lucia","tiziano","eleonora"] },
   google:       { corso:"",                        usp:["scelta","community","tecnici"], video:"trailer",   per:"ripartenza", rev:["massimiliano","francesco","patrizia","lucia","tiziano","eleonora"] },
   giapagato:    { corso:"",                        usp:["community","scelta","tecnici"], video:"trailer",   per:"mollato",    rev:["patrizia","massimiliano","francesco","lucia","tiziano","eleonora"] },
   obiezione:    { corso:"",                        usp:["community","scelta","tecnici"], video:"trailer",   per:"ripartenza", rev:["patrizia","francesco","massimiliano","lucia","tiziano","eleonora"] },
@@ -1020,10 +1102,10 @@ document.addEventListener("click", function(e){
 /* --- barra fissa (mobile) e riquadro offerta (desktop): dopo la hero, nascosti quando si vede il modulo --- */
 (function(){
   var bar = $("sticky"), side = $("sideBox"), vHero = true, vMod = false;
-  function agg(){ var on = !vHero && !vMod && !CHIUSA; bar.classList.toggle("show", on); side.classList.toggle("show", !vHero && !CHIUSA); }
+  function agg(){ var on = !vHero && !vMod && !CHIUSA; bar.classList.toggle("show", on); $("ctaTop").classList.toggle("off", on); side.classList.toggle("show", !vHero && !vMod && !CHIUSA); }
   if ("IntersectionObserver" in window){
-    new IntersectionObserver(function(e){ vHero = e[0].isIntersecting; agg(); }).observe($("ctaHero"));
-    new IntersectionObserver(function(e){ vMod = e[0].isIntersecting; agg(); }, { threshold:0.1 }).observe($("modulo"));
+    new IntersectionObserver(function(e){ vHero = e[e.length-1].isIntersecting; agg(); }).observe($("ctaHero"));
+    new IntersectionObserver(function(e){ vMod = e[e.length-1].isIntersecting; agg(); }, { threshold:0.1 }).observe($("modulo"));
   }
 })();
 
@@ -1089,7 +1171,7 @@ function vaiPasso(n){
   $("passo1").hidden = n !== 1; $("passo2").hidden = n !== 2;
   $("dot2").classList.toggle("on", n === 2);
   $("passoTxt").textContent = n === 1 ? "Passo 1 di 2 · i tuoi contatti" : "Passo 2 di 2 · 3 domande veloci";
-  if (n === 2){ $("riepTxt").textContent = $("nome").value.trim() + " · " + $("telefono").value.trim() + " · " + contatto(); }
+  if (n === 2){ $("riepTxt").textContent = $("nome").value.trim() + " · " + $("telefono").value.trim(); }
 }
 $("avanti").addEventListener("click", function(){
   if (!passo1Ok()) return;
@@ -1172,7 +1254,7 @@ function mostraConferma(nome, corso, ct){
     $("voucherBox").style.display = "none";
     msgWa = "Ciao, sono " + nome + ". Ho lasciato i dati per Riparti in 10.";
   } else {
-    $("confTitolo").textContent = "Prenotato, " + prima + "!";
+    $("confTitolo").textContent = "Prenotato, " + prima;
     $("confSub").textContent = ct === "Telefonata" ? "Ti chiamiamo noi dal 392 070 8111 per fissare il primo giorno." : "Ti scriviamo noi su WhatsApp per fissare il primo giorno.";
     $("vNome").textContent = nome; $("vCorso").textContent = corso;
     if (ct === "Telefonata") $("vPassi").innerHTML = "1. Ti chiamiamo dal 392 070 8111: salva il numero.<br>2. Entro 3 giorni vieni in palestra e attivi i tuoi 10 giorni.<br>3. Il primo giorno ti accoglie un istruttore.";
