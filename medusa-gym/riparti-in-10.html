@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<!-- Landing "Riparti in 10" (gennaio 2027). Modello: natale-in-movimento.html, struttura approvata il 19/11
-     (attenzione, problema, transizione, offerta, USP, soluzione, obiezioni, CTA, FAQ). Mai indicizzata. -->
+<!-- Landing "Riparti in 10" (gennaio 2027). Struttura approvata il 19/11 (attenzione, problema, transizione, offerta, USP,
+     soluzione, obiezioni, CTA, FAQ); grafica delle pagine del sito (blueprint, aurora, vetro, oggetti animati). Mai indicizzata. -->
 <!-- Consenso cookie (CookieConsent, servito dal sito): GA4, Google Ads e Meta Pixel partono solo dopo il consenso -->
 <script src="/js/consenso.js?v=12" defer></script>
 <!-- Google Analytics 4 (G-9VVW0Y5M3H): identico a natale-in-movimento.html -->
@@ -36,7 +36,7 @@ window.addEventListener('load',run)})();
 <meta property="og:title" content="Riparti in 10 · Medusa Gym Cinecittà">
 <meta property="og:description" content="10 giorni su tutti i corsi a 10 €. Se dopo la prima lezione non fa per te, ti ridiamo i 10 €.">
 <meta property="og:url" content="https://www.medusagym.it/riparti-in-10.html">
-<meta property="og:image" content="https://www.medusagym.it/images/natale/hero-valore-d.webp">
+<meta property="og:image" content="https://www.medusagym.it/images/riparti/gruppo-donne.webp">
 
 <script>
 /* ======================= CONFIGURAZIONE ======================= */
@@ -69,12 +69,11 @@ var WHATSAPP_NUM = "393920708111";
   window.PRIMA = oggi < APERTURA && !q.has("test");
   var d = document.documentElement;
   d.className = "v-" + v + (window.CHIUSA ? " chiusa" : "") + (window.ATTESA ? " attesa" : "");
-  /* foto della testata per variante */
-  var FOTO = { generale:"natale/hero-valore", google:"natale/hero-valore", giapagato:"natale/hero-valore", obiezione:"natale/hero-obiezione",
-               pugilato:"natale/hero-pugilato", kick:"natale/hero-kick", senior:"riparti/hero-senior",
-               functional:"riparti/hero-functional", posturale:"riparti/hero-posturale", calisthenics:"riparti/hero-calisthenics" };
+  /* foto della testata per variante (foto nuove, mai usate altrove) */
+  var FOTO = { generale:"gruppo-donne", google:"gruppo-donne", giapagato:"pausa", obiezione:"seduta", pugilato:"andrea-pao", kick:"kick-guantoni",
+               functional:"functional", posturale:"posturale", calisthenics:"calisthenics", senior:"reception" };
   var l = document.createElement("link"); l.rel = "preload"; l.as = "image";
-  l.href = "images/" + (FOTO[v] || FOTO.generale) + (matchMedia("(min-width:900px)").matches ? "-d" : "-m") + ".webp";
+  l.href = "images/riparti/" + (FOTO[v] || FOTO.generale) + (matchMedia("(min-width:900px)").matches ? "" : "-s") + ".webp";
   document.head.appendChild(l); window.__HERO = l.href;
 })();
 </script>
@@ -96,25 +95,25 @@ window.addEventListener('load',run)})();
 <style>
 @font-face{font-family:'Bebas Neue';src:url(fonts/bebas-neue-latin.woff2) format('woff2');font-weight:400;font-display:swap}
 @font-face{font-family:'Archivo';src:url(fonts/archivo-latin-var.woff2) format('woff2');font-weight:100 900;font-stretch:62% 125%;font-display:swap}
-@font-face{font-family:'Dancing Script';src:url(fonts/natale/dancing-script-700.woff2) format('woff2');font-weight:700;font-display:swap}
-:root{
-  --bg:#0a0a0a; --card:#151515; --card2:#1d1d1d; --line:#2a2a2a;
-  --txt:#f5f5f5; --muted:#a9a9a9; --acc:#39FF14; --acc-ink:#071400; --rosso:#e0201b;
-  --carta:#e8e3d8; --r:22px; --fh:'Bebas Neue',Impact,sans-serif;
-  --paper:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .13 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;scroll-padding-top:70px}
-body{background:var(--bg);color:var(--txt);font-family:'Archivo',-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:hidden}
-img,video{display:block;max-width:100%}
+:root{--g:#39FF14;--g-soft:#8CFF7B;--wa:#25D366;--bg:#0A0A0A;--s1:#121212;--s2:#181818;--txt:#F2F2F2;--txt2:rgba(242,242,242,.8);--mut:rgba(242,242,242,.55);--bd:rgba(255,255,255,.1);
+  --fh:'Bebas Neue',Impact,sans-serif;--fb:'Archivo',system-ui,sans-serif;--r-xl:28px;--r-lg:22px;--r-pill:999px}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:5.5rem}
+body{background:radial-gradient(ellipse 70% 45% at 15% 0%,rgba(57,255,20,.08),transparent 70%),var(--bg);color:var(--txt);font-family:var(--fb);font-weight:350;line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden;position:relative}
+body::before{content:'';position:absolute;inset:0;height:1100px;pointer-events:none;background-image:linear-gradient(rgba(57,255,20,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(57,255,20,.06) 1px,transparent 1px);background-size:72px 72px;-webkit-mask-image:radial-gradient(ellipse 80% 70% at 50% 20%,#000 20%,transparent 75%);mask-image:radial-gradient(ellipse 80% 70% at 50% 20%,#000 20%,transparent 75%)}
+img,video{display:block;max-width:100%;height:auto}
 a{color:inherit}
-h1,h2,h3{line-height:1.1;letter-spacing:-.01em}
-.t{font:400 clamp(2.4rem,10vw,3.6rem)/.95 var(--fh);text-transform:uppercase;letter-spacing:.01em;margin-bottom:16px}
-.t em{font-style:normal;color:var(--acc)}
-.in{max-width:1180px;margin:0 auto;padding:0 18px}
-.sec{position:relative;padding-top:44px;padding-bottom:44px}
-
-/* --- vista per variante: solo l'elemento della variante attiva --- */
+h1,h2,h3{font-weight:400}
+.wrap{position:relative;z-index:1;width:min(1180px,100%);margin:0 auto;padding:0 1.25rem}
+section{position:relative}
+.blk{padding:4.5rem 0}
+.eyebrow{display:inline-flex;align-items:center;gap:.8rem;color:var(--g);font-size:.72rem;letter-spacing:.28em;text-transform:uppercase;font-weight:600;font-stretch:78%;margin-bottom:1rem}
+.eyebrow::before{content:'';width:24px;height:1px;background:var(--g)}
+h2{font-family:var(--fh);font-size:clamp(2.5rem,6vw,4rem);line-height:.92;letter-spacing:.01em;margin-bottom:1rem}
+h2 .o,h1 .o{color:transparent;-webkit-text-stroke:1.5px var(--g)}
+h2 em,h1 em{font-style:normal;color:var(--g)}
+.sub{color:var(--txt2);max-width:620px;font-size:1.02rem}
+/* vista per variante */
 .v-generale [data-v]:not([data-v~=generale]),
 .v-google [data-v]:not([data-v~=google]),
 .v-giapagato [data-v]:not([data-v~=giapagato]),
@@ -127,440 +126,553 @@ h1,h2,h3{line-height:1.1;letter-spacing:-.01em}
 .v-senior [data-v]:not([data-v~=senior]){display:none!important}
 .solo-chiusa{display:none!important}
 .chiusa .solo-chiusa{display:revert!important}
-.chiusa .solo-aperta,.chiusa .hero .sub{display:none!important}
+.chiusa .solo-aperta{display:none!important}
 
-/* --- intestazione --- */
-.top{position:sticky;top:0;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 16px;background:rgba(10,10,10,.82);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,255,255,.08)}
-.top img{height:34px;width:auto}
-.top a.tl{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid rgba(57,255,20,.6);color:var(--acc);font-weight:700;font-size:14px;text-decoration:none}
+/* comparsa allo scroll */
+.rv{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+.no-js .rv{opacity:1;transform:none}
 
-/* --- elementi delle grafiche (story e collage) --- */
-.lbl{display:inline-block;background:var(--rosso);color:#fff;font:800 12.5px/1 'Archivo';text-transform:uppercase;letter-spacing:.03em;padding:7px 10px 6px;border-radius:4px;transform:rotate(-1.5deg)}
-.lbl i{font:700 16px/1 'Dancing Script',cursive;text-transform:none;letter-spacing:0;margin-left:4px}
-.box{display:inline;font:900 clamp(24px,7.2vw,50px)/1.3 'Archivo';font-stretch:92%;text-transform:uppercase;letter-spacing:-.02em;padding:.03em .22em;-webkit-box-decoration-break:clone;box-decoration-break:clone;border-radius:5px}
-.box.w{background:#fff;color:#0a0a0a}
-.box.g{background:var(--acc);color:#0a0a0a}
-.cap{display:inline;background:rgba(0,0,0,.84);color:#fff;font:600 15px/1.8 'Archivo';padding:.2em .45em;-webkit-box-decoration-break:clone;box-decoration-break:clone;border-radius:3px}
-.hl{background:var(--acc);color:#0a0a0a;padding:0 .25em;border-radius:2px}
-.posti{display:inline-block;background:var(--rosso);color:#fff;border:2.5px solid #fff;border-radius:8px;text-align:center;font:900 21px/1 'Archivo';text-transform:uppercase;padding:6px 10px 7px;transform:rotate(-6deg);box-shadow:0 4px 14px rgba(0,0,0,.4)}
-.posti small{display:block;font-size:10px;letter-spacing:.06em}
-.posti small+small{margin-top:3px}
-
-/* --- pulsanti (stile del sito: pillola verde) --- */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;width:100%;border:none;cursor:pointer;background:var(--acc);color:var(--acc-ink);font:400 22px/1 var(--fh);letter-spacing:.05em;padding:17px 22px;min-height:56px;border-radius:999px;text-decoration:none;text-align:center;box-shadow:0 0 0 1px rgba(57,255,20,.3),0 10px 28px rgba(57,255,20,.18);transition:background .2s,transform .08s}
-.btn:hover{background:#fff}
+/* bottoni */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.55rem;font-family:var(--fh);font-size:1.25rem;letter-spacing:.07em;text-decoration:none;padding:1rem 1.8rem;min-height:56px;border-radius:var(--r-pill);border:0;cursor:pointer;transition:background .2s,color .2s,border-color .2s,transform .08s}
 .btn:active{transform:scale(.98)}
+.btn-g{background:var(--g);color:#041004;box-shadow:0 0 0 1px rgba(57,255,20,.3),0 12px 34px rgba(57,255,20,.22)}
+.btn-g:hover{background:#fff}
+.btn-o{border:1px solid rgba(57,255,20,.5);color:var(--g);background:transparent}
+.btn-o:hover{background:var(--g);color:#041004}
+.btn-wa{background:var(--wa);color:#0B141A;box-shadow:0 10px 28px rgba(37,211,102,.22)}
+.btn-wa:hover{background:#1EBE5A}
 .btn:disabled{opacity:.6;cursor:wait}
-.btn.ghost{background:transparent;color:var(--txt);border:1px solid var(--line);box-shadow:none;font:700 15px/1.2 'Archivo';letter-spacing:0;min-height:50px}
-.btn.ghost:hover{border-color:var(--acc)}
-.btn.wa{background:#25D366;color:#0B141A;border:none;box-shadow:0 0 0 1px rgba(37,211,102,.35),0 10px 28px rgba(37,211,102,.22)}
-.btn.wa:hover{background:#1EBE5A;border:none}
 .wa-ico{width:22px;height:22px;flex:0 0 22px}
-.wa-link{display:inline-flex;align-items:center;gap:5px;color:#25D366!important}
-.wa-link .wa-ico{width:16px;height:16px;flex-basis:16px}
+a:focus-visible,summary:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--g);outline-offset:3px}
 
-/* --- HERO --- */
-.hero{position:relative;background:var(--bg)}
-.hero-wrap{position:relative;z-index:1}
-.hero-ph{position:relative;width:100%;aspect-ratio:4/5;max-height:76svh;overflow:hidden;background:#111}
-.hero-ph img{width:100%;height:100%;object-fit:cover}
-.hero-ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.25) 0,rgba(0,0,0,0) 20%,rgba(0,0,0,0) 45%,rgba(10,10,10,.85) 88%,var(--bg) 100%)}
-.luci{position:absolute;top:0;left:0;width:100%;height:44px;z-index:2;pointer-events:none}
-.hero .posti{position:absolute;right:14px;top:54px;z-index:3}
-.stick{position:absolute;left:14px;top:56px;z-index:3}
-.poll{background:#fff;color:#0a0a0a;border-radius:14px;padding:10px 10px 8px;width:170px;transform:rotate(-3deg);box-shadow:0 8px 24px rgba(0,0,0,.35);font-size:11px}
-.poll b{display:block;text-align:center;font:800 12px/1.2 'Archivo';margin-bottom:7px}
-.poll span{display:flex;justify-content:space-between;align-items:center;background:#eee;border-radius:7px;padding:6px 8px;margin-top:5px;font-weight:700}
-.poll span.ok{background:var(--acc)}
-.poll span::after{content:"";width:12px;height:12px;border-radius:50%;border:1.5px solid #aaa}
-.poll span.ok::after{background:#0a0a0a;border-color:#0a0a0a;box-shadow:inset 0 0 0 3px var(--acc)}
-.st-over{background:var(--acc);color:#0a0a0a;font:900 34px/1 'Archivo';padding:6px 12px;border-radius:8px;transform:rotate(-3deg);box-shadow:0 6px 18px rgba(0,0,0,.35)}
-.st-regalo{position:relative;width:150px;background:var(--rosso);color:#fff;border-radius:8px 18px 18px 8px;padding:9px 12px 10px 24px;transform:rotate(-7deg);font:800 10px/1.4 'Archivo';text-transform:uppercase;box-shadow:0 8px 20px rgba(0,0,0,.35)}
-.st-regalo::before{content:"";position:absolute;left:9px;top:50%;width:7px;height:7px;margin-top:-3px;border-radius:50%;background:#fff}
-.st-regalo u{display:block;text-decoration:none;border-bottom:1.5px dashed #fff;margin-top:5px}
-.st-nome{background:#fff;color:#0a0a0a;border-radius:8px;overflow:hidden;width:130px;transform:rotate(-5deg);box-shadow:0 8px 20px rgba(0,0,0,.35);text-align:center}
-.st-nome b{display:block;background:var(--rosso);color:#fff;font:900 15px/1 'Archivo';padding:7px 0 5px}
-.st-nome b small{display:block;font-size:8px;letter-spacing:.08em;margin-top:2px}
-.st-nome span{display:block;font:400 30px/1.3 'Dancing Script',cursive;padding:4px 0 6px}
-.st-domanda{background:#1c1c1c;color:#fff;border-radius:14px;width:190px;padding:10px 12px 8px;transform:rotate(-2deg);box-shadow:0 8px 20px rgba(0,0,0,.4)}
-.st-domanda small{display:block;color:var(--acc);font:800 8.5px/1 'Archivo';text-transform:uppercase;letter-spacing:.05em;margin-bottom:5px}
-.st-domanda b{display:block;font:800 13px/1.25 'Archivo'}
-.st-espe{background:#fff;color:#0a0a0a;border:2px solid #0a0a0a;padding:6px 10px;transform:rotate(-3deg);font:700 11px/1.3 'Archivo';box-shadow:0 6px 16px rgba(0,0,0,.35)}
-.st-espe b{display:block;font:400 30px/1 var(--fh);color:var(--rosso)}
-.hero-in{position:relative;z-index:3;margin-top:-112px}
-.hero-txt{padding:0 16px}
-.hero-txt .lbl{margin-bottom:10px}
-.hero h1{margin:0 0 12px}
-.hero .sub{max-width:36em}
-.hero-cta{padding:18px 16px 8px;display:grid;gap:10px}
-.hero-cta .alt{font-size:14px;color:#cfcfcf;text-align:center}
-.hero-cta .alt a{color:var(--acc);font-weight:700}
-.stk{display:flex;flex-wrap:wrap;gap:8px;padding:12px 16px 28px;justify-content:center}
-.stk span{background:#fff;color:#0a0a0a;font:800 11px/1 'Archivo';text-transform:uppercase;padding:7px 10px;border-radius:5px;box-shadow:2px 2px 0 var(--acc)}
-.stk span:nth-child(1){transform:rotate(-3deg)}.stk span:nth-child(2){transform:rotate(2deg)}.stk span:nth-child(3){transform:rotate(-1deg)}
-.chiusa-msg{margin:14px 16px 0;padding:14px;border:1px solid rgba(57,255,20,.45);border-radius:16px;background:rgba(57,255,20,.08);font-size:15px}
+/* intestazione in vetro (come le pagine del sito) */
+header.top{position:sticky;top:10px;z-index:30;margin:10px auto 0;width:min(1180px,calc(100% - 1.25rem));display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.55rem .6rem .55rem 1.1rem;border:1px solid rgba(255,255,255,.16);border-radius:var(--r-pill);background:linear-gradient(135deg,rgba(255,255,255,.08),rgba(255,255,255,.02)),rgba(10,10,10,.72);-webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4);box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 10px 30px rgba(0,0,0,.35)}
+header.top img{height:34px;width:auto;filter:drop-shadow(0 0 12px rgba(57,255,20,.45))}
+.hd-r{display:flex;gap:.45rem;align-items:center}
+.hd-tel{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;border:1px solid var(--bd);color:var(--txt)}
+.hd-cta{font-family:var(--fh);font-size:1rem;letter-spacing:.07em;text-decoration:none;border-radius:var(--r-pill);padding:.55rem 1.1rem;background:var(--g);color:#041004}
 
-/* --- sezioni carta (collage) --- */
-.carta{background:var(--carta) var(--paper);color:#0a0a0a;position:relative}
-.carta .t{color:#0a0a0a}
-.strappo{display:block;width:100%;height:16px}
-.strappo.giu{transform:scaleY(-1)}
-.cerchio{position:relative;display:inline-block}
-.cerchio svg{position:absolute;left:-7%;top:-12%;width:114%;height:124%;overflow:visible;pointer-events:none}
+/* ============ 1. HERO ============ */
+.hero{padding:2.2rem 0 3.5rem;overflow-x:clip}
+.hero .wrap{display:grid;gap:2rem;align-items:center}
+.hero .eyebrow{margin-bottom:.9rem}
+.hero h1{font-family:var(--fh);font-size:clamp(3.1rem,12.5vw,6.6rem);line-height:.88;margin-bottom:1.1rem;letter-spacing:.005em}
+.hero h1 .l2{display:block;color:var(--g);text-shadow:0 0 34px rgba(57,255,20,.35)}
+.hero .lead{color:var(--txt2);font-size:1.05rem;max-width:540px;margin-bottom:1.3rem}
+.deal{display:inline-flex;align-items:stretch;border:1px solid rgba(57,255,20,.45);border-radius:18px;overflow:hidden;background:rgba(57,255,20,.06);margin-bottom:1.3rem}
+.deal span{display:flex;flex-direction:column;justify-content:center;padding:.55rem .95rem;font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:var(--txt2);font-weight:600;font-stretch:80%}
+.deal b{font-family:var(--fh);font-size:2rem;line-height:1;letter-spacing:.02em;color:var(--txt);font-weight:400}
+.deal span+span{border-left:1px solid rgba(57,255,20,.3)}
+.deal .pr{background:var(--g);color:#041004}
+.deal .pr b{color:#041004}
+.cta-row{display:flex;flex-wrap:wrap;gap:.7rem;align-items:center}
+.cta-row .btn-g{flex:1 1 260px}
+.gar-line{display:flex;align-items:center;gap:.55rem;margin-top:1rem;font-size:.92rem;color:var(--txt2)}
+.gar-line svg{flex:none;width:20px;height:20px}
+.lim{display:inline-flex;align-items:center;gap:.55rem;margin-top:.8rem;font-size:.86rem;font-weight:600;color:var(--txt)}
+.lim::before{content:'';width:9px;height:9px;border-radius:50%;background:var(--g);box-shadow:0 0 0 4px rgba(57,255,20,.18);animation:pulse 2s ease-in-out infinite;flex:none}
+@keyframes pulse{50%{box-shadow:0 0 0 8px rgba(57,255,20,0)}}
+.facts{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:1.4rem;list-style:none}
+.facts li{font-size:.8rem;font-weight:500;border:1px solid var(--bd);background:rgba(18,18,18,.8);border-radius:var(--r-pill);padding:.4rem .9rem}
+.facts li b{color:var(--g);font-weight:600}
+.chiusa-msg{margin-top:1rem;padding:1rem;border:1px solid rgba(57,255,20,.45);border-radius:16px;background:rgba(57,255,20,.07)}
 
-/* --- 2. problema --- */
-.prob{list-style:none;display:grid;gap:12px;margin:8px 0 18px}
-.prob li{background:#fff;border-radius:14px;padding:14px 14px 14px 52px;position:relative;box-shadow:0 2px 0 rgba(0,0,0,.08)}
-.prob li b{display:block;font:800 17px/1.25 'Archivo';margin-bottom:3px}
-.prob li span{font-size:15px;color:#333}
-.prob li::before{content:"";position:absolute;left:14px;top:15px;width:24px;height:24px;border-radius:50%;background:var(--rosso) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M3.5 3.5l5 5M8.5 3.5l-5 5' stroke='%23fff' stroke-width='2'/%3E%3C/svg%3E") center/12px no-repeat}
-.nota{font:500 16px/1.55 'Archivo';background:#fff8d6;padding:12px 14px;border-radius:4px;transform:rotate(-.8deg);box-shadow:0 4px 12px rgba(0,0,0,.12);max-width:34em}
+/* foto + oggetto: il calendario dei 10 giorni */
+.stage{position:relative;max-width:520px;width:100%;margin:0 auto;padding-bottom:5.5rem}
+.ph{position:relative;border-radius:var(--r-xl);overflow:hidden;aspect-ratio:4/5;border:1px solid var(--bd);box-shadow:0 40px 90px -30px rgba(57,255,20,.3);background:#111}
+.ph img{width:100%;height:100%;object-fit:cover}
+.ph::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.15),transparent 30%,transparent 55%,rgba(0,0,0,.7))}
+.ph-tag{position:absolute;right:1rem;top:1rem;z-index:2;font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;font-weight:600;font-stretch:80%;background:rgba(10,10,10,.7);border:1px solid rgba(255,255,255,.18);padding:.35rem .7rem;border-radius:999px;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.cal{position:absolute;left:50%;bottom:0;transform:translateX(-50%);z-index:3;width:min(92%,440px);padding:1rem 1rem .9rem;border-radius:22px;border:1px solid rgba(255,255,255,.2);background:linear-gradient(135deg,rgba(255,255,255,.12),rgba(255,255,255,.03)),rgba(12,12,12,.78);-webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4);box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 20px 50px rgba(0,0,0,.55)}
+.cal-h{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:.6rem}
+.cal-h b{font-family:var(--fh);font-size:1.25rem;letter-spacing:.06em;font-weight:400}
+.cal-h span{font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:var(--mut)}
+.days{display:grid;grid-template-columns:repeat(10,1fr);gap:5px}
+.days i{position:relative;aspect-ratio:1/1.25;border-radius:8px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.03);font-style:normal;font-family:var(--fh);font-size:.95rem;display:grid;place-items:center;color:var(--mut);animation:dayOn 10s linear infinite;animation-delay:calc(var(--d) * .6s)}
+.days i:first-child{border-color:var(--g)}
+@keyframes dayOn{0%,4%{background:rgba(255,255,255,.03);color:var(--mut);border-color:rgba(255,255,255,.14);box-shadow:none}
+  6%,88%{background:var(--g);color:#041004;border-color:var(--g);box-shadow:0 0 14px rgba(57,255,20,.45)}
+  95%,100%{background:rgba(255,255,255,.03);color:var(--mut);border-color:rgba(255,255,255,.14);box-shadow:none}}
+.cal-f{display:flex;justify-content:space-between;gap:.6rem;margin-top:.65rem;font-size:.74rem;color:var(--txt2)}
+.cal-f b{color:var(--g);font-weight:600}
+.bubble{position:absolute;right:-.4rem;top:38%;z-index:4;max-width:210px;background:#1f2c33;color:#e9edef;font-size:.8rem;line-height:1.35;padding:.6rem .75rem .5rem;border-radius:14px 14px 4px 14px;box-shadow:0 14px 30px rgba(0,0,0,.45);animation:bub 10s ease-in-out infinite;transform-origin:bottom right}
+.bubble small{display:block;color:var(--wa);font-weight:700;font-size:.68rem;margin-bottom:2px}
+.bubble em{display:block;text-align:right;font-style:normal;font-size:.62rem;color:#8696a0;margin-top:2px}
+@keyframes bub{0%,38%{opacity:0;transform:translateY(10px) scale(.9)}44%,80%{opacity:1;transform:none}86%,100%{opacity:0;transform:translateY(-6px) scale(.96)}}
+.price{position:absolute;left:-.4rem;top:-.9rem;z-index:4;width:96px;height:96px;border-radius:50%;display:grid;place-items:center;text-align:center;background:var(--g);color:#041004;font-family:var(--fh);line-height:.85;box-shadow:0 0 0 6px rgba(57,255,20,.15),0 16px 34px rgba(57,255,20,.3);transform:rotate(-10deg);animation:spin 14s ease-in-out infinite}
+.price b{display:block;font-size:2.3rem;font-weight:400}
+.price small{display:block;font-size:.85rem;letter-spacing:.08em}
+@keyframes spin{50%{transform:rotate(6deg) scale(1.04)}}
 
-/* --- 3. soluzione e riquadro offerta --- */
-.lead{color:#d6d6d6;font-size:17px;margin:0 0 24px;max-width:38em}
-.offer{position:relative;background:#fff;color:#0a0a0a;border-radius:24px;padding:22px 18px 18px;box-shadow:0 0 0 3px var(--acc),0 18px 40px rgba(0,0,0,.5);max-width:540px}
-.offer .posti{position:absolute;right:-6px;top:-20px;font-size:17px;padding:5px 8px 6px}
-.offer-t{font:400 38px/1 var(--fh);text-transform:uppercase;margin:14px 0 8px}
-.offer-p .box{font-size:23px}
-.offer-n{font-weight:700;margin:12px 0 0}
-.offer-s{text-align:center;font:800 13px 'Archivo';color:var(--rosso);margin-top:12px;text-transform:uppercase;letter-spacing:.03em}
-.spunte{list-style:none;display:grid;gap:9px;margin:14px 0 6px}
-.spunte li{position:relative;padding-left:32px;font-size:15.5px}
-.spunte li::before{content:"";position:absolute;left:0;top:1px;width:22px;height:22px;border-radius:50%;background:var(--acc) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M3 6.2l2 2 4-4.4' stroke='%230a0a0a' stroke-width='2' fill='none'/%3E%3C/svg%3E") center/13px no-repeat}
-.offer .btn{margin-top:16px}
+/* ============ 2. PROBLEMA: il copione di gennaio ============ */
+.chart{max-width:860px;margin-top:2rem;border:1px solid var(--bd);border-radius:var(--r-xl);background:rgba(16,16,16,.85);padding:1.4rem 1.1rem 1rem}
+.chart svg{width:100%;height:auto;display:block;overflow:visible}
+.chart .ln{fill:none;stroke-width:4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1200;stroke-dashoffset:1200;transition:stroke-dashoffset 2.4s cubic-bezier(.5,0,.2,1)}
+.chart .ln2{transition-delay:1.2s}
+.chart.in .ln{stroke-dashoffset:0}
+.chart .lab{font-family:var(--fb);font-size:19px;fill:rgba(242,242,242,.75)}
+.chart .tk{font-family:var(--fh);font-size:26px;letter-spacing:.05em;fill:rgba(242,242,242,.5)}
+.chart .pin{opacity:0;transition:opacity .5s ease 2.4s}
+.chart.in .pin{opacity:1}
+.leg{display:flex;flex-wrap:wrap;gap:.5rem 1.2rem;margin-top:.6rem;font-size:.85rem;color:var(--txt2)}
+.leg span{display:inline-flex;align-items:center;gap:.45rem}
+.leg span::before{content:'';width:20px;height:3px;border-radius:3px;background:var(--c)}
+.fears{display:grid;gap:12px;margin-top:2.2rem}
+.fear{position:relative;border:1px solid var(--bd);border-radius:var(--r-lg);background:rgba(16,16,16,.85);padding:1.25rem 1.2rem 1.15rem 1.2rem;overflow:hidden}
+.fear .k{font-family:var(--fh);font-size:.95rem;letter-spacing:.14em;color:#ff6b5e}
+.fear h3{font-family:var(--fh);font-size:1.7rem;line-height:1;margin:.3rem 0 .45rem}
+.fear p{color:var(--txt2);font-size:.93rem}
+.fear::after{content:attr(data-n);position:absolute;right:.9rem;top:.3rem;font-family:var(--fh);font-size:4.2rem;line-height:1;color:rgba(255,255,255,.05)}
 
-/* --- 4. USP --- */
-.usp{display:flex;flex-direction:column;gap:12px;margin-top:8px}
-.usp article{background:#0a0a0a;color:#fff;border-radius:18px;padding:18px 16px}
-.usp .k{display:inline-block;background:var(--acc);color:#0a0a0a;font:800 11px/1 'Archivo';text-transform:uppercase;padding:5px 8px;border-radius:4px;transform:rotate(-2deg)}
-.usp h3{font:400 30px/1 var(--fh);text-transform:uppercase;margin:10px 0 6px}
-.usp p{color:#cfcfcf;font-size:15px}
-.gruppo{position:relative;margin:24px -18px 0;background:var(--acc) var(--paper);padding-top:20px;overflow:hidden}
-.gruppo img{width:auto;max-width:100%;max-height:300px;margin:0 auto}
-.gruppo .nota{position:absolute;right:12px;bottom:14px;width:58%;max-width:280px;font-size:14px}
+/* ============ 3. TRANSIZIONE: cosa vuoi davvero ============ */
+.dreams{padding:4rem 0 3.5rem;overflow:hidden}
+.mq{display:flex;gap:.7rem;width:max-content;animation:mq 38s linear infinite;margin-top:.6rem}
+.mq.r{animation-direction:reverse;animation-duration:44s}
+.mq span{white-space:nowrap;font-family:var(--fh);font-size:clamp(1.6rem,4.5vw,2.4rem);letter-spacing:.03em;padding:.35rem 1.1rem;border-radius:var(--r-pill);border:1px solid rgba(57,255,20,.35);background:rgba(57,255,20,.05)}
+.mq span:nth-child(3n){background:var(--g);color:#041004;border-color:var(--g)}
+@keyframes mq{to{transform:translateX(-50%)}}
+.turn{margin-top:2.6rem;font-family:var(--fh);font-size:clamp(2rem,5.6vw,3.4rem);line-height:.98;max-width:900px}
+.turn em{font-style:normal;color:var(--g)}
 
-/* --- recensioni (vere, dalla home) --- */
-.rv-head{display:flex;align-items:center;gap:14px;margin-bottom:16px;text-decoration:none}
-.rv-score{flex:none;display:grid;place-items:center;width:78px;height:78px;border-radius:50%;border:1px solid rgba(57,255,20,.45);background:rgba(57,255,20,.06);font:400 34px/1 var(--fh);color:var(--acc)}
-.rv-head p{color:#ccc;font-size:14px}
-.rv-head .st{color:#FFC83D;letter-spacing:.12em}
-.rv-grid{display:grid;gap:10px}
-@media (max-width:899px){.rv-grid .rv-q:nth-child(n+4){display:none}.video{max-width:250px}}
-.rv-q{margin:0;padding:16px;border:1px solid rgba(255,255,255,.1);border-radius:18px;background:var(--card)}
-.rv-q .st{color:#FFC83D;letter-spacing:.12em;font-size:13px;margin-bottom:6px}
-.rv-q blockquote{font-size:15px;line-height:1.55}
-.rv-q figcaption{margin-top:8px;color:var(--muted);font-size:13px}
-.rv-all{display:inline-flex;align-items:center;min-height:44px;margin-top:8px;color:var(--acc);font:400 19px/1 var(--fh);letter-spacing:.05em;text-decoration:none}
+/* ============ 4. OFFERTA ============ */
+.offer{position:relative;margin-top:2rem;border-radius:var(--r-xl);padding:1.6rem 1.25rem 1.4rem;border:1px solid rgba(57,255,20,.5);background:radial-gradient(ellipse 80% 60% at 100% 0%,rgba(57,255,20,.16),transparent 60%),linear-gradient(135deg,rgba(255,255,255,.07),rgba(255,255,255,.01)),#0e0e0e;box-shadow:0 0 0 1px rgba(57,255,20,.15) inset,0 40px 90px -40px rgba(57,255,20,.45)}
+.offer-top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:1rem;padding-bottom:1.2rem;border-bottom:1px dashed rgba(255,255,255,.15)}
+.offer-top h3{font-family:var(--fh);font-size:clamp(2rem,6vw,2.8rem);line-height:.95}
+.offer-top p{color:var(--txt2);font-size:.9rem}
+.big{font-family:var(--fh);line-height:.8;font-size:clamp(5rem,20vw,8rem);color:var(--g);text-shadow:0 0 40px rgba(57,255,20,.35)}
+.big small{display:block;font-size:.17em;letter-spacing:.14em;color:var(--txt2);text-shadow:none;margin-top:.5rem}
+.stack{list-style:none;display:grid;gap:.7rem;margin:1.3rem 0}
+.stack li{display:grid;grid-template-columns:auto 1fr;gap:.85rem;align-items:start}
+.stack .n{font-family:var(--fh);font-size:1.05rem;letter-spacing:.1em;color:var(--g);border:1px solid rgba(57,255,20,.45);border-radius:10px;padding:.15rem .45rem;line-height:1.2}
+.stack b{display:block;font-weight:650}
+.stack span{color:var(--mut);font-size:.88rem}
+.seal{display:flex;gap:1rem;align-items:center;padding:1rem;border-radius:18px;border:1px dashed rgba(57,255,20,.6);background:rgba(57,255,20,.06);margin-bottom:1.2rem}
+.seal svg{flex:none;width:58px;height:58px;animation:spin 10s ease-in-out infinite}
+.seal b{display:block;font-family:var(--fh);font-size:1.45rem;letter-spacing:.03em;font-weight:400;line-height:1.05}
+.seal span{color:var(--txt2);font-size:.9rem}
+.offer .btn-g{width:100%}
+.offer-s{text-align:center;margin-top:.8rem;font-size:.85rem;color:var(--txt2)}
+.offer-s b{color:var(--g)}
 
-/* --- 5. generale: video + cosa include --- */
-.gen-grid{display:grid;gap:26px}
-.video{position:relative;width:100%;max-width:340px;margin:0 auto;aspect-ratio:9/16;border-radius:22px;overflow:hidden;background:#111;border:1px solid rgba(255,255,255,.12);box-shadow:0 18px 40px rgba(0,0,0,.5)}
+/* ============ 5. SOLUZIONE: i tuoi 10 giorni ============ */
+.tl{list-style:none;margin-top:2.2rem;position:relative;display:grid;gap:14px}
+.tl::before{content:'';position:absolute;left:27px;top:10px;bottom:10px;width:2px;background:linear-gradient(var(--g),rgba(57,255,20,.15))}
+.tl li{position:relative;display:grid;grid-template-columns:56px 1fr;gap:1rem;align-items:start}
+.tl .dd{position:relative;z-index:1;width:56px;height:56px;border-radius:16px;display:grid;place-items:center;text-align:center;background:var(--s1);border:1px solid rgba(57,255,20,.5);font-family:var(--fh);line-height:.9}
+.tl .dd b{display:block;font-size:1.5rem;font-weight:400;color:var(--g)}
+.tl .dd small{display:block;font-size:.62rem;letter-spacing:.14em;color:var(--mut)}
+.tl .box{border:1px solid var(--bd);border-radius:var(--r-lg);background:rgba(16,16,16,.88);overflow:hidden}
+.tl .box .tx{padding:1rem 1.1rem}
+.tl h3{font-family:var(--fh);font-size:1.6rem;line-height:1;margin-bottom:.35rem}
+.tl p{color:var(--txt2);font-size:.93rem}
+.tl .box img{width:100%;aspect-ratio:16/9;object-fit:cover}
+.tl li.hot .dd{background:var(--g);border-color:var(--g)}
+.tl li.hot .dd b,.tl li.hot .dd small{color:#041004}
+.chips{display:flex;flex-wrap:wrap;gap:.35rem;margin-top:.6rem}
+.chips span{font-size:.74rem;font-weight:600;border:1px solid var(--bd);border-radius:999px;padding:.22rem .6rem;background:rgba(255,255,255,.03)}
+.wa-msg{margin-top:.7rem;max-width:300px;background:#1f2c33;color:#e9edef;font-size:.85rem;padding:.6rem .8rem .45rem;border-radius:12px 12px 12px 4px}
+.wa-msg small{display:block;color:var(--wa);font-weight:700;font-size:.7rem}
+.wa-msg em{display:block;text-align:right;font-style:normal;font-size:.64rem;color:#8696a0}
+.vidwrap{display:grid;gap:1.6rem;margin-top:2.6rem;align-items:center}
+.video{position:relative;width:100%;max-width:320px;margin:0 auto;aspect-ratio:9/16;border-radius:22px;overflow:hidden;background:#111;border:1px solid rgba(255,255,255,.12);box-shadow:0 30px 70px -30px rgba(57,255,20,.35)}
 .video video{width:100%;height:100%;object-fit:cover}
-.video .audio{position:absolute;right:10px;bottom:10px;z-index:2;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid rgba(255,255,255,.3);background:rgba(10,10,10,.6);color:#fff;font:700 13px 'Archivo';cursor:pointer;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
-.sub-h{font:400 30px/1 var(--fh);text-transform:uppercase;margin:0 0 12px}
-.spunte.big li{color:#d8d8d8;padding-bottom:3px}
-.spunte.big li b{color:#fff}
-.steps{list-style:none;display:grid;gap:12px;counter-reset:s;margin-top:4px}
-.steps li{position:relative;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:15px 15px 15px 66px;counter-increment:s}
-.steps li::before{content:counter(s);position:absolute;left:14px;top:14px;width:38px;height:38px;border-radius:50%;background:var(--acc);color:var(--acc-ink);font:400 24px/40px var(--fh);text-align:center}
-.steps b{display:block;font-weight:800;margin-bottom:2px}
-.steps p{color:var(--muted);font-size:14.5px}
-.don{display:flex;align-items:center;gap:10px;margin-top:10px}
-.don img{width:44px;height:44px;border-radius:50%;object-fit:cover;object-position:center 20%;border:2px solid var(--acc)}
-.don span{font-size:13px;color:#bdbdbd;line-height:1.35}
-.nastri{position:relative;height:88px;overflow:hidden}
-.nastri div{position:absolute;left:-10%;width:120%;text-align:center;font:400 21px/1 var(--fh);letter-spacing:.06em;padding:9px 0 6px;white-space:nowrap}
-.nastri .n1{top:14px;background:var(--acc);color:#0a0a0a;transform:rotate(-3deg)}
-.nastri .n2{top:44px;background:var(--rosso);color:#fff;transform:rotate(2.5deg)}
+.video .audio{position:absolute;right:10px;bottom:10px;z-index:2;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid rgba(255,255,255,.3);background:rgba(10,10,10,.6);color:#fff;font:700 13px var(--fb);cursor:pointer;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.perchi{display:grid;gap:10px;margin-top:1rem}
+.perchi article{border:1px solid var(--bd);border-radius:18px;background:rgba(16,16,16,.85);padding:1rem 1.1rem}
+.perchi b{display:block;font-family:var(--fh);font-size:1.35rem;font-weight:400;letter-spacing:.02em;line-height:1.05;margin-bottom:.2rem}
+.perchi p{color:var(--mut);font-size:.88rem}
+.perchi article[data-hl]{border-color:rgba(57,255,20,.6);background:rgba(57,255,20,.07)}
 
-/* --- 6. obiezioni --- */
-.qa{margin-top:18px}
-.q{background:#1c1c1c;border-radius:16px;padding:12px 14px 10px;max-width:420px;transform:rotate(-1deg);box-shadow:0 8px 20px rgba(0,0,0,.4)}
-.q small{display:block;color:var(--acc);font:800 10px/1 'Archivo';text-transform:uppercase;letter-spacing:.05em;margin-bottom:6px}
-.q b{display:block;font:800 18px/1.25 'Archivo'}
-.q span{display:block;margin-top:8px;background:#2b2b2b;border-radius:8px;padding:6px 9px;font-size:12px;color:#888}
-.a{margin:10px 0 0 22px;padding:12px 14px;background:var(--acc);color:#0a0a0a;border-radius:16px 16px 16px 4px;font-weight:600;font-size:15px;max-width:440px}
+/* ============ 6. PERCHÉ MEDUSA ============ */
+.mosaic{display:grid;grid-template-columns:repeat(6,1fr);grid-auto-rows:110px;gap:10px;margin-top:2rem}
+.mosaic figure{position:relative;border-radius:18px;overflow:hidden;border:1px solid var(--bd)}
+.mosaic img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.mosaic figure:hover img{transform:scale(1.04)}
+.mosaic figcaption{position:absolute;left:.7rem;bottom:.6rem;font-size:.66rem;letter-spacing:.18em;text-transform:uppercase;font-weight:600;font-stretch:78%;text-shadow:0 1px 8px rgba(0,0,0,.9)}
+.mosaic .a{grid-column:span 6;grid-row:span 2}
+.mosaic .b{grid-column:span 3;grid-row:span 2}
+.mosaic .c{grid-column:span 6;grid-row:span 2}
+.usp{display:grid;gap:12px;margin-top:14px}
+.usp article{border:1px solid var(--bd);border-radius:var(--r-lg);background:rgba(16,16,16,.88);padding:1.3rem 1.2rem}
+.usp .n{font-family:var(--fh);font-size:.95rem;letter-spacing:.12em;color:var(--g)}
+.usp h3{font-family:var(--fh);font-size:1.7rem;line-height:1;margin:.3rem 0 .45rem}
+.usp p{color:var(--txt2);font-size:.92rem}
 
-/* --- 7. FAQ (fisarmonica, stile sito) --- */
-details.fq{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:0 16px;margin-bottom:10px}
-details.fq summary{cursor:pointer;font-weight:700;list-style:none;padding:16px 30px 16px 0;position:relative}
+/* recensioni (stile del sito) */
+.rv-head{display:flex;align-items:center;gap:1rem;margin-bottom:1.3rem;text-decoration:none}
+.rv-score{flex:none;display:grid;place-items:center;width:80px;height:80px;border-radius:50%;border:1px solid rgba(57,255,20,.45);background:rgba(57,255,20,.06);font:400 2.1rem/1 var(--fh);color:var(--g)}
+.rv-head .st,.rv-q .st{color:#FFC83D;letter-spacing:.12em}
+.rv-head h2{margin:.1rem 0 0;font-size:clamp(2rem,5vw,2.8rem)}
+.rv-head p{color:var(--txt2);font-size:.9rem}
+.rv-grid{display:grid;gap:10px}
+.rv-q{margin:0;padding:1.2rem 1.3rem;border:1px solid var(--bd);border-radius:20px;background:rgba(15,15,15,.92)}
+.rv-q .st{font-size:.85rem;margin-bottom:.4rem}
+.rv-q blockquote{font-size:.95rem;line-height:1.55}
+.rv-q figcaption{margin-top:.6rem;color:var(--mut);font-size:.82rem}
+.rv-all{display:inline-flex;align-items:center;min-height:44px;margin-top:.6rem;color:var(--g);font:400 1.15rem/1 var(--fh);letter-spacing:.06em;text-decoration:none}
+@media (max-width:899px){.rv-grid .rv-q:nth-child(n+4){display:none}}
+
+/* ============ 7. DUBBI: chat ============ */
+.chat{margin-top:2rem;border:1px solid var(--bd);border-radius:var(--r-xl);background:#0b141a url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Ccircle cx='30' cy='30' r='1' fill='%23ffffff' fill-opacity='.05'/%3E%3C/svg%3E");overflow:hidden;max-width:720px}
+.chat-h{display:flex;align-items:center;gap:.7rem;padding:.8rem 1rem;background:#1f2c33}
+.chat-h img{width:38px;height:38px;border-radius:50%;object-fit:cover;background:#000}
+.chat-h b{display:block;font-size:.95rem;font-weight:650}
+.chat-h span{font-size:.75rem;color:#8696a0}
+.chat-b{padding:1rem .8rem 1.2rem;display:grid;gap:.5rem}
+.msg{max-width:84%;font-size:.92rem;line-height:1.45;padding:.55rem .75rem .4rem;border-radius:12px;opacity:0;transform:translateY(8px);transition:opacity .45s ease,transform .45s ease}
+.chat.in .msg{opacity:1;transform:none}
+.msg.q{justify-self:end;background:#005c4b;color:#e9edef;border-radius:12px 12px 4px 12px}
+.msg.a{justify-self:start;background:#1f2c33;color:#e9edef;border-radius:12px 12px 12px 4px}
+.msg em{display:block;text-align:right;font-style:normal;font-size:.64rem;color:rgba(233,237,239,.55);margin-top:2px}
+
+/* ============ 8. FAQ ============ */
+details.fq{border:1px solid var(--bd);border-radius:18px;background:rgba(16,16,16,.85);padding:0 1.1rem;margin-bottom:10px}
+details.fq summary{cursor:pointer;font-weight:650;list-style:none;padding:1rem 2rem 1rem 0;position:relative}
 details.fq summary::-webkit-details-marker{display:none}
-details.fq summary::after{content:"+";position:absolute;right:0;top:11px;font:400 26px/1 'Archivo';color:var(--acc)}
-details.fq[open] summary::after{content:"\2212"}
-details.fq p{color:#cfcfcf;font-size:15px;padding-bottom:16px}
+details.fq summary::after{content:'+';position:absolute;right:0;top:.55rem;font:400 1.7rem/1 var(--fb);color:var(--g)}
+details.fq[open] summary::after{content:'\2212'}
+details.fq p{color:var(--txt2);font-size:.94rem;padding-bottom:1rem}
+details.fq a{color:var(--txt);border-bottom:1px solid rgba(57,255,20,.45);text-decoration:none}
 
-/* --- 8. modulo (struttura della settimana-omaggio) --- */
-#modulo{scroll-margin-top:60px}
-.formcard{position:relative;background:var(--card);border:1px solid rgba(57,255,20,.45);border-radius:var(--r);padding:22px 18px;box-shadow:0 18px 40px rgba(0,0,0,.45),0 0 28px rgba(57,255,20,.08);max-width:620px}
-.formcard .posti{position:absolute;right:-6px;top:-18px;font-size:16px;padding:5px 8px 6px}
-.formcard h2{font:400 34px/1 var(--fh);text-transform:uppercase;margin:12px 0 6px;padding-right:70px}
-.formcard .lead{color:var(--muted);font-size:14.5px;margin-bottom:6px}
-label,.lg{display:block;font-size:13.5px;font-weight:600;margin:14px 0 6px}
+/* ============ 9. MODULO ============ */
+#modulo{scroll-margin-top:70px}
+.formcard{position:relative;max-width:640px;border-radius:var(--r-xl);padding:1.5rem 1.2rem;border:1px solid rgba(57,255,20,.5);background:linear-gradient(135deg,rgba(255,255,255,.06),rgba(255,255,255,.01)),#0f0f0f;box-shadow:0 40px 90px -40px rgba(57,255,20,.45)}
+.formcard h3{font-family:var(--fh);font-size:2.1rem;line-height:1;margin:.2rem 0 .4rem}
+.formcard .lead{color:var(--txt2);font-size:.95rem}
+label,.lg{display:block;font-size:.85rem;font-weight:600;margin:.95rem 0 .4rem}
 .due{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}
-input[type=text],input[type=email],input[type=tel],select{width:100%;background:var(--card2);border:1px solid var(--line);color:var(--txt);border-radius:14px;padding:14px;font-size:16px;font-family:inherit;appearance:none;-webkit-appearance:none}
+input[type=text],input[type=email],input[type=tel],select{width:100%;background:var(--s2);border:1px solid rgba(255,255,255,.14);color:var(--txt);border-radius:14px;padding:.85rem .9rem;font-size:16px;font-family:inherit;appearance:none;-webkit-appearance:none}
 select{background-image:linear-gradient(45deg,transparent 50%,#999 50%),linear-gradient(135deg,#999 50%,transparent 50%);background-position:calc(100% - 20px) 50%,calc(100% - 14px) 50%;background-size:6px 6px;background-repeat:no-repeat;padding-right:36px}
-input:focus,select:focus{outline:2px solid var(--acc);outline-offset:1px}
 .seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.seg label{margin:0;display:flex;align-items:center;justify-content:center;gap:8px;min-height:50px;border:1px solid var(--line);border-radius:14px;background:var(--card2);font-size:15px;font-weight:700;cursor:pointer;position:relative}
+.seg label{margin:0;display:flex;align-items:center;justify-content:center;gap:8px;min-height:50px;border:1px solid rgba(255,255,255,.14);border-radius:14px;background:var(--s2);font-size:.95rem;font-weight:700;cursor:pointer;position:relative}
 .seg input{position:absolute;opacity:0}
-.seg label:has(input:checked){border-color:var(--acc);background:rgba(57,255,20,.12);color:#fff}
-.seg label:has(input:focus-visible){outline:2px solid var(--acc)}
-.dest{display:none;margin-top:12px;padding:4px 14px 14px;border:1px dashed var(--rosso);border-radius:16px;background:rgba(224,32,27,.07)}
-.dest.show{display:block}
-.dest p{font-size:13.5px;color:#ddd;margin-top:10px}
-.hint{margin-top:8px;font-size:13px;color:var(--acc);display:none}
+.seg label:has(input:checked){border-color:var(--g);background:rgba(57,255,20,.12)}
+.seg label:has(input:focus-visible){outline:2px solid var(--g)}
+.hint{margin-top:.5rem;font-size:.82rem;color:var(--g);display:none}
 .hint.show{display:block}
-.scarsita{margin-top:14px;font-size:14px;font-weight:700;color:var(--acc);display:flex;align-items:center;gap:8px}
-.scarsita::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 4px rgba(57,255,20,.2);flex:none}
-.check{display:flex;gap:10px;align-items:flex-start;margin-top:16px;font-size:13px;color:var(--muted);font-weight:400}
-.check input{margin-top:2px;width:20px;height:20px;accent-color:var(--acc);flex:none}
+.scarsita{margin-top:1rem;font-size:.88rem;font-weight:700;color:var(--g);display:flex;align-items:center;gap:.5rem}
+.scarsita::before{content:'';width:9px;height:9px;border-radius:50%;background:var(--g);box-shadow:0 0 0 4px rgba(57,255,20,.2);flex:none}
+.check{display:flex;gap:10px;align-items:flex-start;margin-top:1rem;font-size:.8rem;color:var(--mut);font-weight:400}
+.check input{margin-top:2px;width:20px;height:20px;accent-color:var(--g);flex:none}
 .check a{color:var(--txt)}
-.small{font-size:12.5px;color:var(--muted);margin-top:10px;text-align:center}
-.err{display:none;margin-top:12px;font-size:13.5px;color:#ff8b8b}
+.small{font-size:.8rem;color:var(--mut);margin-top:.6rem;text-align:center}
+.err{display:none;margin-top:.7rem;font-size:.85rem;color:#ff8b8b}
 .err.show{display:block}
 .hp{position:absolute;left:-9999px;opacity:0;height:0;width:0}
-#formArea .btn{margin-top:18px}
-#formArea .btn.ghost{margin-top:10px}
-.oppure{margin-top:16px;padding-top:12px;border-top:1px solid var(--line);text-align:center}
-.oppure b{display:block;font-size:14px}
-.box2{display:none;text-align:center;padding:10px 0}
+#form .btn-g{width:100%;margin-top:1.1rem}
+.oppure{margin-top:1rem;padding-top:.9rem;border-top:1px solid var(--bd);display:grid;gap:.5rem;text-align:center}
+.oppure b{font-size:.88rem}
+.oppure .btn{width:100%;font-family:var(--fb);font-size:.95rem;letter-spacing:0;font-weight:700;min-height:50px}
+.box2{display:none;text-align:center;padding:.6rem 0}
 .box2.show{display:block}
-.box2 h2{padding-right:0}
-.box2 p{color:#d0d0d0;font-size:15px}
-
-/* conferma (al posto del modulo) */
+.box2 p{color:var(--txt2)}
+.box2 .btn{margin-top:1rem}
 #conferma{display:none}
 #conferma.show{display:block}
-.voucher{background:linear-gradient(135deg,#0f0f0f,#1a1a1a);border:2px solid var(--acc);border-radius:var(--r);padding:20px;margin:16px 0}
-.voucher .k{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);font-weight:800}
-.voucher .nm{font:400 34px/1 var(--fh);margin:8px 0 4px}
-.voucher p{color:#ddd;font-size:14.5px;margin-top:6px}
+.voucher{border:1px dashed var(--g);border-radius:var(--r-lg);padding:1.1rem;margin:1rem 0;background:rgba(57,255,20,.05)}
+.voucher .k{font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;color:var(--g);font-weight:700}
+.voucher .nm{font-family:var(--fh);font-size:2rem;line-height:1;margin:.4rem 0 .2rem}
+.voucher p{color:var(--txt2);font-size:.9rem;margin-top:.3rem}
+#conferma .btn-wa{width:100%}
 
-/* --- riquadro offerta sticky (desktop) e barra fissa (mobile) --- */
-.side{display:none}
-.sticky{position:fixed;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:40;max-width:560px;margin-inline:auto;padding:8px;border-radius:999px;background:rgba(10,10,10,.75);border:1px solid rgba(255,255,255,.2);box-shadow:0 10px 34px rgba(0,0,0,.5);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);display:flex;gap:8px;align-items:center;transform:translateY(170%);transition:transform .25s}
+/* barra fissa (vetro, come le altre landing) */
+.sticky{position:fixed;z-index:40;display:flex;gap:8px;align-items:center;transition:transform .25s}
 .sticky.show{transform:none}
-.sticky .btn{min-height:50px;padding:12px 16px;font-size:20px;box-shadow:none}
+.sticky .btn{flex:1;min-height:50px;padding:.7rem 1rem;font-size:1.15rem}
 .sticky .tel{flex:0 0 50px;width:50px;height:50px;border-radius:50%;display:grid;place-items:center;background:#fff;color:#0a0a0a}
 
-footer{padding:34px 18px 110px;font-size:12.5px;color:var(--muted);text-align:center;line-height:1.8;border-top:1px solid #1a1a1a}
-footer img{height:44px;width:auto;margin:0 auto 10px}
-footer a{color:#cfcfcf}
+footer{padding:2.5rem 1.25rem 7rem;font-size:.8rem;color:var(--mut);text-align:center;line-height:1.8;border-top:1px solid #1a1a1a}
+footer img{height:42px;width:auto;margin:0 auto .6rem}
+footer a{color:var(--txt2)}
+.wa-link{display:inline-flex;align-items:center;gap:5px;color:var(--wa)!important}
+.wa-link .wa-ico{width:16px;height:16px;flex-basis:16px}
 
-@media (min-width:900px){
-  .top{padding:12px 32px}
-  .top img{height:40px}
-  .in{padding:0 32px}
-  .hero-ph{aspect-ratio:16/9;max-height:640px}
-  .hero-ph::after{background:linear-gradient(90deg,rgba(0,0,0,.75) 0,rgba(0,0,0,.3) 50%,rgba(0,0,0,0) 75%),linear-gradient(180deg,rgba(0,0,0,.35) 0,rgba(0,0,0,0) 22%,rgba(0,0,0,0) 55%,rgba(10,10,10,.9) 100%)}
-  .hero-wrap{max-width:1240px;margin:0 auto;position:relative}
-  .hero-in{position:absolute;left:0;bottom:0;margin:0;max-width:780px;padding-bottom:22px}
-  .hero-txt{padding:0 40px}
-  .hero-cta{padding:18px 40px 0;grid-template-columns:auto auto;justify-content:start;align-items:center;gap:20px}
-  .hero-cta .btn{width:auto;padding:17px 34px}
-  .stk{justify-content:flex-start;padding:14px 40px 0}
-  .box{font-size:46px}
-  .hero .posti{right:28px;top:66px;font-size:26px}
-  .stick{left:28px;top:66px}
-  .poll{width:200px;font-size:12px}
-  .chiusa-msg{margin:14px 40px 0;max-width:560px}
-  .body{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:0 40px;max-width:1240px;margin:0 auto;padding:0 32px}
-  .body .in{padding:0}
-  .body>.main{grid-column:1;min-width:0}
-  .side{display:block;grid-column:2;padding:30px 0 40px}
-  .side-in{position:sticky;top:90px;background:#fff;color:#0a0a0a;border-radius:20px;padding:18px;box-shadow:0 0 0 3px var(--acc),0 18px 40px rgba(0,0,0,.5);opacity:0;transform:translateY(10px);transition:opacity .3s,transform .3s}
-  .side-in.show{opacity:1;transform:none}
-  .side-t{font:400 30px/1 var(--fh);text-transform:uppercase;margin:12px 0 6px}
-  .side .btn{margin-top:12px;font-size:20px}
-  .side-call{display:block;text-align:center;margin-top:12px;font:700 13.5px 'Archivo';color:#16700a}
-  .carta{border-radius:24px;margin:24px 0}
-  .carta .strappo{display:none}
-  .carta>.in{padding:6px 32px}
-  .usp{display:grid;grid-template-columns:repeat(3,1fr)}
-  .gruppo{margin:26px -32px 0;border-radius:0 0 24px 24px}
-  .gruppo img{max-height:380px}
-  .gen-grid{grid-template-columns:300px minmax(0,1fr);align-items:start;gap:36px}
-  .video{position:sticky;top:96px}
-  .rv-grid{grid-template-columns:1fr 1fr}
-  .nastri{border-radius:14px}
-  .qa{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:center}
-  .a{margin:0}
-  .sticky{display:none}
-  footer{padding-bottom:36px}
+
+.sticky{left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));padding:6px;border-radius:999px;border:1px solid rgba(255,255,255,.16);background:rgba(10,10,10,.82);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);transform:translateY(170%)}
+.sidepill{display:none}
+.form-wrap{display:grid;gap:2rem;align-items:start}
+.mini{list-style:none;display:grid;gap:.5rem;margin:1rem 0 1.4rem}
+.mini li{display:flex;gap:.6rem;align-items:center;font-weight:550}
+.mini li::before{content:'';flex:none;width:20px;height:20px;border-radius:50%;background:var(--g) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' stroke='%23041004' stroke-width='3' fill='none'/%3E%3C/svg%3E") center/14px no-repeat}
+.desk-ph{display:none;position:relative;border-radius:var(--r-xl);overflow:hidden;border:1px solid var(--bd)}
+.desk-ph img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.desk-ph figcaption{position:absolute;left:1rem;bottom:.8rem;font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;font-weight:600;text-shadow:0 1px 8px #000}
+.formcard .eyebrow{margin-bottom:.4rem}
+.chat-b .msg:nth-child(2){transition-delay:.25s}.chat-b .msg:nth-child(3){transition-delay:.5s}.chat-b .msg:nth-child(4){transition-delay:.75s}
+.chat-b .msg:nth-child(5){transition-delay:1s}.chat-b .msg:nth-child(6){transition-delay:1.25s}.chat-b .msg:nth-child(7){transition-delay:1.5s}.chat-b .msg:nth-child(8){transition-delay:1.75s}
+.chat-b .msg:nth-child(9){transition-delay:2s}.chat-b .msg:nth-child(10){transition-delay:2.25s}.chat-b .msg:nth-child(11){transition-delay:2.5s}.chat-b .msg:nth-child(12){transition-delay:2.75s}
+@media (max-width:899px){
+  .ph{aspect-ratio:5/4}
+  .stage{padding-bottom:4.8rem}
+  .bubble{top:auto;bottom:6.4rem;right:.4rem;max-width:190px;font-size:.76rem}
+  .price{width:84px;height:84px;left:.2rem;top:-1rem}
+  .price b{font-size:2rem}
 }
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.sticky,.side-in{transition:none}}
-/* --- aggiunte Riparti in 10 --- */
-.lim{display:inline-flex;align-items:center;gap:8px;margin-top:12px;font:700 14px/1.3 'Archivo';color:#fff;background:rgba(0,0,0,.7);padding:7px 12px;border-radius:999px;border:1px solid rgba(57,255,20,.5)}
-.lim::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 4px rgba(57,255,20,.2);flex:none}
-.garanzia{display:flex;gap:12px;align-items:flex-start;margin-top:14px;padding:12px 14px;border:2px dashed #0a0a0a;border-radius:14px;background:#f3fbe9;font-size:14.5px}
-.garanzia b{display:block;font:400 22px/1 var(--fh);letter-spacing:.02em;margin-bottom:3px}
-.garanzia svg{flex:none;width:34px;height:34px}
-.perchi{display:grid;gap:10px;margin-top:14px}
-.perchi article{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:15px 16px}
-.perchi b{display:block;font-weight:800;margin-bottom:3px}
-.perchi p{color:var(--muted);font-size:14.5px}
-.perchi article[data-hl]{border-color:rgba(57,255,20,.55);background:rgba(57,255,20,.06)}
-@media (min-width:900px){.perchi{grid-template-columns:1fr 1fr}}
-
+@media (min-width:700px){
+  .fears{grid-template-columns:repeat(3,1fr)}
+  .usp{grid-template-columns:repeat(3,1fr)}
+  .perchi{grid-template-columns:1fr 1fr}
+  .mosaic{grid-auto-rows:130px}
+  .mosaic .a{grid-column:span 3;grid-row:span 3}
+  .mosaic .b{grid-column:span 3;grid-row:span 2}
+  .mosaic .c{grid-column:span 3;grid-row:span 1}
+  .rv-grid{grid-template-columns:1fr 1fr}
+}
+@media (min-width:900px){
+  .wrap{padding:0 2rem}
+  .blk{padding:6rem 0}
+  .hero{padding:3.5rem 0 5rem}
+  .hero .wrap{grid-template-columns:1.1fr .9fr;gap:3.5rem}
+  .hero h1{font-size:clamp(3.4rem,5.6vw,5.4rem)}
+  .hero{padding-top:2.5rem}
+  .cta-row .btn-g{flex:0 0 auto}
+  .offer{padding:2.2rem 2.2rem 2rem;display:grid;grid-template-columns:1.1fr .9fr;gap:0 2.5rem}
+  .offer-top{grid-column:1/-1}
+  .offer .side{align-self:center}
+  .tl{grid-template-columns:1fr 1fr;gap:16px 22px}
+  .tl::before{display:none}
+  .tl li.w{grid-column:1/-1}
+  .tl li.w .box{display:grid;grid-template-columns:1.15fr 1fr;align-items:center}
+  .tl li.w .box img{height:100%;min-height:260px;aspect-ratio:auto!important}
+  .tl li.w .tx{padding:1.6rem 1.8rem}
+  .tl li.w h3{font-size:2.1rem}
+  .vidwrap{grid-template-columns:320px 1fr;gap:3rem}
+  .sticky{display:none}
+  .sidepill{position:fixed;right:20px;bottom:20px;z-index:40;display:flex;align-items:center;gap:.9rem;padding:.5rem .5rem .5rem 1.2rem;border-radius:999px;border:1px solid rgba(57,255,20,.4);background:rgba(10,10,10,.85);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 20px 50px rgba(0,0,0,.5);transform:translateY(160%);transition:transform .3s}
+  .sidepill.show{transform:none}
+  .sidepill span{font-size:.75rem;color:var(--mut);line-height:1.25}
+  .sidepill b{display:block;font-family:var(--fh);font-size:1.25rem;font-weight:400;letter-spacing:.04em;color:var(--txt)}
+  .sidepill .btn{min-height:46px;padding:.6rem 1.3rem;font-size:1.1rem}
+  .form-wrap{grid-template-columns:.8fr 1fr;gap:3.5rem}
+  .desk-ph{display:block}
+  footer{padding-bottom:2.5rem}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.rv{opacity:1;transform:none;transition:none}.days i,.bubble,.price,.mq,.seal svg,.lim::before{animation:none!important}.bubble{opacity:1}.chart .ln{stroke-dashoffset:0;transition:none}.chart .pin{opacity:1}.msg{opacity:1;transform:none}}
 </style>
 <link rel="stylesheet" href="css/ux.css?v=20261207" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="css/ux.css?v=20261207"></noscript>
 <link rel="stylesheet" href="css/effects.css?v=9" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="css/effects.css?v=9"></noscript>
-<style id="vt">@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}
-#nb,body>header{view-transition-name:mg-nav}
-::view-transition-old(root){animation:vtOut .22s ease-in both}
-::view-transition-new(root){animation:vtIn .34s ease-out both}
-::view-transition-group(mg-nav){animation-duration:.34s}
-@keyframes vtOut{to{opacity:0;transform:translateY(-10px)}}
-@keyframes vtIn{from{opacity:0;transform:translateY(14px)}}}</style>
-<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":["/","/*.html","/corsi/","/guide/"]},{"not":{"selector_matches":"[rel~=nofollow],[target=_blank],[download]"}}]},"eagerness":"moderate"}]}</script>
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":["/","/*.html"]},{"not":{"selector_matches":"[rel~=nofollow],[target=_blank],[download]"}}]},"eagerness":"moderate"}]}</script>
 </head>
-<body>
+<body class="no-js">
+<script>document.body.classList.remove('no-js')</script>
 
 <header class="top">
   <a href="https://www.medusagym.it/" aria-label="Medusa Gym, home"><img src="logo-b-s.webp" alt="Medusa Gym Fight n' Fitness" width="236" height="94"></a>
-  <a class="tl" href="tel:+393920708111" id="telTop">
-    <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 006.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 013 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg>Chiamaci</a>
+  <div class="hd-r">
+    <a class="hd-tel" href="tel:+393920708111" id="telTop" aria-label="Chiamaci"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 006.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 013 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg></a>
+    <a class="hd-cta solo-aperta" href="#modulo" id="ctaTop">Prenota</a>
+  </div>
 </header>
 
-
 <div id="pagina">
-<!-- ================= 1. HERO (attenzione, cambia per annuncio) ================= -->
+<!-- ================= 1. HERO: attenzione (cambia per annuncio) ================= -->
 <section class="hero" id="hero">
-  <div class="hero-wrap">
-    <div class="hero-ph">
-      <img id="heroImg" src="images/natale/hero-valore-m.webp" alt="Soci e istruttori di Medusa Gym a Cinecittà" width="720" height="900" fetchpriority="high">
-      <script>document.getElementById('heroImg').src=window.__HERO;</script>
-      <!-- adesivo della grafica di provenienza -->
-      <div class="stick" aria-hidden="true">
-        <div class="poll" data-v="generale google"><b>Quanto costa ripartire?</b><span>Un abbonamento</span><span class="ok">10 €</span></div>
-        <div class="st-domanda" data-v="giapagato"><small>Ti è già successo?</small><b>Un anno pagato, tre settimane di presenze.</b></div>
-        <div class="st-domanda" data-v="obiezione"><small>La frase che sentiamo di più</small><b>"Prima mi rimetto in forma, poi vado in palestra."</b></div>
-        <div class="st-espe" data-v="pugilato kick calisthenics">Esperienza richiesta:<b>NESSUNA</b></div>
-        <div class="st-domanda" data-v="functional"><small>Dopo le feste</small><b>Il fiato finisce al secondo piano?</b></div>
-        <div class="st-domanda" data-v="posturale"><small>Dopo le feste a tavola</small><b>Schiena rigida?</b></div>
-        <div class="st-over" data-v="senior">OVER 55</div>
-      </div>
-      <div class="posti solo-aperta" aria-hidden="true"><small>10 giorni</small>10 €<small>posti limitati</small></div>
-    </div>
+  <div class="wrap">
+    <div class="hero-txt">
+      <span class="eyebrow">Riparti in 10 · Roma Cinecittà</span>
+      <h1>
+        <span data-v="generale">Riparti in <span class="o">10</span> giorni.<span class="l2">Stavolta non da solo.</span></span>
+        <span data-v="google">Palestra a <span class="o">Cinecittà</span>.<span class="l2">10 giorni a 10 €.</span></span>
+        <span data-v="giapagato">Un anno pagato. <span class="o">Tre</span> settimane.<span class="l2">Stavolta ce ne accorgiamo.</span></span>
+        <span data-v="obiezione">Non serve essere <span class="o">in forma</span><span class="l2">per iniziare.</span></span>
+        <span data-v="pugilato">Gennaio ti ha già <span class="o">stancato</span>?<span class="l2">Lascialo sul sacco.</span></span>
+        <span data-v="kick">Mai tirato un <span class="o">calcio</span>?<span class="l2">Il primo te lo insegniamo noi.</span></span>
+        <span data-v="functional">Fiato corto <span class="o">dopo</span> le feste?<span class="l2">Riparti da qui.</span></span>
+        <span data-v="posturale">Schiena <span class="o">rigida</span> dopo le feste?<span class="l2">Riparti con calma.</span></span>
+        <span data-v="calisthenics">Pensi di dover essere <span class="o">già</span> allenato?<span class="l2">Si parte dalle basi.</span></span>
+        <span data-v="senior">Muoversi <span class="o">senza</span> fretta,<span class="l2">con persone della tua età.</span></span>
+      </h1>
+      <p class="lead" data-v="generale">10 giorni su tutti i corsi, con un istruttore che il primo giorno ti dice cosa fare. E se sparisci, ti scriviamo noi.</p>
+      <p class="lead" data-v="google">Tutti i corsi per 10 giorni, un istruttore dal primo giorno, a due passi dalla metro Giulio Agricola.</p>
+      <p class="lead" data-v="giapagato">Non era pigrizia: nessuno si è accorto che eri sparito. Qui, se salti, ti scriviamo noi.</p>
+      <p class="lead" data-v="obiezione">Si parte da come sei oggi. Il primo giorno nessuno ti guarda: qualcuno ti segue.</p>
+      <p class="lead" data-v="pugilato">Pugilato da zero con Andrea Durazzi, tecnico FPI. Nessuno ti obbliga a fare sparring.</p>
+      <p class="lead" data-v="kick">Kickboxing da zero: si parte dalla tecnica, nessuno ti butta sul ring.</p>
+      <p class="lead" data-v="functional">Functional e sala pesi con la tua scheda, e un istruttore che il primo giorno ti dice cosa fare.</p>
+      <p class="lead" data-v="posturale">Una lezione di posturale con Gildo è compresa, e per 10 giorni provi anche tutti gli altri corsi, al tuo ritmo.</p>
+      <p class="lead" data-v="calisthenics">Calisthenics con Yvonne Rivellini, dalle basi e al tuo ritmo.</p>
+      <p class="lead" data-v="senior">Active Senior, la ginnastica dolce over 55 con Donatella. Si parte piano, e nessuno ti mette fretta.</p>
 
-    <div class="hero-in">
-      <div class="hero-txt">
-        <span class="lbl">Riparti<i>in 10</i></span>
-        <h1>
-          <span data-v="generale"><span class="box w">Riparti in 10 giorni.</span><br><span class="box g">Stavolta non da solo.</span></span>
-          <span data-v="google"><span class="box w">Palestra a Cinecittà:</span><br><span class="box g">10 giorni a 10 €.</span></span>
-          <span data-v="giapagato"><span class="box w">Hai già pagato una palestra</span><br><span class="box g">e non ci sei mai andato?</span></span>
-          <span data-v="obiezione"><span class="box w">Non serve essere in forma</span><br><span class="box g">per iniziare.</span></span>
-          <span data-v="pugilato"><span class="box w">Gennaio ti ha già stancato?</span><br><span class="box g">Lascialo sul sacco.</span></span>
-          <span data-v="kick"><span class="box w">Mai tirato un calcio?</span><br><span class="box g">Il primo te lo insegniamo noi.</span></span>
-          <span data-v="functional"><span class="box w">Fiato corto dopo le feste?</span><br><span class="box g">Riparti da qui.</span></span>
-          <span data-v="posturale"><span class="box w">Schiena rigida dopo le feste?</span><br><span class="box g">Riparti dal posturale.</span></span>
-          <span data-v="calisthenics"><span class="box w">Pensi di dover essere già allenato?</span><br><span class="box g">Si parte dalle basi.</span></span>
-          <span data-v="senior"><span class="box w">Muoversi senza fretta,</span><br><span class="box g">con persone della tua età.</span></span>
-        </h1>
-        <p class="sub" data-v="generale"><span class="cap">10 giorni su tutti i corsi a 10 €, con un istruttore che il primo giorno ti dice cosa fare. Se dopo la prima lezione non fa per te, ti ridiamo i 10 €.</span></p>
-        <p class="sub" data-v="google"><span class="cap">Tutti i corsi per 10 giorni, un istruttore dal primo giorno, a due passi dalla metro Giulio Agricola. Se dopo la prima lezione non fa per te, ti ridiamo i 10 €.</span></p>
-        <p class="sub" data-v="giapagato"><span class="cap">Stavolta, se sparisci, ce ne accorgiamo. 10 giorni su tutti i corsi a 10 €, e se dopo la prima lezione non fa per te te li ridiamo.</span></p>
-        <p class="sub" data-v="obiezione"><span class="cap">Si parte da come sei oggi, anche dal posturale. Il primo giorno nessuno ti guarda: qualcuno ti segue. 10 giorni su tutti i corsi, 10 €.</span></p>
-        <p class="sub" data-v="pugilato"><span class="cap">Pugilato da zero con Andrea Durazzi, tecnico FPI. Nessuno ti obbliga a fare sparring. 10 giorni su tutti i corsi, 10 €.</span></p>
-        <p class="sub" data-v="kick"><span class="cap">Kickboxing da zero: si parte dalla tecnica, nessuno ti butta sul ring. 10 giorni su tutti i corsi, 10 €.</span></p>
-        <p class="sub" data-v="functional"><span class="cap">Functional e sala pesi con la tua scheda, e un istruttore che il primo giorno ti dice cosa fare. 10 giorni su tutti i corsi, 10 €.</span></p>
-        <p class="sub" data-v="posturale"><span class="cap">Ginnastica posturale con Gildo, al tuo ritmo. 10 giorni su tutti i corsi, 10 €. Se dopo la prima lezione non fa per te, te li ridiamo.</span></p>
-        <p class="sub" data-v="calisthenics"><span class="cap">Calisthenics con Yvonne Rivellini, dalle basi e al tuo ritmo. 10 giorni su tutti i corsi, 10 €.</span></p>
-        <p class="sub" data-v="senior"><span class="cap">Active Senior, la ginnastica dolce over 55 con Donatella. 10 giorni su tutti i corsi, 10 €. Se dopo la prima lezione non fa per te, te li ridiamo.</span></p>
-        <p class="solo-aperta"><span class="lim" id="limHero">Posti limitati per gennaio · attivi entro 3 giorni</span></p>
+      <div class="deal" aria-label="L'offerta">
+        <span><b>10</b>giorni</span>
+        <span><b>Tutti</b>i corsi</span>
+        <span class="pr"><b>10 €</b>unico costo</span>
       </div>
+      <div class="cta-row">
+        <a class="btn btn-g" href="#modulo" id="ctaHero"><span class="solo-aperta">Prenota i tuoi 10 giorni</span><span class="solo-chiusa">Avvisami alla prossima</span> &#8594;</a>
+      </div>
+      <p class="gar-line solo-aperta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l8 3v6c0 5-3.4 9.4-8 11-4.6-1.6-8-6-8-11V5z" fill="#39FF14"/><path d="M8 12.2l2.6 2.6L16 9.5" stroke="#0a0a0a" stroke-width="2" fill="none"/></svg>Se dopo la prima lezione non fa per te, ti ridiamo i 10 €.</p>
+      <p class="solo-aperta"><span class="lim" id="limHero">Posti limitati per gennaio · attivi entro 3 giorni</span></p>
       <p class="chiusa-msg solo-chiusa">Riparti in 10 si è chiuso il 31 gennaio. Lascia i tuoi dati: ti avvisiamo alla prossima occasione.</p>
-      <div class="hero-cta">
-        <a class="btn" href="#modulo" id="ctaHero"><span class="solo-aperta">Prenota i tuoi 10 giorni</span><span class="solo-chiusa">Avvisami alla prossima</span> &#8594;</a>
-        <p class="alt">Preferisci parlare? <a href="tel:+393920708111" id="telHero">Chiamaci al 392 070 8111</a></p>
-      </div>
-      <div class="stk" aria-label="Dove siamo"><span>Roma Cinecittà</span><span>Metro Giulio Agricola</span><span>9 discipline</span></div>
-    </div>
-  </div>
-</section>
-
-<div class="body">
-<div class="main">
-
-<!-- ================= 2. PROBLEMA (senza nominare l'offerta) + TRANSIZIONE ================= -->
-<section class="carta" id="problema">
-  <svg class="strappo" viewBox="0 0 400 16" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0H400V7L388 13 372 5 355 14 336 6 318 12 297 4 280 13 262 7 241 15 222 5 204 12 186 6 166 14 147 5 128 13 110 7 90 15 71 6 52 13 33 5 14 12 0 7Z" fill="#0a0a0a"/></svg>
-  <div class="in sec">
-    <span class="lbl">Ti suona familiare?</span>
-    <h2 class="t" style="margin-top:14px">Gennaio, il mese<br>dei <span class="cerchio">buoni propositi.<svg viewBox="0 0 200 60" preserveAspectRatio="none" aria-hidden="true"><path d="M8 34C10 12 70 4 112 6c48 2 84 10 82 28-2 20-70 24-112 22C40 54 4 50 8 30" stroke="#e0201b" stroke-width="3" fill="none"/></svg></span></h2>
-    <ul class="prob" data-v="generale google giapagato obiezione functional posturale calisthenics">
-      <li><b>"Dopo le feste mi sento pesante."</b><span>Il fiato corto sulle scale, i pantaloni che tirano, una stanchezza che non passa.</span></li>
-      <li><b>"Ho già pagato una palestra e non ci sono andato."</b><span>Un anno pagato, tre settimane di presenze. Non per pigrizia: nessuno si è accorto che eri sparito.</span></li>
-      <li><b>"Il primo giorno non saprei cosa fare."</b><span>Entrare e sentirsi l'unico fuori posto blocca più della fatica.</span></li>
-    </ul>
-    <ul class="prob" data-v="pugilato kick">
-      <li><b>"Ho bisogno di sfogarmi."</b><span>Traffico, lavoro, conti delle feste: te li porti dietro tutto il giorno.</span></li>
-      <li><b>"Ho paura di prendere colpi."</b><span>Ti immagini il ring e gli agonisti dal primo giorno.</span></li>
-      <li><b>"Non ho mai messo i guantoni."</b><span>E non sai nemmeno come si sta in guardia.</span></li>
-    </ul>
-    <ul class="prob" data-v="senior">
-      <li><b>"Alla mia età è tardi."</b><span>Pensi che certe cose ormai non siano più per te.</span></li>
-      <li><b>"Ho paura di farmi male."</b><span>Ginocchia, schiena, equilibrio: meglio stare fermi, ti dici.</span></li>
-      <li><b>"In palestra sono tutti giovani."</b><span>E non vuoi sentirti fuori posto.</span></li>
-    </ul>
-    <p class="nota">A febbraio molte palestre sono già mezze vuote. Non serve più forza di volontà: <span class="hl">serve un inizio corto e qualcuno che si accorga di te.</span></p>
-  </div>
-  <svg class="strappo giu" viewBox="0 0 400 16" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0H400V7L388 13 372 5 355 14 336 6 318 12 297 4 280 13 262 7 241 15 222 5 204 12 186 6 166 14 147 5 128 13 110 7 90 15 71 6 52 13 33 5 14 12 0 7Z" fill="#0a0a0a"/></svg>
-</section>
-
-<!-- ================= 3. OFFERTA (card con pulsante e garanzia) ================= -->
-<section class="sec solo-aperta" id="offerta">
-  <div class="in">
-    <h2 class="t">Per questo c'è<br><em>Riparti in 10</em></h2>
-    <p class="lead">Dieci giorni per provare tutti i corsi, con un istruttore che il primo giorno capisce da dove parti e ti dice cosa fare. Se poi sparisci, ce ne accorgiamo.</p>
-    <div class="offer">
-      <div class="posti" aria-hidden="true"><small>posti</small>limitati<small>gennaio</small></div>
-      <span class="lbl">Riparti<i>in 10</i></span>
-      <p class="offer-t">10 giorni su tutti i corsi</p>
-      <p class="offer-p"><span class="box g">10 €</span></p>
-      <p class="offer-n">È l'unico costo. Nessun rinnovo automatico.</p>
-      <ul class="spunte">
-        <li>Tutti i corsi per 10 giorni, più di 40 lezioni a settimana</li>
-        <li>Il primo giorno un istruttore ti dice cosa fare</li>
-        <li>Se salti, ti scriviamo noi per sapere come stai</li>
-        <li>Guantoni e bendaggi te li prestiamo noi</li>
+      <ul class="facts" aria-label="Dove siamo">
+        <li><b>Metro A</b> Giulio Agricola</li>
+        <li><b>9</b> discipline</li>
+        <li>Lun-ven <b>8-22</b> · sab 9-17</li>
       </ul>
-      <div class="garanzia">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l8 3v6c0 5-3.4 9.4-8 11-4.6-1.6-8-6-8-11V5z" fill="#39FF14" stroke="#0a0a0a" stroke-width="1.5"/><path d="M8 12.2l2.6 2.6L16 9.5" stroke="#0a0a0a" stroke-width="2" fill="none"/></svg>
-        <span><b>Se non fa per te, ti ridiamo i 10 €</b>Dopo la prima lezione lo dici al desk e ti restituiamo i 10 €. Nessuna domanda.</span>
+    </div>
+
+    <div class="stage" aria-hidden="true">
+      <div class="price"><span><b>10 €</b><small>10 giorni</small></span></div>
+      <div class="ph">
+        <img id="heroImg" src="images/riparti/gruppo-donne-s.webp" alt="" width="800" height="1000" fetchpriority="high">
+        <script>document.getElementById('heroImg').src=window.__HERO;</script>
+        <span class="ph-tag">Medusa Gym · Cinecittà</span>
       </div>
-      <a class="btn" href="#modulo" id="ctaOfferta">Prenota i tuoi 10 giorni &#8594;</a>
-      <p class="offer-s" id="offerPosti">Posti limitati per gennaio · attivi entro 3 giorni</p>
+      <div class="bubble"><small>Medusa Gym</small>Ciao! Ieri non ti abbiamo visto, tutto ok? Ti aspettiamo giovedì 💪<em>18:02 ✓✓</em></div>
+      <div class="cal">
+        <div class="cal-h"><b>I tuoi 10 giorni</b><span>gennaio</span></div>
+        <div class="days"><i style="--d:0">1</i><i style="--d:1">2</i><i style="--d:2">3</i><i style="--d:3">4</i><i style="--d:4">5</i><i style="--d:5">6</i><i style="--d:6">7</i><i style="--d:7">8</i><i style="--d:8">9</i><i style="--d:9">10</i></div>
+        <div class="cal-f"><span><b>Giorno 1</b> con un istruttore</span><span>Se salti, ti scriviamo noi</span></div>
+      </div>
     </div>
   </div>
 </section>
 
-<!-- ================= 4. USP (perché Medusa, ordine per variante) ================= -->
-<section class="carta" id="perche">
-  <svg class="strappo" viewBox="0 0 400 16" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0H400V7L388 13 372 5 355 14 336 6 318 12 297 4 280 13 262 7 241 15 222 5 204 12 186 6 166 14 147 5 128 13 110 7 90 15 71 6 52 13 33 5 14 12 0 7Z" fill="#0a0a0a"/></svg>
-  <div class="in sec">
-    <span class="lbl">Perché Medusa</span>
-    <h2 class="t" style="margin-top:14px">Non la solita<br><span class="cerchio">palestra.<svg viewBox="0 0 200 60" preserveAspectRatio="none" aria-hidden="true"><path d="M8 34C10 12 70 4 112 6c48 2 84 10 82 28-2 20-70 24-112 22C40 54 4 50 8 30" stroke="#e0201b" stroke-width="3" fill="none"/></svg></span></h2>
+<!-- ================= 2. PROBLEMA: il copione di gennaio (paure e dubbi) ================= -->
+<section class="blk" id="problema">
+  <div class="wrap">
+    <span class="eyebrow rv">Il copione di gennaio</span>
+    <h2 class="rv">Lo conosci <span class="o">già</span>.</h2>
+    <p class="sub rv">Il 2 gennaio parti carico. A metà mese arriva il primo "stasera salto". A febbraio l'abbonamento è pagato e la palestra è un ricordo.</p>
+
+    <figure class="chart rv" id="chart">
+      <svg viewBox="0 0 640 270" role="img" aria-label="Come va di solito: la voglia di allenarsi cala da inizio gennaio a febbraio. Con qualcuno che si accorge di te, resta alta.">
+        <g stroke="rgba(255,255,255,.08)"><line x1="40" y1="40" x2="620" y2="40"/><line x1="40" y1="110" x2="620" y2="110"/><line x1="40" y1="180" x2="620" y2="180"/><line x1="40" y1="230" x2="620" y2="230"/></g>
+        <text class="lab" x="40" y="22" fill="rgba(242,242,242,.5)">VOGLIA DI ANDARCI</text>
+        <path class="ln" stroke="#ff6b5e" d="M40 50 C110 52 150 70 200 100 S290 150 340 172 S470 214 620 222"/>
+        <path class="ln ln2" stroke="#39FF14" d="M40 58 C120 66 170 78 230 74 S360 62 430 66 S560 54 620 50"/>
+        <g class="pin">
+          <circle cx="40" cy="50" r="6" fill="#F2F2F2"/>
+          <circle cx="250" cy="125" r="6" fill="#ff6b5e"/><text class="lab" x="262" y="150">"stasera salto"</text>
+          <circle cx="600" cy="221" r="6" fill="#ff6b5e"/><text class="lab" x="300" y="206">abbonamento pagato,</text><text class="lab" x="300" y="228">zero presenze</text>
+          <circle cx="620" cy="50" r="7" fill="#39FF14"/><text class="lab" x="440" y="34" fill="#8CFF7B">qualcuno ti aspetta</text>
+        </g>
+        <text class="tk" x="40" y="266">2 GEN</text><text class="tk" x="300" y="266">15 GEN</text><text class="tk" x="580" y="266">FEB</text>
+      </svg>
+      <div class="leg"><span style="--c:#ff6b5e">Da solo</span><span style="--c:#39FF14">Con qualcuno che si accorge di te</span></div>
+    </figure>
+
+    <div class="fears" data-v="generale google giapagato obiezione functional posturale calisthenics">
+      <article class="fear rv" data-n="01"><span class="k">La paura</span><h3>"Il primo giorno non saprei cosa fare."</h3><p>Entrare e sentirsi l'unico fuori posto blocca più della fatica.</p></article>
+      <article class="fear rv" data-n="02"><span class="k">Il dubbio</span><h3>"Ho già pagato una palestra e non ci sono andato."</h3><p>Un anno pagato, tre settimane di presenze. Non per pigrizia: nessuno si è accorto che eri sparito.</p></article>
+      <article class="fear rv" data-n="03"><span class="k">Il peso</span><h3>"Dopo le feste mi sento pesante."</h3><p>Il fiato corto sulle scale, i pantaloni che tirano, una stanchezza che non passa.</p></article>
+    </div>
+    <div class="fears" data-v="pugilato kick">
+      <article class="fear rv" data-n="01"><span class="k">La paura</span><h3>"Ho paura di prendere colpi."</h3><p>Ti immagini il ring e gli agonisti dal primo giorno.</p></article>
+      <article class="fear rv" data-n="02"><span class="k">Il dubbio</span><h3>"Non ho mai messo i guantoni."</h3><p>E non sai nemmeno come si sta in guardia.</p></article>
+      <article class="fear rv" data-n="03"><span class="k">Il peso</span><h3>"Ho bisogno di sfogarmi."</h3><p>Traffico, lavoro, conti delle feste: te li porti dietro tutto il giorno.</p></article>
+    </div>
+    <div class="fears" data-v="senior">
+      <article class="fear rv" data-n="01"><span class="k">La paura</span><h3>"Ho paura di farmi male."</h3><p>Ginocchia, schiena, equilibrio: meglio stare fermi, ti dici.</p></article>
+      <article class="fear rv" data-n="02"><span class="k">Il dubbio</span><h3>"Alla mia età è tardi."</h3><p>Pensi che certe cose ormai non siano più per te.</p></article>
+      <article class="fear rv" data-n="03"><span class="k">Il peso</span><h3>"In palestra sono tutti giovani."</h3><p>E non vuoi sentirti fuori posto.</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 3. TRANSIZIONE: cosa vuoi davvero (sogni) ================= -->
+<section class="dreams mg-aur" id="sogni" aria-labelledby="sogniT">
+  <div class="wrap">
+    <span class="eyebrow rv">Quello che vuoi davvero</span>
+    <h2 class="rv" id="sogniT">Non un anno di abbonamento.</h2>
+  </div>
+  <div aria-hidden="true">
+    <div class="mq"><span>Salire le scale senza fiatone</span><span>Staccare la testa</span><span>Sentirti chiamare per nome</span><span>Dormire meglio</span><span>Tirare il primo pugno</span><span>Ritrovare il ritmo</span><span>Salire le scale senza fiatone</span><span>Staccare la testa</span><span>Sentirti chiamare per nome</span><span>Dormire meglio</span><span>Tirare il primo pugno</span><span>Ritrovare il ritmo</span></div>
+    <div class="mq r"><span>Muoverti senza dolori</span><span>Un'ora solo per te</span><span>Gente che ti aspetta</span><span>Sfogare la settimana</span><span>Fidarti di nuovo di te</span><span>Muoverti senza dolori</span><span>Un'ora solo per te</span><span>Gente che ti aspetta</span><span>Sfogare la settimana</span><span>Fidarti di nuovo di te</span></div>
+  </div>
+  <div class="wrap">
+    <p class="turn rv">Non ti serve più forza di volontà.<br>Ti serve <em>un inizio corto</em> e <em>qualcuno che si accorga di te</em>.</p>
+  </div>
+</section>
+
+<!-- ================= 4. OFFERTA (card con pulsante e garanzia) ================= -->
+<section class="blk solo-aperta" id="offerta">
+  <div class="wrap">
+    <span class="eyebrow rv">Per questo c'è</span>
+    <h2 class="rv">Riparti in <span class="o">10</span></h2>
+    <div class="offer rv">
+      <div class="offer-top">
+        <div><h3>10 giorni su tutti i corsi</h3><p>Nessun rinnovo automatico. Nessuna quota da aggiungere.</p></div>
+        <div class="big">10 €<small>È l'unico costo</small></div>
+      </div>
+      <ul class="stack">
+        <li><span class="n">01</span><div><b>Tutti i corsi per 10 giorni</b><span>Kickboxing, pugilato, sala pesi, functional, calisthenics, Active Senior, autodifesa e Kick Kids per i ragazzi.</span></div></li>
+        <li><span class="n">02</span><div><b>Una lezione di posturale</b><span>Con Gildo, compresa nei tuoi 10 giorni.</span></div></li>
+        <li><span class="n">03</span><div><b>Il primo giorno con un istruttore</b><span>Capisce da dove parti e ti dice cosa fare.</span></div></li>
+        <li><span class="n">04</span><div><b>Se salti, ti scriviamo noi</b><span>Per sapere come stai, non per venderti qualcosa.</span></div></li>
+        <li><span class="n">05</span><div><b>Guantoni e bendaggi</b><span>Per pugilato e kickboxing te li prestiamo noi.</span></div></li>
+      </ul>
+      <div class="side">
+        <div class="seal">
+          <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="29" fill="none" stroke="#39FF14" stroke-width="2" stroke-dasharray="4 4"/><circle cx="32" cy="32" r="22" fill="#39FF14"/><path d="M22 32.5l7 7 13-14" stroke="#041004" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <div><b>Non fa per te? Ti ridiamo i 10 €</b><span>Dopo la prima lezione lo dici al desk e te li restituiamo. Nessuna domanda.</span></div>
+        </div>
+        <a class="btn btn-g" href="#modulo" id="ctaOfferta">Prenota i tuoi 10 giorni &#8594;</a>
+        <p class="offer-s" id="offerPosti"><b>Posti limitati per gennaio</b> · attivi entro 3 giorni</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 5. SOLUZIONE: i tuoi 10 giorni, giorno per giorno ================= -->
+<section class="blk" id="include">
+  <div class="wrap">
+    <span class="eyebrow rv">Come funziona</span>
+    <h2 class="rv">I tuoi 10 giorni,<br><span class="o">uno alla volta</span></h2>
+    <ol class="tl">
+      <li class="rv"><div class="dd"><b>OGGI</b><small>30 SEC</small></div><div class="box"><div class="tx"><h3>Prenoti in 30 secondi</h3><p>Lasci nome e numero e scegli se preferisci un messaggio WhatsApp o una telefonata. Ti scriviamo noi dal 392 070 8111.</p></div></div></li>
+      <li class="rv"><div class="dd"><b>3</b><small>GIORNI</small></div><div class="box"><div class="tx"><h3>Vieni e attivi</h3><p>Entro 3 giorni passi in palestra e attivi i tuoi 10 giorni. <span id="notaRiapertura">Se prenoti prima del 2 gennaio, i 3 giorni partono dalla riapertura.</span></p></div></div></li>
+      <li class="rv hot w"><div class="dd"><b>1</b><small>GIORNO</small></div><div class="box"><img src="images/riparti/primo-giorno-s.webp" srcset="images/riparti/primo-giorno-s.webp 427w, images/riparti/primo-giorno.webp 800w" sizes="(min-width:900px) 1100px, 92vw" width="800" height="1200" loading="lazy" decoding="async" alt="Un istruttore di Medusa Gym spiega l'allenamento alla lavagna" style="aspect-ratio:16/9;object-position:50% 35%"><div class="tx"><h3>Il primo giorno non sei da solo</h3><p>Ti accoglie un istruttore: capisce da dove parti e ti dice cosa fare e quando. In sala pesi, la tua scheda è costruita su di te.</p></div></div></li>
+      <li class="rv"><div class="dd"><b>2-9</b><small>GIORNI</small></div><div class="box"><div class="tx"><h3>Provi quello che vuoi</h3><p>Tutti i corsi, negli orari che hai. Più di 40 lezioni a settimana.</p><div class="chips"><span>Kickboxing</span><span>Pugilato</span><span>Sala pesi</span><span>Functional</span><span>Calisthenics</span><span>Active Senior</span><span>Autodifesa</span><span>Kick Kids</span><span>Posturale · 1 volta</span></div></div></div></li>
+      <li class="rv"><div class="dd"><b>?</b><small>SE SALTI</small></div><div class="box"><div class="tx"><h3>Ti scriviamo noi</h3><p>Se non ti vediamo per qualche giorno, ce ne accorgiamo.</p><div class="wa-msg"><small>Medusa Gym</small>Ciao! Sono tre giorni che non ti vediamo, tutto bene? Domani alle 19 c'è functional, ti teniamo il posto?<em>12:40 ✓✓</em></div></div></div></li>
+      <li class="rv"><div class="dd"><b>10</b><small>GIORNI</small></div><div class="box"><div class="tx"><h3>Decidi tu</h3><p>Nessun rinnovo automatico. Se ti è piaciuto, scegli come continuare. Se no, nessun problema.</p></div></div></li>
+    </ol>
+
+    <div class="vidwrap">
+      <div class="video rv" id="videoBox">
+        <video id="vid" muted playsinline loop preload="none" poster="images/trailer-poster.webp" aria-label="Video di Medusa Gym"></video>
+        <button class="audio" type="button" id="vidAudio" aria-pressed="false">Attiva audio</button>
+      </div>
+      <div>
+        <span class="eyebrow rv">Per chi è</span>
+        <h2 class="rv" style="font-size:clamp(2.2rem,5vw,3.2rem)">Fatto per chi <span class="o">riparte</span></h2>
+        <div class="perchi" id="perchi">
+          <article class="rv" data-p="ripartenza"><b>Chi riparte dopo le feste</b><p>Si comincia da come sei oggi, senza dover essere già in forma.</p></article>
+          <article class="rv" data-p="mollato"><b>Chi ha già mollato una palestra</b><p>10 giorni e non un anno. E se sparisci, ce ne accorgiamo.</p></article>
+          <article class="rv" data-p="sfogo"><b>Chi vuole sfogarsi</b><p>Pugilato e kickboxing da zero, senza sparring obbligato.</p></article>
+          <article class="rv" data-p="dolce"><b>Chi vuole muoversi senza farsi male</b><p>Una lezione di posturale e l'Active Senior, al tuo ritmo.</p></article>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 6. USP: perché Medusa (ordine per variante) + recensioni ================= -->
+<section class="blk mg-aur" id="perche">
+  <div class="wrap">
+    <span class="eyebrow rv">Perché Medusa</span>
+    <h2 class="rv">Qui ti chiamano <span class="o">per nome</span></h2>
+    <p class="sub rv">Più che una palestra, una famiglia. Persone dai 9 agli 80 anni, e dopo due allenamenti sanno come ti chiami.</p>
+    <div class="mosaic">
+      <figure class="a rv"><img src="images/riparti/squadra-pugilato-s.webp" srcset="images/riparti/squadra-pugilato-s.webp 640w, images/riparti/squadra-pugilato.webp 1200w" sizes="(min-width:700px) 50vw, 92vw" width="1200" height="800" loading="lazy" decoding="async" alt="La squadra di pugilato di Medusa Gym"><figcaption>La squadra</figcaption></figure>
+      <figure class="b rv"><img src="images/riparti/sparring-s.webp" srcset="images/riparti/sparring-s.webp 640w, images/riparti/sparring.webp 1200w" sizes="(min-width:700px) 50vw, 46vw" width="1200" height="800" loading="lazy" decoding="async" alt="Allenamento di kickboxing sul ring"><figcaption>3 ring</figcaption></figure>
+      <figure class="b rv"><img src="images/riparti/sala-bici-s.webp" srcset="images/riparti/sala-bici-s.webp 640w, images/riparti/sala-bici.webp 1200w" sizes="(min-width:700px) 25vw, 46vw" width="1200" height="800" loading="lazy" decoding="async" alt="La sala attrezzi di Medusa Gym"><figcaption>Sala attrezzi</figcaption></figure>
+      <figure class="c rv"><img src="images/riparti/docce-s.webp" srcset="images/riparti/docce-s.webp 640w, images/riparti/docce.webp 1200w" sizes="(min-width:700px) 25vw, 46vw" width="1200" height="800" loading="lazy" decoding="async" alt="Gli spogliatoi con le docce"><figcaption>Spogliatoi e docce</figcaption></figure>
+    </div>
     <div class="usp" id="usp">
-      <article data-usp="community"><span class="k">Community</span><h3>Qui ti chiamano per nome</h3><p>Più che una palestra, una famiglia. Persone dai 9 agli 80 anni, e dopo due allenamenti sanno come ti chiami.</p></article>
-      <article data-usp="tecnici"><span class="k">Tecnici veri</span><h3>3 ring e una grande squadra</h3><p>Pugilato con Andrea Durazzi, tecnico FPI. Kickboxing con Lucio Pedana, head coach del Team Last Round. E chi parte da zero comincia dalla tecnica.</p></article>
-      <article data-usp="scelta"><span class="k">Scelta</span><h3>9 discipline, 40+ lezioni</h3><p>Kickboxing, pugilato, sala pesi, posturale, functional, calisthenics, Active Senior e altro. Aperti dal lunedì al venerdì 8:00-22:00 e il sabato 9:00-17:00.</p></article>
-    </div>
-    <div class="gruppo">
-      <img src="images/natale/gruppo.webp" width="800" height="605" loading="lazy" decoding="async" alt="Il gruppo di Medusa Gym in sala">
-      <p class="nota">Ciao, mi chiamo... <span class="hl">tu?</span> Lo scopri il primo giorno.</p>
+      <article class="rv" data-usp="community"><span class="n">Community</span><h3>Una famiglia, non un tornello</h3><p>Al desk ti salutano, in sala ti presentano agli altri. Chi arriva nuovo non resta in un angolo.</p></article>
+      <article class="rv" data-usp="tecnici"><span class="n">Tecnici veri</span><h3>3 ring e una grande squadra</h3><p>Pugilato con Andrea Durazzi, tecnico FPI. Kickboxing con Lucio Pedana, head coach del Team Last Round. E chi parte da zero comincia dalla tecnica.</p></article>
+      <article class="rv" data-usp="scelta"><span class="n">Scelta</span><h3>9 discipline, 40+ lezioni</h3><p>Aperti dal lunedì al venerdì 8:00-22:00 e il sabato 9:00-17:00, con lezioni anche in pausa pranzo.</p></article>
     </div>
   </div>
-  <svg class="strappo giu" viewBox="0 0 400 16" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0H400V7L388 13 372 5 355 14 336 6 318 12 297 4 280 13 262 7 241 15 222 5 204 12 186 6 166 14 147 5 128 13 110 7 90 15 71 6 52 13 33 5 14 12 0 7Z" fill="#0a0a0a"/></svg>
 </section>
 
-<!-- ================= RECENSIONI VERE (dalla home, sezione #reviews) ================= -->
-<section class="sec" id="recensioni">
-  <div class="in">
-    <a class="rv-head" href="https://maps.app.goo.gl/vgp136BAqStgtGny5" target="_blank" rel="noopener" aria-label="Leggi le recensioni di Medusa Gym su Google">
+<section class="blk" id="recensioni" style="padding-top:0">
+  <div class="wrap">
+    <a class="rv-head rv" href="https://maps.app.goo.gl/vgp136BAqStgtGny5" target="_blank" rel="noopener" aria-label="Leggi le recensioni di Medusa Gym su Google">
       <span class="rv-score">4,8</span>
-      <span><span class="st" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span><span class="t" style="display:block;margin:4px 0 2px;font-size:2rem">Cosa dicono di noi</span><p><b>100+ recensioni</b> su Google</p></span>
+      <span><span class="st" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span><h2>Cosa dicono di noi</h2><p><b>100+ recensioni</b> su Google</p></span>
     </a>
     <div class="rv-grid" id="rvGrid">
       <figure class="rv-q" data-r="lucia"><div class="st" aria-label="5 stelle su 5">&#9733;&#9733;&#9733;&#9733;&#9733;</div><blockquote>Bellissimo ambiente, ottimi istruttori, Donatella magica! Nonostante l'ambiente amicale si lavora tanto come deve essere ovviamente.</blockquote><figcaption>Lucia Buono · Recensione Google</figcaption></figure>
@@ -574,66 +686,41 @@ footer a{color:#cfcfcf}
   </div>
 </section>
 
-<!-- ================= 5. SOLUZIONE: VIDEO + COSA RICEVI + COME FUNZIONA + PER CHI È ================= -->
-<section class="sec" id="include">
-  <div class="in gen-grid">
-    <div class="video" id="videoBox">
-      <video id="vid" muted playsinline loop preload="none" poster="images/trailer-poster.webp" aria-label="Video di Medusa Gym"></video>
-      <button class="audio" type="button" id="vidAudio" aria-pressed="false">Attiva audio</button>
-    </div>
-    <div>
-      <h2 class="t">I tuoi<br><em>10 giorni</em></h2>
-      <ul class="spunte big">
-        <li><b>Tutti i corsi per 10 giorni.</b> Kickboxing, pugilato, sala pesi, posturale, functional, Active Senior, calisthenics, autodifesa.</li>
-        <li><b>Il primo giorno con un istruttore.</b> Capisce da dove parti e ti dice cosa fare e quando.</li>
-        <li><b>La tua scheda in sala pesi.</b> Costruita su di te.</li>
-        <li><b>Se salti, ti scriviamo noi.</b> Se non ti vediamo per qualche giorno, ti scriviamo per sapere come stai.</li>
-        <li><b>Guantoni e bendaggi.</b> Per pugilato e kickboxing te li prestiamo noi.</li>
-        <li><b>10 €, l'unico costo.</b> Nessun rinnovo automatico. Se dopo la prima lezione non fa per te, te li ridiamo.</li>
-      </ul>
-      <h3 class="sub-h" style="margin-top:26px">Come funziona</h3>
-      <ol class="steps">
-        <li><b>Prenoti in 30 secondi</b><p>Lasci nome e numero e scegli se preferisci un messaggio WhatsApp o una telefonata.</p></li>
-        <li><b>Ti scriviamo noi</b><p>Dal 392 070 8111 fissiamo insieme il primo giorno. Entro 3 giorni vieni in palestra e attivi i tuoi 10 giorni. <span id="notaRiapertura">Se prenoti prima del 2 gennaio, i 3 giorni partono dalla riapertura.</span></p></li>
-        <li><b>Il primo giorno ti accoglie un istruttore</b><p>Poi per 10 giorni provi tutti i corsi che vuoi, negli orari che hai.</p></li>
-      </ol>
-      <h3 class="sub-h" style="margin-top:26px">Per chi è</h3>
-      <div class="perchi" id="perchi">
-        <article data-p="ripartenza"><b>Chi riparte dopo le feste</b><p>Si comincia da come sei oggi, senza dover essere già in forma.</p></article>
-        <article data-p="mollato"><b>Chi ha già mollato una palestra</b><p>10 giorni e non un anno. E se sparisci, ce ne accorgiamo.</p></article>
-        <article data-p="sfogo"><b>Chi vuole sfogarsi</b><p>Pugilato e kickboxing da zero, senza sparring obbligato.</p></article>
-        <article data-p="dolce"><b>Chi vuole muoversi senza farsi male</b><p>Posturale e Active Senior, al tuo ritmo.</p></article>
+<!-- ================= 7. OBIEZIONI: i dubbi, come in chat ================= -->
+<section class="blk" id="obiezioni">
+  <div class="wrap">
+    <span class="eyebrow rv">I dubbi</span>
+    <h2 class="rv">Le domande che ci fanno <span class="o">su WhatsApp</span></h2>
+    <div class="chat rv" id="chat">
+      <div class="chat-h"><img src="favicon-192.png" alt="" width="38" height="38" loading="lazy"><div><b>Medusa Gym</b><span>di solito risponde in giornata</span></div></div>
+      <div class="chat-b">
+        <p class="msg q">Non sono per niente in forma 😅<em>21:14</em></p>
+        <p class="msg a">Nessuno lo è il primo giorno. L'istruttore parte da dove sei tu e l'allenamento si adatta a te.<em>21:15</em></p>
+        <p class="msg q">Mi vergogno un po', non saprei cosa fare<em>21:15</em></p>
+        <p class="msg a">Il primo giorno non sei mai da solo: ti diciamo cosa fare e quando. Nessuno ti guarda, qualcuno ti segue.<em>21:16</em></p>
+        <p class="msg q">E se mi faccio male?<em>21:16</em></p>
+        <p class="msg a">Ogni corso ha un modo per chi parte da zero. Nel pugilato e nella kickboxing nessuno ti obbliga a fare sparring.<em>21:17</em></p>
+        <p class="msg q">Ho più di 50 anni, è tardi?<em>21:17</em></p>
+        <p class="msg a">In sala ci sono persone dai 9 agli 80 anni. C'è il posturale e c'è l'Active Senior, la ginnastica dolce over 55.<em>21:18</em></p>
+        <p class="msg q">Tanto poi mollo, mi conosco<em>21:18</em></p>
+        <p class="msg a">Per questo, se sparisci, ti scriviamo noi. E sono 10 giorni, non un anno.<em>21:19</em></p>
+        <p class="msg q">10 €? Dov'è la fregatura?<em>21:19</em></p>
+        <p class="msg a">Nessuna. Preferiamo farti conoscere la palestra che convincerti a parole. E se dopo la prima lezione non fa per te, te li ridiamo.<em>21:20</em></p>
       </div>
     </div>
   </div>
 </section>
 
-<div class="nastri solo-aperta" aria-hidden="true">
-  <div class="n1">KICKBOXING · PUGILATO · SALA PESI · POSTURALE · FUNCTIONAL · ACTIVE SENIOR · CALISTHENICS · AUTODIFESA</div>
-  <div class="n2">10 GIORNI · 10 € · POSTI LIMITATI · GENNAIO · 10 GIORNI · 10 € · POSTI LIMITATI · GENNAIO</div>
-</div>
-
-<!-- ================= 6. OBIEZIONI ================= -->
-<section class="sec" id="obiezioni">
-  <div class="in">
-    <h2 class="t">Le frasi che<br><em>sentiamo di più</em></h2>
-    <div class="qa"><div class="q"><b>"Non sono in forma."</b><span>Rispondi...</span></div><p class="a">Nessuno lo è il primo giorno. L'istruttore parte da dove sei tu, e l'allenamento si adatta a te.</p></div>
-    <div class="qa"><div class="q"><b>"Mi vergogno, non so cosa fare."</b><span>Rispondi...</span></div><p class="a">Il primo giorno non sei mai da solo: ti diciamo cosa fare e quando. Nessuno ti guarda, qualcuno ti segue.</p></div>
-    <div class="qa"><div class="q"><b>"Ho paura di farmi male."</b><span>Rispondi...</span></div><p class="a">Ogni corso ha un modo per chi parte da zero. Nel pugilato e nella kickboxing nessuno ti obbliga a fare sparring.</p></div>
-    <div class="qa"><div class="q"><b>"Sono troppo grande."</b><span>Rispondi...</span></div><p class="a">In sala ci sono persone dai 9 agli 80 anni. C'è il posturale e c'è l'Active Senior, la ginnastica dolce over 55.</p></div>
-    <div class="qa"><div class="q"><b>"Non ho tempo."</b><span>Rispondi...</span></div><p class="a">Siamo aperti dal lunedì al venerdì dalle 8 alle 22 e il sabato dalle 9 alle 17, con lezioni anche in pausa pranzo.</p></div>
-    <div class="qa"><div class="q"><b>"Tanto poi mollo."</b><span>Rispondi...</span></div><p class="a">Per questo, se sparisci, ti scriviamo noi. E sono 10 giorni, non un anno.</p></div>
-    <div class="qa"><div class="q"><b>"10 €? Dov'è la fregatura?"</b><span>Rispondi...</span></div><p class="a">Nessuna. Preferiamo farti conoscere la palestra che convincerti a parole. I 10 € sono l'unico costo e, se dopo la prima lezione non fa per te, te li ridiamo.</p></div>
-  </div>
-</section>
-
-<!-- ================= 7. FAQ ================= -->
-<section class="sec" id="faq">
-  <div class="in">
-    <h2 class="t">Domande frequenti</h2>
+<!-- ================= 8. FAQ ================= -->
+<section class="blk" id="faq" style="padding-top:0">
+  <div class="wrap" style="max-width:860px">
+    <span class="eyebrow">FAQ</span>
+    <h2>Domande frequenti</h2>
     <details class="fq"><summary>Quanto costa?</summary><p>10 € per 10 giorni su tutti i corsi. È l'unico costo: niente abbonamento, niente quote da aggiungere.</p></details>
     <details class="fq"><summary>E dopo i 10 giorni?</summary><p>Nessun rinnovo automatico, non paghi niente se non vuoi. Se ti è piaciuto scegli tu come continuare: gli abbonamenti partono da 46 € al mese. Trovi tutto nella pagina <a href="prezzi.html">Prezzi</a>.</p></details>
     <details class="fq"><summary>Come funziona il rimborso?</summary><p>Se dopo la prima lezione non fa per te, lo dici al desk e ti ridiamo i 10 €. Nessuna domanda.</p></details>
+    <details class="fq"><summary>Il posturale è compreso?</summary><p>Sì, nei 10 giorni puoi provare una lezione di ginnastica posturale con Gildo. Tutti gli altri corsi li provi quante volte vuoi.</p></details>
+    <details class="fq"><summary>Vale anche per mio figlio?</summary><p>Sì, c'è anche Kick Kids, la kickboxing per ragazzi dai 9 ai 14 anni. Prenota con i tuoi dati e nel modulo scegli Kick Kids: ti diciamo noi giorni e orari.</p></details>
     <details class="fq"><summary>Entro quando devo venire?</summary><p>Si prenota per tutto gennaio, fino al 31. Dopo la prenotazione hai 3 giorni per venire in palestra e attivare i tuoi 10 giorni, altrimenti il posto passa a chi aspetta. Se prenoti prima del 2 gennaio, i 3 giorni partono dalla riapertura. Il 6 gennaio siamo chiusi.</p></details>
     <details class="fq"><summary>Perché i posti sono limitati?</summary><p>Ai nuovi dedichiamo un'attenzione particolare: il primo giorno c'è un istruttore che capisce da dove parti. Per questo non possiamo prenderne troppi, e non possiamo garantirti che tornando più tardi ci siano ancora posti.</p></details>
     <details class="fq"><summary>Serve un livello minimo?</summary><p>No. Si parte dal tuo livello, che sia zero o più. Nessuno ti butta sul ring il primo giorno.</p></details>
@@ -645,20 +732,23 @@ footer a{color:#cfcfcf}
   </div>
 </section>
 
-<!-- ================= 8. CTA FINALE CON MODULO ================= -->
-<section class="sec" id="modulo">
-  <div class="in">
-    <h2 class="t solo-aperta">Prenota i tuoi<br><em>10 giorni</em></h2>
+<!-- ================= 9. CTA FINALE CON MODULO ================= -->
+<section class="blk mg-aur" id="modulo">
+  <div class="wrap form-wrap">
+    <div class="form-side">
+      <span class="eyebrow solo-aperta">Ultimo passo</span>
+      <h2 class="solo-aperta">Prenota i tuoi<br><span class="o">10 giorni</span></h2>
+      <ul class="mini solo-aperta"><li>10 €, unico costo</li><li>Primo giorno con un istruttore</li><li>Se non fa per te, ti ridiamo i 10 €</li></ul>
+      <figure class="desk-ph"><img src="images/riparti/desk-s.webp" srcset="images/riparti/desk-s.webp 640w, images/riparti/desk.webp 1200w" sizes="(min-width:900px) 420px, 92vw" width="1200" height="800" loading="lazy" decoding="async" alt="Il desk di accoglienza di Medusa Gym"><figcaption>Ti aspettiamo al desk</figcaption></figure>
+    </div>
     <div class="formcard" id="formcard">
-      <div class="posti solo-aperta" aria-hidden="true"><small>posti</small>limitati<small>gennaio</small></div>
       <div id="formArea">
-        <span class="lbl">Riparti<i>in 10</i></span>
-        <h2 id="formTitolo">Lascia i tuoi dati</h2>
+        <span class="eyebrow">Riparti in 10</span>
+        <h3 id="formTitolo">Lascia i tuoi dati</h3>
         <p class="lead" id="formLead">30 secondi. Ti scriviamo su WhatsApp e scegli tu il primo giorno. 10 €, unico costo.</p>
 
         <form id="form" novalidate>
           <input class="hp" type="text" name="sito" id="sito" tabindex="-1" autocomplete="off" aria-hidden="true">
-
           <div class="due">
             <div><label for="nome">Nome</label><input type="text" id="nome" name="nome" autocomplete="given-name" required></div>
             <div><label for="cognome">Cognome</label><input type="text" id="cognome" name="cognome" autocomplete="family-name" required></div>
@@ -686,6 +776,7 @@ footer a{color:#cfcfcf}
             <option>Posturale</option>
             <option>Active Senior (over 55)</option>
             <option>Autodifesa</option>
+            <option>Kick Kids (9-14 anni)</option>
             <option>Non so, consigliatemi voi</option>
           </select>
 
@@ -716,28 +807,26 @@ footer a{color:#cfcfcf}
             <span>Acconsento al trattamento dei miei dati per essere contattato da Medusa Gym (A.S.D. Yama Team) per telefono, WhatsApp o email, secondo l'<a href="privacy-policy.html" target="_blank" rel="noopener">informativa privacy</a>.</span>
           </label>
 
-          <button class="btn" type="submit" id="invia">Prenota i miei 10 giorni &#8594;</button>
+          <button class="btn btn-g" type="submit" id="invia">Prenota i miei 10 giorni &#8594;</button>
           <p class="err" id="errore" role="alert"></p>
           <p class="small">10 €, unico costo. Se dopo la prima lezione non fa per te, te li ridiamo.</p>
           <div class="oppure">
-            <b>Preferisci parlare? Chiamaci</b>
-            <a class="btn ghost" id="telForm" href="tel:+393920708111">Chiama il 392 070 8111</a>
-            <a class="btn ghost wa" id="waForm" href="https://wa.me/393920708111" target="_blank" rel="noopener"><svg class="wa-ico" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path fill="currentColor" d="M16.04 3C8.86 3 3.03 8.82 3.03 16c0 2.3.6 4.53 1.74 6.5L3 29l6.68-1.74A12.94 12.94 0 0 0 16.04 29C23.2 29 29 23.18 29 16S23.2 3 16.04 3Zm0 23.62c-2 0-3.97-.54-5.68-1.56l-.41-.24-3.96 1.03 1.06-3.86-.27-.42a10.6 10.6 0 0 1-1.63-5.57c0-5.88 4.8-10.66 10.7-10.66 5.88 0 10.66 4.78 10.66 10.66 0 5.89-4.79 10.62-10.47 10.62Zm5.85-7.98c-.32-.16-1.9-.94-2.2-1.04-.29-.11-.5-.16-.72.16-.21.32-.83 1.04-1.01 1.25-.19.21-.37.24-.7.08-.32-.16-1.35-.5-2.58-1.6-.95-.85-1.6-1.9-1.78-2.22-.19-.32-.02-.5.14-.65.14-.15.32-.37.48-.56.16-.19.21-.32.32-.53.1-.21.05-.4-.03-.56-.08-.16-.72-1.73-.98-2.37-.26-.62-.53-.54-.72-.55h-.62c-.21 0-.56.08-.85.4-.29.32-1.12 1.09-1.12 2.66 0 1.57 1.15 3.09 1.31 3.3.16.21 2.25 3.44 5.46 4.82.76.33 1.36.53 1.82.68.77.24 1.46.2 2.01.12.61-.09 1.9-.78 2.16-1.53.27-.75.27-1.39.19-1.53-.08-.13-.29-.21-.61-.37Z"/></svg>Preferisci scrivere? WhatsApp</a>
+            <b>Preferisci parlare?</b>
+            <a class="btn btn-o" id="telForm" href="tel:+393920708111">Chiama il 392 070 8111</a>
+            <a class="btn btn-wa" id="waForm" href="https://wa.me/393920708111" target="_blank" rel="noopener"><svg class="wa-ico" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path fill="currentColor" d="M16.04 3C8.86 3 3.03 8.82 3.03 16c0 2.3.6 4.53 1.74 6.5L3 29l6.68-1.74A12.94 12.94 0 0 0 16.04 29C23.2 29 29 23.18 29 16S23.2 3 16.04 3Zm0 23.62c-2 0-3.97-.54-5.68-1.56l-.41-.24-3.96 1.03 1.06-3.86-.27-.42a10.6 10.6 0 0 1-1.63-5.57c0-5.88 4.8-10.66 10.7-10.66 5.88 0 10.66 4.78 10.66 10.66 0 5.89-4.79 10.62-10.47 10.62Zm5.85-7.98c-.32-.16-1.9-.94-2.2-1.04-.29-.11-.5-.16-.72.16-.21.32-.83 1.04-1.01 1.25-.19.21-.37.24-.7.08-.32-.16-1.35-.5-2.58-1.6-.95-.85-1.6-1.9-1.78-2.22-.19-.32-.02-.5.14-.65.14-.15.32-.37.48-.56.16-.19.21-.32.32-.53.1-.21.05-.4-.03-.56-.08-.16-.72-1.73-.98-2.37-.26-.62-.53-.54-.72-.55h-.62c-.21 0-.56.08-.85.4-.29.32-1.12 1.09-1.12 2.66 0 1.57 1.15 3.09 1.31 3.3.16.21 2.25 3.44 5.46 4.82.76.33 1.36.53 1.82.68.77.24 1.46.2 2.01.12.61-.09 1.9-.78 2.16-1.53.27-.75.27-1.39.19-1.53-.08-.13-.29-.21-.61-.37Z"/></svg>Scrivici su WhatsApp</a>
           </div>
         </form>
       </div>
 
-      <!-- Chi risponde "No" alla distanza -->
       <div class="box2" id="chiuso">
-        <h2>Grazie dell'interesse</h2>
+        <h3>Grazie dell'interesse</h3>
         <p>Siamo a Cinecittà e questa offerta è pensata per chi può raggiungerci facilmente. Se qualcosa cambia, ci trovi su medusagym.it.</p>
-        <button class="btn ghost" type="button" id="indietro">Ho sbagliato risposta</button>
+        <button class="btn btn-o" type="button" id="indietro">Ho sbagliato risposta</button>
       </div>
 
-      <!-- Conferma dopo l'invio -->
       <div id="conferma" role="status" aria-live="polite">
-        <span class="lbl">Riparti<i>in 10</i></span>
-        <h2 id="confTitolo">Fatto!</h2>
+        <span class="eyebrow">Riparti in 10</span>
+        <h3 id="confTitolo">Fatto!</h3>
         <p class="lead" id="confSub">Ti scriviamo noi per fissare il primo giorno.</p>
         <div class="voucher" id="voucherBox">
           <div class="k">Riparti in 10 · 10 giorni, 10 €</div>
@@ -745,27 +834,12 @@ footer a{color:#cfcfcf}
           <p id="vCorso"></p>
           <p id="vPassi">1. Ti scriviamo su WhatsApp dal 392 070 8111: salva il numero.<br>2. Entro 3 giorni vieni in palestra e attivi i tuoi 10 giorni.<br>3. Il primo giorno ti accoglie un istruttore.</p>
         </div>
-        <a class="btn wa" id="wa" href="https://wa.me/393920708111" target="_blank" rel="noopener"><svg class="wa-ico" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path fill="currentColor" d="M16.04 3C8.86 3 3.03 8.82 3.03 16c0 2.3.6 4.53 1.74 6.5L3 29l6.68-1.74A12.94 12.94 0 0 0 16.04 29C23.2 29 29 23.18 29 16S23.2 3 16.04 3Zm0 23.62c-2 0-3.97-.54-5.68-1.56l-.41-.24-3.96 1.03 1.06-3.86-.27-.42a10.6 10.6 0 0 1-1.63-5.57c0-5.88 4.8-10.66 10.7-10.66 5.88 0 10.66 4.78 10.66 10.66 0 5.89-4.79 10.62-10.47 10.62Zm5.85-7.98c-.32-.16-1.9-.94-2.2-1.04-.29-.11-.5-.16-.72.16-.21.32-.83 1.04-1.01 1.25-.19.21-.37.24-.7.08-.32-.16-1.35-.5-2.58-1.6-.95-.85-1.6-1.9-1.78-2.22-.19-.32-.02-.5.14-.65.14-.15.32-.37.48-.56.16-.19.21-.32.32-.53.1-.21.05-.4-.03-.56-.08-.16-.72-1.73-.98-2.37-.26-.62-.53-.54-.72-.55h-.62c-.21 0-.56.08-.85.4-.29.32-1.12 1.09-1.12 2.66 0 1.57 1.15 3.09 1.31 3.3.16.21 2.25 3.44 5.46 4.82.76.33 1.36.53 1.82.68.77.24 1.46.2 2.01.12.61-.09 1.9-.78 2.16-1.53.27-.75.27-1.39.19-1.53-.08-.13-.29-.21-.61-.37Z"/></svg>Scrivici subito su WhatsApp</a>
+        <a class="btn btn-wa" id="wa" href="https://wa.me/393920708111" target="_blank" rel="noopener"><svg class="wa-ico" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path fill="currentColor" d="M16.04 3C8.86 3 3.03 8.82 3.03 16c0 2.3.6 4.53 1.74 6.5L3 29l6.68-1.74A12.94 12.94 0 0 0 16.04 29C23.2 29 29 23.18 29 16S23.2 3 16.04 3Zm0 23.62c-2 0-3.97-.54-5.68-1.56l-.41-.24-3.96 1.03 1.06-3.86-.27-.42a10.6 10.6 0 0 1-1.63-5.57c0-5.88 4.8-10.66 10.7-10.66 5.88 0 10.66 4.78 10.66 10.66 0 5.89-4.79 10.62-10.47 10.62Zm5.85-7.98c-.32-.16-1.9-.94-2.2-1.04-.29-.11-.5-.16-.72.16-.21.32-.83 1.04-1.01 1.25-.19.21-.37.24-.7.08-.32-.16-1.35-.5-2.58-1.6-.95-.85-1.6-1.9-1.78-2.22-.19-.32-.02-.5.14-.65.14-.15.32-.37.48-.56.16-.19.21-.32.32-.53.1-.21.05-.4-.03-.56-.08-.16-.72-1.73-.98-2.37-.26-.62-.53-.54-.72-.55h-.62c-.21 0-.56.08-.85.4-.29.32-1.12 1.09-1.12 2.66 0 1.57 1.15 3.09 1.31 3.3.16.21 2.25 3.44 5.46 4.82.76.33 1.36.53 1.82.68.77.24 1.46.2 2.01.12.61-.09 1.9-.78 2.16-1.53.27-.75.27-1.39.19-1.53-.08-.13-.29-.21-.61-.37Z"/></svg>Scrivici subito su WhatsApp</a>
         <p class="small">Via Quinto Sertorio 24, Roma Cinecittà</p>
       </div>
     </div>
   </div>
 </section>
-
-</div><!-- /main -->
-
-<!-- ================= RIQUADRO OFFERTA STICKY (desktop, compare dopo la hero) ================= -->
-<aside class="side solo-aperta" aria-label="Riepilogo offerta">
-  <div class="side-in" id="sideBox">
-    <span class="lbl">Riparti<i>in 10</i></span>
-    <p class="side-t">10 giorni su tutti i corsi</p>
-    <p><span class="box g" style="font-size:17px">10 €</span></p>
-    <ul class="spunte" style="font-size:14px"><li>L'unico costo</li><li>Se non fa per te, te li ridiamo</li><li>Posti limitati per gennaio</li></ul>
-    <a class="btn" href="#modulo" id="ctaSide">Prenota i tuoi 10 giorni</a>
-    <a class="side-call" href="tel:+393920708111" id="telSide">Preferisci parlare? Chiamaci</a>
-  </div>
-</aside>
-</div><!-- /body -->
 
 <footer>
   <img src="logo-b-s.webp" alt="Medusa Gym Fight n' Fitness" width="236" height="94" loading="lazy">
@@ -776,8 +850,14 @@ footer a{color:#cfcfcf}
 </footer>
 </div><!-- /pagina -->
 
+<!-- riepilogo offerta (desktop) -->
+<aside class="sidepill solo-aperta" id="sideBox" aria-label="Riepilogo offerta">
+  <span><b>10 giorni · 10 €</b>Posti limitati per gennaio</span>
+  <a class="btn btn-g" href="#modulo" id="ctaSide">Prenota</a>
+</aside>
+
 <div class="sticky solo-aperta" id="sticky">
-  <a class="btn" href="#modulo" id="ctaSticky">10 giorni · 10 € · Prenota</a>
+  <a class="btn btn-g" href="#modulo" id="ctaSticky">10 giorni · 10 € · Prenota</a>
   <a class="tel" href="tel:+393920708111" id="telSticky" aria-label="Chiamaci"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 006.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 013 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg></a>
 </div>
 
@@ -801,7 +881,7 @@ var VIDEO = {
   andrea:         { src:"ads-assets/v-andrea_pugilato-nim.mp4",        poster:"images/natale/poster-andrea.webp" },
   donatella:      { src:"ads-assets/v-donatella_activesenior-nim.mp4", poster:"images/natale/poster-donatella.webp" },
   donatella_sala: { src:"video/donatella-squat.mp4",                   poster:"images/donatella-squat-poster.jpg" },
-  yvonne:         { src:"video/yvonne-trapezio.mp4",                   poster:"images/corso-calisthenics.webp" }
+  yvonne:         { src:"video/yvonne-trapezio.mp4",                   poster:"images/riparti/calisthenics-s.webp" }
 };
 var C = CFG[V] || CFG.generale;
 function $(id){ return document.getElementById(id); }
@@ -855,6 +935,14 @@ document.addEventListener("click", function(e){
   }
 })();
 
+/* --- comparsa allo scroll (come nelle pagine del sito) --- */
+(function(){
+  var els = document.querySelectorAll(".rv");
+  if (!("IntersectionObserver" in window)) { [].forEach.call(els, function(e){ e.classList.add("in"); }); return; }
+  var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); } }); }, { rootMargin:"0px 0px -8% 0px", threshold:.12 });
+  [].forEach.call(els, function(e){ io.observe(e); });
+})();
+
 /* --- modulo: corso di partenza per variante --- */
 var F = $("form");
 if (C.corso) $("corso").value = C.corso;
@@ -878,7 +966,7 @@ if (CHIUSA){
 /* --- prima del via (fino al 25/12): niente modulo, solo il numero --- */
 if (window.PRIMA){
   var fa = $("formArea"); [].forEach.call(fa.children, function(c){ c.style.display = "none"; });
-  var pv = document.createElement("div"); pv.innerHTML = '<span class="lbl">Riparti<i>in 10</i></span><h2>Apre il 26 dicembre</h2><p>Le prenotazioni di Riparti in 10 aprono il 26 dicembre. Per informazioni chiamaci al <a href="tel:+393920708111">392 070 8111</a>.</p>'; fa.appendChild(pv);
+  var pv = document.createElement("div"); pv.innerHTML = '<span class="eyebrow">Riparti in 10</span><h3>Apre il 26 dicembre</h3><p>Le prenotazioni di Riparti in 10 aprono il 26 dicembre. Per informazioni chiamaci al <a href="tel:+393920708111">392 070 8111</a>.</p>'; fa.appendChild(pv);
   var st = $("sticky"); if (st) st.style.display = "none";
   var sb = $("sideBox"); if (sb) sb.style.display = "none";
 }
