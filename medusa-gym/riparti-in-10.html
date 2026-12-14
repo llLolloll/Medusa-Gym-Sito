@@ -136,7 +136,8 @@ h2 em,h1 em{font-style:normal;color:var(--g)}
 /* bottoni */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:.55rem;font-family:var(--fh);font-size:1.25rem;letter-spacing:.07em;text-decoration:none;padding:1rem 1.8rem;min-height:56px;border-radius:var(--r-pill);border:0;cursor:pointer;transition:background .2s,color .2s,border-color .2s,transform .08s}
 .btn:active{transform:scale(.98)}
-.btn-g{background:var(--g);color:#041004;box-shadow:0 0 0 1px rgba(57,255,20,.3),0 12px 34px rgba(57,255,20,.22)}
+.btn-g{background:var(--g);color:#041004;box-shadow:5px 5px 0 #F2F2F2,0 14px 34px rgba(57,255,20,.25);transition:background .2s,transform .12s,box-shadow .12s}
+.btn-g:active{transform:translate(4px,4px);box-shadow:1px 1px 0 #F2F2F2}
 .btn-g:hover{background:#fff}
 .btn-o{border:1px solid rgba(57,255,20,.5);color:var(--g);background:transparent}
 .btn-o:hover{background:var(--g);color:#041004}
@@ -223,7 +224,8 @@ header.top img{height:34px;width:auto;filter:drop-shadow(0 0 12px rgba(57,255,20
 .fear .k{font-family:var(--fh);font-size:.95rem;letter-spacing:.14em;color:#ff6b5e}
 .fear h3{font-family:var(--fh);font-size:1.7rem;line-height:1;margin:.3rem 0 .45rem}
 .fear p{color:var(--txt2);font-size:.93rem}
-.fear::after{content:attr(data-n);position:absolute;right:.9rem;top:.3rem;font-family:var(--fh);font-size:4.2rem;line-height:1;color:rgba(255,255,255,.05)}
+.fear{overflow:visible!important;margin-top:1.6rem}
+.fear::after{content:attr(data-n);position:absolute;right:.8rem;top:-2.6rem;font-family:var(--fh);font-size:5.5rem;line-height:1;color:transparent;-webkit-text-stroke:1.5px rgba(255,107,94,.75)}
 
 /* ============ 3. TRANSIZIONE: cosa vuoi davvero ============ */
 .dreams{padding:4rem 0 3.5rem;overflow:hidden}
@@ -409,6 +411,46 @@ footer a{color:var(--txt2)}
   .price{width:84px;height:84px;left:.2rem;top:-1rem}
   .price b{font-size:2rem}
 }
+
+/* ===== carattere (giro esperti 14/12) ===== */
+.stage::before{content:'10';position:absolute;z-index:0;left:-14%;top:-16%;font:400 clamp(15rem,62vw,30rem)/.8 var(--fh);color:transparent;-webkit-text-stroke:2px rgba(57,255,20,.38);pointer-events:none;letter-spacing:-.02em}
+.ph{z-index:1}
+.gpill{display:inline-flex;align-items:center;gap:.5rem;margin-top:1rem;padding:.4rem .9rem;border-radius:999px;border:1px solid rgba(255,200,61,.35);background:rgba(255,200,61,.07);font-size:.84rem;font-weight:600;text-decoration:none;color:var(--txt)}
+.gpill i{font-style:normal;color:#FFC83D;letter-spacing:.08em}
+.tilt{transform:rotate(-3deg);width:112vw;margin:1.4rem 0 0 -6vw}
+#offerta.inv{background:var(--g);color:#041004;clip-path:polygon(0 4vw,100% 0,100% calc(100% - 4vw),0 100%);padding:calc(4.5rem + 4vw) 0;margin:1.5rem 0;overflow:hidden}
+#offerta.inv::after{display:none}
+#offerta.inv::before{content:'10 €';position:absolute;right:-4vw;top:2vw;font:400 clamp(12rem,46vw,30rem)/.8 var(--fh);color:transparent;-webkit-text-stroke:2px rgba(4,16,4,.22);pointer-events:none;white-space:nowrap}
+.inv .eyebrow{color:#041004}.inv .eyebrow::before{background:#041004}
+.inv h2{color:#041004;font-size:clamp(3.2rem,11vw,6rem)}
+.inv h2 .o{-webkit-text-stroke-color:#041004}
+.inv .offer{color:var(--txt);border-color:#041004;box-shadow:10px 10px 0 #041004}
+.inv .big{font-size:clamp(6.5rem,28vw,11rem)}
+.rvstrip{padding:2.2rem 0 1rem;overflow:hidden}
+.rvstrip .mq span{font-family:var(--fb);font-size:1rem;letter-spacing:0;font-weight:500;background:rgba(16,16,16,.9);color:var(--txt);border-color:var(--bd);padding:.8rem 1.2rem;border-radius:18px;white-space:nowrap}
+.rvstrip .mq span b{color:#FFC83D;font-weight:400;margin-right:.5rem}
+.rvstrip .mq span:nth-child(3n){background:rgba(16,16,16,.9);color:var(--txt);border-color:var(--bd)}
+@supports (animation-timeline:view()){
+  @media (prefers-reduced-motion:no-preference){
+    .mosaic img,.tl .box img,.desk-ph img{animation:px linear both;animation-timeline:view()}
+    .stage::before{animation:px2 linear both;animation-timeline:view()}
+  }
+}
+@keyframes px{from{transform:translateY(-6%) scale(1.12)}to{transform:translateY(6%) scale(1.12)}}
+@keyframes px2{from{transform:translateY(-4%)}to{transform:translateY(10%)}}
+@media (max-width:899px){
+  .stage{order:-1;max-width:none;padding-bottom:3.2rem}
+  .ph{aspect-ratio:16/10}
+  .stage::before{left:auto;right:-6%;top:-10%;font-size:13rem}
+  .hero{padding-top:1.2rem}
+  .hero .wrap{gap:1.1rem}
+  .hero .lead{font-size:.98rem;margin-bottom:1rem}
+  .bubble{bottom:auto;top:.6rem;right:.6rem;max-width:180px}
+  .ph-tag{display:none}
+  .cal{padding:.7rem .8rem .6rem}
+  .cal-f{display:none}
+  .price{width:76px;height:76px;top:-.6rem;left:-.2rem}.price b{font-size:1.8rem}
+}
 @media (min-width:700px){
   .fears{grid-template-columns:repeat(3,1fr)}
   .usp{grid-template-columns:repeat(3,1fr)}
@@ -448,7 +490,7 @@ footer a{color:var(--txt2)}
   .desk-ph{display:block}
   footer{padding-bottom:2.5rem}
 }
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.rv{opacity:1;transform:none;transition:none}.days i,.bubble,.price,.mq,.seal svg,.lim::before{animation:none!important}.bubble{opacity:1}.chart .ln{stroke-dashoffset:0;transition:none}.chart .pin{opacity:1}.msg{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.rv{opacity:1;transform:none;transition:none}.days i,.bubble,.price,.mq,.stage::before,.seal svg,.lim::before{animation:none!important}.bubble{opacity:1}.chart .ln{stroke-dashoffset:0;transition:none}.chart .pin{opacity:1}.msg{opacity:1;transform:none}}
 </style>
 <link rel="stylesheet" href="css/ux.css?v=20261207" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="css/ux.css?v=20261207"></noscript>
 <link rel="stylesheet" href="css/effects.css?v=9" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="css/effects.css?v=9"></noscript>
@@ -502,7 +544,8 @@ footer a{color:var(--txt2)}
       <div class="cta-row">
         <a class="btn btn-g" href="#modulo" id="ctaHero"><span class="solo-aperta">Prenota i tuoi 10 giorni</span><span class="solo-chiusa">Avvisami alla prossima</span> &#8594;</a>
       </div>
-      <p class="gar-line solo-aperta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l8 3v6c0 5-3.4 9.4-8 11-4.6-1.6-8-6-8-11V5z" fill="#39FF14"/><path d="M8 12.2l2.6 2.6L16 9.5" stroke="#0a0a0a" stroke-width="2" fill="none"/></svg>Se dopo la prima lezione non fa per te, ti ridiamo i 10 €.</p>
+      <p class="gar-line solo-aperta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l8 3v6c0 5-3.4 9.4-8 11-4.6-1.6-8-6-8-11V5z" fill="#39FF14"/><path d="M8 12.2l2.6 2.6L16 9.5" stroke="#0a0a0a" stroke-width="2" fill="none"/></svg><span><b>Garanzia prima lezione:</b> se non fa per te, ti ridiamo i 10 €.</span></p>
+      <a class="gpill" href="#recensioni"><i>&#9733;&#9733;&#9733;&#9733;&#9733;</i>4,8 su Google · 100+ recensioni</a>
       <p class="solo-aperta"><span class="lim" id="limHero">Posti limitati per gennaio · attivi entro 3 giorni</span></p>
       <p class="chiusa-msg solo-chiusa">Riparti in 10 si è chiuso il 31 gennaio. Lascia i tuoi dati: ti avvisiamo alla prossima occasione.</p>
       <ul class="facts" aria-label="Dove siamo">
@@ -577,7 +620,7 @@ footer a{color:var(--txt2)}
     <span class="eyebrow rv">Quello che vuoi davvero</span>
     <h2 class="rv" id="sogniT">Non un anno di abbonamento.</h2>
   </div>
-  <div aria-hidden="true">
+  <div class="tilt" aria-hidden="true">
     <div class="mq"><span>Salire le scale senza fiatone</span><span>Staccare la testa</span><span>Sentirti chiamare per nome</span><span>Dormire meglio</span><span>Tirare il primo pugno</span><span>Ritrovare il ritmo</span><span>Salire le scale senza fiatone</span><span>Staccare la testa</span><span>Sentirti chiamare per nome</span><span>Dormire meglio</span><span>Tirare il primo pugno</span><span>Ritrovare il ritmo</span></div>
     <div class="mq r"><span>Muoverti senza dolori</span><span>Un'ora solo per te</span><span>Gente che ti aspetta</span><span>Sfogare la settimana</span><span>Fidarti di nuovo di te</span><span>Muoverti senza dolori</span><span>Un'ora solo per te</span><span>Gente che ti aspetta</span><span>Sfogare la settimana</span><span>Fidarti di nuovo di te</span></div>
   </div>
@@ -587,7 +630,7 @@ footer a{color:var(--txt2)}
 </section>
 
 <!-- ================= 4. OFFERTA (card con pulsante e garanzia) ================= -->
-<section class="blk solo-aperta" id="offerta">
+<section class="blk solo-aperta inv" id="offerta">
   <div class="wrap">
     <span class="eyebrow rv">Per questo c'è</span>
     <h2 class="rv">Riparti in <span class="o">10</span></h2>
@@ -606,7 +649,7 @@ footer a{color:var(--txt2)}
       <div class="side">
         <div class="seal">
           <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="29" fill="none" stroke="#39FF14" stroke-width="2" stroke-dasharray="4 4"/><circle cx="32" cy="32" r="22" fill="#39FF14"/><path d="M22 32.5l7 7 13-14" stroke="#041004" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          <div><b>Non fa per te? Ti ridiamo i 10 €</b><span>Dopo la prima lezione lo dici al desk e te li restituiamo. Nessuna domanda.</span></div>
+          <div><b>Garanzia prima lezione</b><span>Vieni, ti alleni e, se non fa per te, lo dici al desk: ti ridiamo i 10 €. Nessuna domanda.</span></div>
         </div>
         <a class="btn btn-g" href="#modulo" id="ctaOfferta">Prenota i tuoi 10 giorni &#8594;</a>
         <p class="offer-s" id="offerPosti"><b>Posti limitati per gennaio</b> · attivi entro 3 giorni</p>
@@ -614,6 +657,12 @@ footer a{color:var(--txt2)}
     </div>
   </div>
 </section>
+
+
+<!-- prova sociale subito dopo l'offerta: frasi da recensioni Google vere -->
+<div class="rvstrip" aria-label="Dalle recensioni Google">
+  <div class="mq"><span><b>&#9733;&#9733;&#9733;&#9733;&#9733;</b>"Si fatica tanto, ma divertendosi." Massimiliano</span><span><b>&#9733;&#9733;&#9733;&#9733;&#9733;</b>"Bellissimo ambiente, ottimi istruttori, Donatella magica!" Lucia</span><span><b>&#9733;&#9733;&#9733;&#9733;&#9733;</b>"Staff sempre gentile, cordiale e attento all'esigenza di ogni suo membro." Patrizia</span><span><b>&#9733;&#9733;&#9733;&#9733;&#9733;</b>"Ambiente familiare e istruttori eccezionali!" Eleonora</span><span><b>&#9733;&#9733;&#9733;&#9733;&#9733;</b>"Si fatica tanto, ma divertendosi." Massimiliano</span><span><b>&#9733;&#9733;&#9733;&#9733;&#9733;</b>"Bellissimo ambiente, ottimi istruttori, Donatella magica!" Lucia</span><span><b>&#9733;&#9733;&#9733;&#9733;&#9733;</b>"Staff sempre gentile, cordiale e attento all'esigenza di ogni suo membro." Patrizia</span><span><b>&#9733;&#9733;&#9733;&#9733;&#9733;</b>"Ambiente familiare e istruttori eccezionali!" Eleonora</span></div>
+</div>
 
 <!-- ================= 5. SOLUZIONE: i tuoi 10 giorni, giorno per giorno ================= -->
 <section class="blk" id="include">
@@ -724,7 +773,7 @@ footer a{color:var(--txt2)}
     <details class="fq"><summary>Entro quando devo venire?</summary><p>Si prenota per tutto gennaio, fino al 31. Dopo la prenotazione hai 3 giorni per venire in palestra e attivare i tuoi 10 giorni, altrimenti il posto passa a chi aspetta. Se prenoti prima del 2 gennaio, i 3 giorni partono dalla riapertura. Il 6 gennaio siamo chiusi.</p></details>
     <details class="fq"><summary>Perché i posti sono limitati?</summary><p>Ai nuovi dedichiamo un'attenzione particolare: il primo giorno c'è un istruttore che capisce da dove parti. Per questo non possiamo prenderne troppi, e non possiamo garantirti che tornando più tardi ci siano ancora posti.</p></details>
     <details class="fq"><summary>Serve un livello minimo?</summary><p>No. Si parte dal tuo livello, che sia zero o più. Nessuno ti butta sul ring il primo giorno.</p></details>
-    <details class="fq"><summary>Mi chiamerete per vendermi qualcosa?</summary><p>Ti scriviamo per fissare il primo giorno. Se preferisci una telefonata, lo scegli tu nel modulo.</p></details>
+    <details class="fq"><summary>Poi mi spingete a fare l'abbonamento?</summary><p>No. Ti scriviamo per fissare il primo giorno e, se salti, per sapere come stai. Se ti è piaciuto scegli tu come continuare, se no ci salutiamo e basta. Se preferisci una telefonata ai messaggi, lo scegli nel modulo.</p></details>
     <details class="fq"><summary>Cosa devo portare?</summary><p>Abbigliamento comodo, scarpe da ginnastica pulite, un asciugamano e una bottiglia d'acqua. Guantoni e bendaggi te li prestiamo noi.</p></details>
     <details class="fq"><summary>Posso venire con un amico?</summary><p>Sì, ognuno prenota i suoi 10 giorni con il modulo.</p></details>
     <details class="fq"><summary>Che orari avete?</summary><p>Dal lunedì al venerdì 8:00-22:00, il sabato 9:00-17:00, con più di 40 lezioni a settimana. Gli orari completi sono nella pagina <a href="orari.html">Orari</a>.</p></details>
@@ -744,7 +793,7 @@ footer a{color:var(--txt2)}
     <div class="formcard" id="formcard">
       <div id="formArea">
         <span class="eyebrow">Riparti in 10</span>
-        <h3 id="formTitolo">Lascia i tuoi dati</h3>
+        <h3 id="formTitolo">Il tuo giorno 1 ti aspetta</h3>
         <p class="lead" id="formLead">30 secondi. Ti scriviamo su WhatsApp e scegli tu il primo giorno. 10 €, unico costo.</p>
 
         <form id="form" novalidate>
