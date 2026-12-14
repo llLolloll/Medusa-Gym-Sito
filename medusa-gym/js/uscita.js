@@ -19,7 +19,7 @@
   /* chi ha già un contatto aperto non lo disturbiamo */
   document.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('a[href]');
-    if (a && /wa\.me|^tel:|#prova|settimana-omaggio|natale-in-movimento/.test(a.getAttribute('href') || '')) ls('mgConv', String(Date.now()));
+    if (a && /wa\.me|^tel:|#prova|settimana-omaggio|natale-in-movimento|riparti-in-10/.test(a.getAttribute('href') || '')) ls('mgConv', String(Date.now()));
   }, true);
   document.addEventListener('submit', function (e) { if (e.target && e.target.id !== 'mg-form' && !(e.target.classList && e.target.classList.contains('mg-form'))) ls('mgConv', String(Date.now())); }, true);
 

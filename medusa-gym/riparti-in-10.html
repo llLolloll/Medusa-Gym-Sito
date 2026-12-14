@@ -1,0 +1,990 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- Landing "Riparti in 10" (gennaio 2027). Modello: natale-in-movimento.html, struttura approvata il 19/11
+     (attenzione, problema, transizione, offerta, USP, soluzione, obiezioni, CTA, FAQ). Mai indicizzata. -->
+<!-- Consenso cookie (CookieConsent, servito dal sito): GA4, Google Ads e Meta Pixel partono solo dopo il consenso -->
+<script src="/js/consenso.js?v=12" defer></script>
+<!-- Google Analytics 4 (G-9VVW0Y5M3H): identico a natale-in-movimento.html -->
+<script>
+(function(){var ID='G-9VVW0Y5M3H',AW='AW-11229555962',on=false,ga=false,aw=false;
+function cat(){try{var c=window.mgConsenso&&window.mgConsenso();return (c&&c.categories)||{}}catch(e){return {}}}
+function base(){if(on)return;on=true;window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};
+gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+gtag('js',new Date());
+var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+ID;document.head.appendChild(s)}
+function run(){var c=cat(),a=!!c.analytics,m=!!c.advertisement;
+if(!on&&!a&&!m)return;base();
+gtag('consent','update',{analytics_storage:a?'granted':'denied',ad_storage:m?'granted':'denied',ad_user_data:m?'granted':'denied',ad_personalization:m?'granted':'denied'});
+if(a&&!ga){ga=true;gtag('config',ID);
+window.dataLayer.push({'gtm.start':new Date().getTime(),event:'gtm.js'});var g=document.createElement('script');g.async=true;g.src='https://www.googletagmanager.com/gtm.js?id=GTM-5N9SNK4L';document.head.appendChild(g)}
+if(m&&!aw){aw=true;gtag('config',AW)}}
+document.addEventListener('mg_consenso_update',run);
+document.addEventListener('mg_consenso_load',run);
+window.addEventListener('load',run)})();
+</script>
+<script src="js/track.js?v=3" defer></script>
+<title>Riparti in 10 · 10 giorni a 10 € · Medusa Gym Cinecittà</title>
+<meta name="description" content="10 giorni su tutti i corsi di Medusa Gym a Roma Cinecittà a 10 €. Primo giorno con un istruttore. Se dopo la prima lezione non fa per te, ti ridiamo i 10 €.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0a0a0a">
+<link rel="icon" href="favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Riparti in 10 · Medusa Gym Cinecittà">
+<meta property="og:description" content="10 giorni su tutti i corsi a 10 €. Se dopo la prima lezione non fa per te, ti ridiamo i 10 €.">
+<meta property="og:url" content="https://www.medusagym.it/riparti-in-10.html">
+<meta property="og:image" content="https://www.medusagym.it/images/natale/hero-valore-d.webp">
+
+<script>
+/* ======================= CONFIGURAZIONE ======================= */
+var WEBHOOK = "https://hook.eu1.make.com/s68xfskoce7ts9meiag1zf9lc3ws1hwl"; /* stesso webhook Make delle altre landing */
+var CAMPAGNA = "riparti-in-10";
+var PIXEL_ID = "314563094697915";
+var APERTURA = "2026-12-26";      /* da qui il modulo raccoglie prenotazioni (partenza ads). Prima: ?test=1 per le prove */
+var FINE_OFFERTA = "2027-01-31";  /* ultimo giorno per prenotare (ora di Roma). Dal 1/2 modalità "offerta chiusa" */
+var POSTI_ESAURITI = false;       /* true SOLO se i posti di gennaio finiscono davvero: il modulo diventa lista d'attesa */
+var WHATSAPP_NUM = "393920708111";
+
+/* ======================= VARIANTE (da corso= e utm_content=) =======================
+   Regola per gli annunci: utm_content contiene una di queste parole, es. "r3-giapagato", "va-pugilato", "k1-kick".
+   Nessuna parola riconosciuta: variante "generale" (o "google" se utm_source=google). */
+(function(){
+  var q = new URLSearchParams(location.search);
+  var PAROLE = ["giapagato","obiezione","pugilato","kick","functional","posturale","calisthenics","senior"];
+  var ALIAS = { kickboxing:"kick", salapesi:"functional", pesi:"functional", funzionale:"functional", activesenior:"senior", sacco:"pugilato" };
+  function trova(s){ s = (s || "").toLowerCase().replace(/[^a-z0-9]/g, "");
+    for (var k in ALIAS) if (s.indexOf(k) > -1) return ALIAS[k];
+    for (var i = 0; i < PAROLE.length; i++) if (s.indexOf(PAROLE[i]) > -1) return PAROLE[i];
+    return ""; }
+  var v = trova(q.get("corso")) || trova(q.get("utm_content")) || ((q.get("utm_source") || "").toLowerCase() === "google" ? "google" : "generale");
+  window.VAR = v;
+  var s = (q.get("stato") || "").toLowerCase(); /* anteprime: ?stato=chiusa | ?stato=esauriti */
+  var oggi; try { oggi = new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Rome"}).format(new Date()); } catch(e){ oggi = new Date().toISOString().slice(0,10); }
+  window.OGGI = oggi;
+  window.CHIUSA = oggi > FINE_OFFERTA || s === "chiusa";
+  window.ATTESA = !window.CHIUSA && (POSTI_ESAURITI || s === "esauriti");
+  window.PRIMA = oggi < APERTURA && !q.has("test");
+  var d = document.documentElement;
+  d.className = "v-" + v + (window.CHIUSA ? " chiusa" : "") + (window.ATTESA ? " attesa" : "");
+  /* foto della testata per variante */
+  var FOTO = { generale:"natale/hero-valore", google:"natale/hero-valore", giapagato:"natale/hero-valore", obiezione:"natale/hero-obiezione",
+               pugilato:"natale/hero-pugilato", kick:"natale/hero-kick", senior:"riparti/hero-senior",
+               functional:"riparti/hero-functional", posturale:"riparti/hero-posturale", calisthenics:"riparti/hero-calisthenics" };
+  var l = document.createElement("link"); l.rel = "preload"; l.as = "image";
+  l.href = "images/" + (FOTO[v] || FOTO.generale) + (matchMedia("(min-width:900px)").matches ? "-d" : "-m") + ".webp";
+  document.head.appendChild(l); window.__HERO = l.href;
+})();
+</script>
+
+<!-- Meta Pixel (314563094697915): parte solo se l'utente accetta i cookie di marketing -->
+<script>
+(function(){var on=false;
+function ok(){try{var c=window.mgConsenso&&window.mgConsenso();return !!(c&&c.categories&&c.categories.advertisement)}catch(e){return false}}
+function run(){if(on||!ok())return;on=true;
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init',PIXEL_ID);fbq('track','PageView');
+var q=new URLSearchParams(location.search);
+fbq('trackCustom','RipartiIn10View',{content_name:'riparti-in-10',corso:q.get('corso')||'nessuno',variante:window.VAR,utm_content:q.get('utm_content')||''})}
+document.addEventListener('mg_consenso_update',run);
+document.addEventListener('mg_consenso_load',run);
+window.addEventListener('load',run)})();
+</script>
+
+<style>
+@font-face{font-family:'Bebas Neue';src:url(fonts/bebas-neue-latin.woff2) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'Archivo';src:url(fonts/archivo-latin-var.woff2) format('woff2');font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+@font-face{font-family:'Dancing Script';src:url(fonts/natale/dancing-script-700.woff2) format('woff2');font-weight:700;font-display:swap}
+:root{
+  --bg:#0a0a0a; --card:#151515; --card2:#1d1d1d; --line:#2a2a2a;
+  --txt:#f5f5f5; --muted:#a9a9a9; --acc:#39FF14; --acc-ink:#071400; --rosso:#e0201b;
+  --carta:#e8e3d8; --r:22px; --fh:'Bebas Neue',Impact,sans-serif;
+  --paper:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .13 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{background:var(--bg);color:var(--txt);font-family:'Archivo',-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img,video{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3{line-height:1.1;letter-spacing:-.01em}
+.t{font:400 clamp(2.4rem,10vw,3.6rem)/.95 var(--fh);text-transform:uppercase;letter-spacing:.01em;margin-bottom:16px}
+.t em{font-style:normal;color:var(--acc)}
+.in{max-width:1180px;margin:0 auto;padding:0 18px}
+.sec{position:relative;padding-top:44px;padding-bottom:44px}
+
+/* --- vista per variante: solo l'elemento della variante attiva --- */
+.v-generale [data-v]:not([data-v~=generale]),
+.v-google [data-v]:not([data-v~=google]),
+.v-giapagato [data-v]:not([data-v~=giapagato]),
+.v-obiezione [data-v]:not([data-v~=obiezione]),
+.v-pugilato [data-v]:not([data-v~=pugilato]),
+.v-kick [data-v]:not([data-v~=kick]),
+.v-functional [data-v]:not([data-v~=functional]),
+.v-posturale [data-v]:not([data-v~=posturale]),
+.v-calisthenics [data-v]:not([data-v~=calisthenics]),
+.v-senior [data-v]:not([data-v~=senior]){display:none!important}
+.solo-chiusa{display:none!important}
+.chiusa .solo-chiusa{display:revert!important}
+.chiusa .solo-aperta,.chiusa .hero .sub{display:none!important}
+
+/* --- intestazione --- */
+.top{position:sticky;top:0;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 16px;background:rgba(10,10,10,.82);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,255,255,.08)}
+.top img{height:34px;width:auto}
+.top a.tl{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid rgba(57,255,20,.6);color:var(--acc);font-weight:700;font-size:14px;text-decoration:none}
+
+/* --- elementi delle grafiche (story e collage) --- */
+.lbl{display:inline-block;background:var(--rosso);color:#fff;font:800 12.5px/1 'Archivo';text-transform:uppercase;letter-spacing:.03em;padding:7px 10px 6px;border-radius:4px;transform:rotate(-1.5deg)}
+.lbl i{font:700 16px/1 'Dancing Script',cursive;text-transform:none;letter-spacing:0;margin-left:4px}
+.box{display:inline;font:900 clamp(24px,7.2vw,50px)/1.3 'Archivo';font-stretch:92%;text-transform:uppercase;letter-spacing:-.02em;padding:.03em .22em;-webkit-box-decoration-break:clone;box-decoration-break:clone;border-radius:5px}
+.box.w{background:#fff;color:#0a0a0a}
+.box.g{background:var(--acc);color:#0a0a0a}
+.cap{display:inline;background:rgba(0,0,0,.84);color:#fff;font:600 15px/1.8 'Archivo';padding:.2em .45em;-webkit-box-decoration-break:clone;box-decoration-break:clone;border-radius:3px}
+.hl{background:var(--acc);color:#0a0a0a;padding:0 .25em;border-radius:2px}
+.posti{display:inline-block;background:var(--rosso);color:#fff;border:2.5px solid #fff;border-radius:8px;text-align:center;font:900 21px/1 'Archivo';text-transform:uppercase;padding:6px 10px 7px;transform:rotate(-6deg);box-shadow:0 4px 14px rgba(0,0,0,.4)}
+.posti small{display:block;font-size:10px;letter-spacing:.06em}
+.posti small+small{margin-top:3px}
+
+/* --- pulsanti (stile del sito: pillola verde) --- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;width:100%;border:none;cursor:pointer;background:var(--acc);color:var(--acc-ink);font:400 22px/1 var(--fh);letter-spacing:.05em;padding:17px 22px;min-height:56px;border-radius:999px;text-decoration:none;text-align:center;box-shadow:0 0 0 1px rgba(57,255,20,.3),0 10px 28px rgba(57,255,20,.18);transition:background .2s,transform .08s}
+.btn:hover{background:#fff}
+.btn:active{transform:scale(.98)}
+.btn:disabled{opacity:.6;cursor:wait}
+.btn.ghost{background:transparent;color:var(--txt);border:1px solid var(--line);box-shadow:none;font:700 15px/1.2 'Archivo';letter-spacing:0;min-height:50px}
+.btn.ghost:hover{border-color:var(--acc)}
+.btn.wa{background:#25D366;color:#0B141A;border:none;box-shadow:0 0 0 1px rgba(37,211,102,.35),0 10px 28px rgba(37,211,102,.22)}
+.btn.wa:hover{background:#1EBE5A;border:none}
+.wa-ico{width:22px;height:22px;flex:0 0 22px}
+.wa-link{display:inline-flex;align-items:center;gap:5px;color:#25D366!important}
+.wa-link .wa-ico{width:16px;height:16px;flex-basis:16px}
+
+/* --- HERO --- */
+.hero{position:relative;background:var(--bg)}
+.hero-wrap{position:relative;z-index:1}
+.hero-ph{position:relative;width:100%;aspect-ratio:4/5;max-height:76svh;overflow:hidden;background:#111}
+.hero-ph img{width:100%;height:100%;object-fit:cover}
+.hero-ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.25) 0,rgba(0,0,0,0) 20%,rgba(0,0,0,0) 45%,rgba(10,10,10,.85) 88%,var(--bg) 100%)}
+.luci{position:absolute;top:0;left:0;width:100%;height:44px;z-index:2;pointer-events:none}
+.hero .posti{position:absolute;right:14px;top:54px;z-index:3}
+.stick{position:absolute;left:14px;top:56px;z-index:3}
+.poll{background:#fff;color:#0a0a0a;border-radius:14px;padding:10px 10px 8px;width:170px;transform:rotate(-3deg);box-shadow:0 8px 24px rgba(0,0,0,.35);font-size:11px}
+.poll b{display:block;text-align:center;font:800 12px/1.2 'Archivo';margin-bottom:7px}
+.poll span{display:flex;justify-content:space-between;align-items:center;background:#eee;border-radius:7px;padding:6px 8px;margin-top:5px;font-weight:700}
+.poll span.ok{background:var(--acc)}
+.poll span::after{content:"";width:12px;height:12px;border-radius:50%;border:1.5px solid #aaa}
+.poll span.ok::after{background:#0a0a0a;border-color:#0a0a0a;box-shadow:inset 0 0 0 3px var(--acc)}
+.st-over{background:var(--acc);color:#0a0a0a;font:900 34px/1 'Archivo';padding:6px 12px;border-radius:8px;transform:rotate(-3deg);box-shadow:0 6px 18px rgba(0,0,0,.35)}
+.st-regalo{position:relative;width:150px;background:var(--rosso);color:#fff;border-radius:8px 18px 18px 8px;padding:9px 12px 10px 24px;transform:rotate(-7deg);font:800 10px/1.4 'Archivo';text-transform:uppercase;box-shadow:0 8px 20px rgba(0,0,0,.35)}
+.st-regalo::before{content:"";position:absolute;left:9px;top:50%;width:7px;height:7px;margin-top:-3px;border-radius:50%;background:#fff}
+.st-regalo u{display:block;text-decoration:none;border-bottom:1.5px dashed #fff;margin-top:5px}
+.st-nome{background:#fff;color:#0a0a0a;border-radius:8px;overflow:hidden;width:130px;transform:rotate(-5deg);box-shadow:0 8px 20px rgba(0,0,0,.35);text-align:center}
+.st-nome b{display:block;background:var(--rosso);color:#fff;font:900 15px/1 'Archivo';padding:7px 0 5px}
+.st-nome b small{display:block;font-size:8px;letter-spacing:.08em;margin-top:2px}
+.st-nome span{display:block;font:400 30px/1.3 'Dancing Script',cursive;padding:4px 0 6px}
+.st-domanda{background:#1c1c1c;color:#fff;border-radius:14px;width:190px;padding:10px 12px 8px;transform:rotate(-2deg);box-shadow:0 8px 20px rgba(0,0,0,.4)}
+.st-domanda small{display:block;color:var(--acc);font:800 8.5px/1 'Archivo';text-transform:uppercase;letter-spacing:.05em;margin-bottom:5px}
+.st-domanda b{display:block;font:800 13px/1.25 'Archivo'}
+.st-espe{background:#fff;color:#0a0a0a;border:2px solid #0a0a0a;padding:6px 10px;transform:rotate(-3deg);font:700 11px/1.3 'Archivo';box-shadow:0 6px 16px rgba(0,0,0,.35)}
+.st-espe b{display:block;font:400 30px/1 var(--fh);color:var(--rosso)}
+.hero-in{position:relative;z-index:3;margin-top:-112px}
+.hero-txt{padding:0 16px}
+.hero-txt .lbl{margin-bottom:10px}
+.hero h1{margin:0 0 12px}
+.hero .sub{max-width:36em}
+.hero-cta{padding:18px 16px 8px;display:grid;gap:10px}
+.hero-cta .alt{font-size:14px;color:#cfcfcf;text-align:center}
+.hero-cta .alt a{color:var(--acc);font-weight:700}
+.stk{display:flex;flex-wrap:wrap;gap:8px;padding:12px 16px 28px;justify-content:center}
+.stk span{background:#fff;color:#0a0a0a;font:800 11px/1 'Archivo';text-transform:uppercase;padding:7px 10px;border-radius:5px;box-shadow:2px 2px 0 var(--acc)}
+.stk span:nth-child(1){transform:rotate(-3deg)}.stk span:nth-child(2){transform:rotate(2deg)}.stk span:nth-child(3){transform:rotate(-1deg)}
+.chiusa-msg{margin:14px 16px 0;padding:14px;border:1px solid rgba(57,255,20,.45);border-radius:16px;background:rgba(57,255,20,.08);font-size:15px}
+
+/* --- sezioni carta (collage) --- */
+.carta{background:var(--carta) var(--paper);color:#0a0a0a;position:relative}
+.carta .t{color:#0a0a0a}
+.strappo{display:block;width:100%;height:16px}
+.strappo.giu{transform:scaleY(-1)}
+.cerchio{position:relative;display:inline-block}
+.cerchio svg{position:absolute;left:-7%;top:-12%;width:114%;height:124%;overflow:visible;pointer-events:none}
+
+/* --- 2. problema --- */
+.prob{list-style:none;display:grid;gap:12px;margin:8px 0 18px}
+.prob li{background:#fff;border-radius:14px;padding:14px 14px 14px 52px;position:relative;box-shadow:0 2px 0 rgba(0,0,0,.08)}
+.prob li b{display:block;font:800 17px/1.25 'Archivo';margin-bottom:3px}
+.prob li span{font-size:15px;color:#333}
+.prob li::before{content:"";position:absolute;left:14px;top:15px;width:24px;height:24px;border-radius:50%;background:var(--rosso) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M3.5 3.5l5 5M8.5 3.5l-5 5' stroke='%23fff' stroke-width='2'/%3E%3C/svg%3E") center/12px no-repeat}
+.nota{font:500 16px/1.55 'Archivo';background:#fff8d6;padding:12px 14px;border-radius:4px;transform:rotate(-.8deg);box-shadow:0 4px 12px rgba(0,0,0,.12);max-width:34em}
+
+/* --- 3. soluzione e riquadro offerta --- */
+.lead{color:#d6d6d6;font-size:17px;margin:0 0 24px;max-width:38em}
+.offer{position:relative;background:#fff;color:#0a0a0a;border-radius:24px;padding:22px 18px 18px;box-shadow:0 0 0 3px var(--acc),0 18px 40px rgba(0,0,0,.5);max-width:540px}
+.offer .posti{position:absolute;right:-6px;top:-20px;font-size:17px;padding:5px 8px 6px}
+.offer-t{font:400 38px/1 var(--fh);text-transform:uppercase;margin:14px 0 8px}
+.offer-p .box{font-size:23px}
+.offer-n{font-weight:700;margin:12px 0 0}
+.offer-s{text-align:center;font:800 13px 'Archivo';color:var(--rosso);margin-top:12px;text-transform:uppercase;letter-spacing:.03em}
+.spunte{list-style:none;display:grid;gap:9px;margin:14px 0 6px}
+.spunte li{position:relative;padding-left:32px;font-size:15.5px}
+.spunte li::before{content:"";position:absolute;left:0;top:1px;width:22px;height:22px;border-radius:50%;background:var(--acc) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M3 6.2l2 2 4-4.4' stroke='%230a0a0a' stroke-width='2' fill='none'/%3E%3C/svg%3E") center/13px no-repeat}
+.offer .btn{margin-top:16px}
+
+/* --- 4. USP --- */
+.usp{display:flex;flex-direction:column;gap:12px;margin-top:8px}
+.usp article{background:#0a0a0a;color:#fff;border-radius:18px;padding:18px 16px}
+.usp .k{display:inline-block;background:var(--acc);color:#0a0a0a;font:800 11px/1 'Archivo';text-transform:uppercase;padding:5px 8px;border-radius:4px;transform:rotate(-2deg)}
+.usp h3{font:400 30px/1 var(--fh);text-transform:uppercase;margin:10px 0 6px}
+.usp p{color:#cfcfcf;font-size:15px}
+.gruppo{position:relative;margin:24px -18px 0;background:var(--acc) var(--paper);padding-top:20px;overflow:hidden}
+.gruppo img{width:auto;max-width:100%;max-height:300px;margin:0 auto}
+.gruppo .nota{position:absolute;right:12px;bottom:14px;width:58%;max-width:280px;font-size:14px}
+
+/* --- recensioni (vere, dalla home) --- */
+.rv-head{display:flex;align-items:center;gap:14px;margin-bottom:16px;text-decoration:none}
+.rv-score{flex:none;display:grid;place-items:center;width:78px;height:78px;border-radius:50%;border:1px solid rgba(57,255,20,.45);background:rgba(57,255,20,.06);font:400 34px/1 var(--fh);color:var(--acc)}
+.rv-head p{color:#ccc;font-size:14px}
+.rv-head .st{color:#FFC83D;letter-spacing:.12em}
+.rv-grid{display:grid;gap:10px}
+@media (max-width:899px){.rv-grid .rv-q:nth-child(n+4){display:none}.video{max-width:250px}}
+.rv-q{margin:0;padding:16px;border:1px solid rgba(255,255,255,.1);border-radius:18px;background:var(--card)}
+.rv-q .st{color:#FFC83D;letter-spacing:.12em;font-size:13px;margin-bottom:6px}
+.rv-q blockquote{font-size:15px;line-height:1.55}
+.rv-q figcaption{margin-top:8px;color:var(--muted);font-size:13px}
+.rv-all{display:inline-flex;align-items:center;min-height:44px;margin-top:8px;color:var(--acc);font:400 19px/1 var(--fh);letter-spacing:.05em;text-decoration:none}
+
+/* --- 5. generale: video + cosa include --- */
+.gen-grid{display:grid;gap:26px}
+.video{position:relative;width:100%;max-width:340px;margin:0 auto;aspect-ratio:9/16;border-radius:22px;overflow:hidden;background:#111;border:1px solid rgba(255,255,255,.12);box-shadow:0 18px 40px rgba(0,0,0,.5)}
+.video video{width:100%;height:100%;object-fit:cover}
+.video .audio{position:absolute;right:10px;bottom:10px;z-index:2;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid rgba(255,255,255,.3);background:rgba(10,10,10,.6);color:#fff;font:700 13px 'Archivo';cursor:pointer;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.sub-h{font:400 30px/1 var(--fh);text-transform:uppercase;margin:0 0 12px}
+.spunte.big li{color:#d8d8d8;padding-bottom:3px}
+.spunte.big li b{color:#fff}
+.steps{list-style:none;display:grid;gap:12px;counter-reset:s;margin-top:4px}
+.steps li{position:relative;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:15px 15px 15px 66px;counter-increment:s}
+.steps li::before{content:counter(s);position:absolute;left:14px;top:14px;width:38px;height:38px;border-radius:50%;background:var(--acc);color:var(--acc-ink);font:400 24px/40px var(--fh);text-align:center}
+.steps b{display:block;font-weight:800;margin-bottom:2px}
+.steps p{color:var(--muted);font-size:14.5px}
+.don{display:flex;align-items:center;gap:10px;margin-top:10px}
+.don img{width:44px;height:44px;border-radius:50%;object-fit:cover;object-position:center 20%;border:2px solid var(--acc)}
+.don span{font-size:13px;color:#bdbdbd;line-height:1.35}
+.nastri{position:relative;height:88px;overflow:hidden}
+.nastri div{position:absolute;left:-10%;width:120%;text-align:center;font:400 21px/1 var(--fh);letter-spacing:.06em;padding:9px 0 6px;white-space:nowrap}
+.nastri .n1{top:14px;background:var(--acc);color:#0a0a0a;transform:rotate(-3deg)}
+.nastri .n2{top:44px;background:var(--rosso);color:#fff;transform:rotate(2.5deg)}
+
+/* --- 6. obiezioni --- */
+.qa{margin-top:18px}
+.q{background:#1c1c1c;border-radius:16px;padding:12px 14px 10px;max-width:420px;transform:rotate(-1deg);box-shadow:0 8px 20px rgba(0,0,0,.4)}
+.q small{display:block;color:var(--acc);font:800 10px/1 'Archivo';text-transform:uppercase;letter-spacing:.05em;margin-bottom:6px}
+.q b{display:block;font:800 18px/1.25 'Archivo'}
+.q span{display:block;margin-top:8px;background:#2b2b2b;border-radius:8px;padding:6px 9px;font-size:12px;color:#888}
+.a{margin:10px 0 0 22px;padding:12px 14px;background:var(--acc);color:#0a0a0a;border-radius:16px 16px 16px 4px;font-weight:600;font-size:15px;max-width:440px}
+
+/* --- 7. FAQ (fisarmonica, stile sito) --- */
+details.fq{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:0 16px;margin-bottom:10px}
+details.fq summary{cursor:pointer;font-weight:700;list-style:none;padding:16px 30px 16px 0;position:relative}
+details.fq summary::-webkit-details-marker{display:none}
+details.fq summary::after{content:"+";position:absolute;right:0;top:11px;font:400 26px/1 'Archivo';color:var(--acc)}
+details.fq[open] summary::after{content:"\2212"}
+details.fq p{color:#cfcfcf;font-size:15px;padding-bottom:16px}
+
+/* --- 8. modulo (struttura della settimana-omaggio) --- */
+#modulo{scroll-margin-top:60px}
+.formcard{position:relative;background:var(--card);border:1px solid rgba(57,255,20,.45);border-radius:var(--r);padding:22px 18px;box-shadow:0 18px 40px rgba(0,0,0,.45),0 0 28px rgba(57,255,20,.08);max-width:620px}
+.formcard .posti{position:absolute;right:-6px;top:-18px;font-size:16px;padding:5px 8px 6px}
+.formcard h2{font:400 34px/1 var(--fh);text-transform:uppercase;margin:12px 0 6px;padding-right:70px}
+.formcard .lead{color:var(--muted);font-size:14.5px;margin-bottom:6px}
+label,.lg{display:block;font-size:13.5px;font-weight:600;margin:14px 0 6px}
+.due{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}
+input[type=text],input[type=email],input[type=tel],select{width:100%;background:var(--card2);border:1px solid var(--line);color:var(--txt);border-radius:14px;padding:14px;font-size:16px;font-family:inherit;appearance:none;-webkit-appearance:none}
+select{background-image:linear-gradient(45deg,transparent 50%,#999 50%),linear-gradient(135deg,#999 50%,transparent 50%);background-position:calc(100% - 20px) 50%,calc(100% - 14px) 50%;background-size:6px 6px;background-repeat:no-repeat;padding-right:36px}
+input:focus,select:focus{outline:2px solid var(--acc);outline-offset:1px}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.seg label{margin:0;display:flex;align-items:center;justify-content:center;gap:8px;min-height:50px;border:1px solid var(--line);border-radius:14px;background:var(--card2);font-size:15px;font-weight:700;cursor:pointer;position:relative}
+.seg input{position:absolute;opacity:0}
+.seg label:has(input:checked){border-color:var(--acc);background:rgba(57,255,20,.12);color:#fff}
+.seg label:has(input:focus-visible){outline:2px solid var(--acc)}
+.dest{display:none;margin-top:12px;padding:4px 14px 14px;border:1px dashed var(--rosso);border-radius:16px;background:rgba(224,32,27,.07)}
+.dest.show{display:block}
+.dest p{font-size:13.5px;color:#ddd;margin-top:10px}
+.hint{margin-top:8px;font-size:13px;color:var(--acc);display:none}
+.hint.show{display:block}
+.scarsita{margin-top:14px;font-size:14px;font-weight:700;color:var(--acc);display:flex;align-items:center;gap:8px}
+.scarsita::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 4px rgba(57,255,20,.2);flex:none}
+.check{display:flex;gap:10px;align-items:flex-start;margin-top:16px;font-size:13px;color:var(--muted);font-weight:400}
+.check input{margin-top:2px;width:20px;height:20px;accent-color:var(--acc);flex:none}
+.check a{color:var(--txt)}
+.small{font-size:12.5px;color:var(--muted);margin-top:10px;text-align:center}
+.err{display:none;margin-top:12px;font-size:13.5px;color:#ff8b8b}
+.err.show{display:block}
+.hp{position:absolute;left:-9999px;opacity:0;height:0;width:0}
+#formArea .btn{margin-top:18px}
+#formArea .btn.ghost{margin-top:10px}
+.oppure{margin-top:16px;padding-top:12px;border-top:1px solid var(--line);text-align:center}
+.oppure b{display:block;font-size:14px}
+.box2{display:none;text-align:center;padding:10px 0}
+.box2.show{display:block}
+.box2 h2{padding-right:0}
+.box2 p{color:#d0d0d0;font-size:15px}
+
+/* conferma (al posto del modulo) */
+#conferma{display:none}
+#conferma.show{display:block}
+.voucher{background:linear-gradient(135deg,#0f0f0f,#1a1a1a);border:2px solid var(--acc);border-radius:var(--r);padding:20px;margin:16px 0}
+.voucher .k{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);font-weight:800}
+.voucher .nm{font:400 34px/1 var(--fh);margin:8px 0 4px}
+.voucher p{color:#ddd;font-size:14.5px;margin-top:6px}
+
+/* --- riquadro offerta sticky (desktop) e barra fissa (mobile) --- */
+.side{display:none}
+.sticky{position:fixed;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:40;max-width:560px;margin-inline:auto;padding:8px;border-radius:999px;background:rgba(10,10,10,.75);border:1px solid rgba(255,255,255,.2);box-shadow:0 10px 34px rgba(0,0,0,.5);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);display:flex;gap:8px;align-items:center;transform:translateY(170%);transition:transform .25s}
+.sticky.show{transform:none}
+.sticky .btn{min-height:50px;padding:12px 16px;font-size:20px;box-shadow:none}
+.sticky .tel{flex:0 0 50px;width:50px;height:50px;border-radius:50%;display:grid;place-items:center;background:#fff;color:#0a0a0a}
+
+footer{padding:34px 18px 110px;font-size:12.5px;color:var(--muted);text-align:center;line-height:1.8;border-top:1px solid #1a1a1a}
+footer img{height:44px;width:auto;margin:0 auto 10px}
+footer a{color:#cfcfcf}
+
+@media (min-width:900px){
+  .top{padding:12px 32px}
+  .top img{height:40px}
+  .in{padding:0 32px}
+  .hero-ph{aspect-ratio:16/9;max-height:640px}
+  .hero-ph::after{background:linear-gradient(90deg,rgba(0,0,0,.75) 0,rgba(0,0,0,.3) 50%,rgba(0,0,0,0) 75%),linear-gradient(180deg,rgba(0,0,0,.35) 0,rgba(0,0,0,0) 22%,rgba(0,0,0,0) 55%,rgba(10,10,10,.9) 100%)}
+  .hero-wrap{max-width:1240px;margin:0 auto;position:relative}
+  .hero-in{position:absolute;left:0;bottom:0;margin:0;max-width:780px;padding-bottom:22px}
+  .hero-txt{padding:0 40px}
+  .hero-cta{padding:18px 40px 0;grid-template-columns:auto auto;justify-content:start;align-items:center;gap:20px}
+  .hero-cta .btn{width:auto;padding:17px 34px}
+  .stk{justify-content:flex-start;padding:14px 40px 0}
+  .box{font-size:46px}
+  .hero .posti{right:28px;top:66px;font-size:26px}
+  .stick{left:28px;top:66px}
+  .poll{width:200px;font-size:12px}
+  .chiusa-msg{margin:14px 40px 0;max-width:560px}
+  .body{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:0 40px;max-width:1240px;margin:0 auto;padding:0 32px}
+  .body .in{padding:0}
+  .body>.main{grid-column:1;min-width:0}
+  .side{display:block;grid-column:2;padding:30px 0 40px}
+  .side-in{position:sticky;top:90px;background:#fff;color:#0a0a0a;border-radius:20px;padding:18px;box-shadow:0 0 0 3px var(--acc),0 18px 40px rgba(0,0,0,.5);opacity:0;transform:translateY(10px);transition:opacity .3s,transform .3s}
+  .side-in.show{opacity:1;transform:none}
+  .side-t{font:400 30px/1 var(--fh);text-transform:uppercase;margin:12px 0 6px}
+  .side .btn{margin-top:12px;font-size:20px}
+  .side-call{display:block;text-align:center;margin-top:12px;font:700 13.5px 'Archivo';color:#16700a}
+  .carta{border-radius:24px;margin:24px 0}
+  .carta .strappo{display:none}
+  .carta>.in{padding:6px 32px}
+  .usp{display:grid;grid-template-columns:repeat(3,1fr)}
+  .gruppo{margin:26px -32px 0;border-radius:0 0 24px 24px}
+  .gruppo img{max-height:380px}
+  .gen-grid{grid-template-columns:300px minmax(0,1fr);align-items:start;gap:36px}
+  .video{position:sticky;top:96px}
+  .rv-grid{grid-template-columns:1fr 1fr}
+  .nastri{border-radius:14px}
+  .qa{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:center}
+  .a{margin:0}
+  .sticky{display:none}
+  footer{padding-bottom:36px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.sticky,.side-in{transition:none}}
+/* --- aggiunte Riparti in 10 --- */
+.lim{display:inline-flex;align-items:center;gap:8px;margin-top:12px;font:700 14px/1.3 'Archivo';color:#fff;background:rgba(0,0,0,.7);padding:7px 12px;border-radius:999px;border:1px solid rgba(57,255,20,.5)}
+.lim::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 4px rgba(57,255,20,.2);flex:none}
+.garanzia{display:flex;gap:12px;align-items:flex-start;margin-top:14px;padding:12px 14px;border:2px dashed #0a0a0a;border-radius:14px;background:#f3fbe9;font-size:14.5px}
+.garanzia b{display:block;font:400 22px/1 var(--fh);letter-spacing:.02em;margin-bottom:3px}
+.garanzia svg{flex:none;width:34px;height:34px}
+.perchi{display:grid;gap:10px;margin-top:14px}
+.perchi article{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:15px 16px}
+.perchi b{display:block;font-weight:800;margin-bottom:3px}
+.perchi p{color:var(--muted);font-size:14.5px}
+.perchi article[data-hl]{border-color:rgba(57,255,20,.55);background:rgba(57,255,20,.06)}
+@media (min-width:900px){.perchi{grid-template-columns:1fr 1fr}}
+
+</style>
+<link rel="stylesheet" href="css/ux.css?v=20261207" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="css/ux.css?v=20261207"></noscript>
+<link rel="stylesheet" href="css/effects.css?v=9" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="css/effects.css?v=9"></noscript>
+<style id="vt">@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}
+#nb,body>header{view-transition-name:mg-nav}
+::view-transition-old(root){animation:vtOut .22s ease-in both}
+::view-transition-new(root){animation:vtIn .34s ease-out both}
+::view-transition-group(mg-nav){animation-duration:.34s}
+@keyframes vtOut{to{opacity:0;transform:translateY(-10px)}}
+@keyframes vtIn{from{opacity:0;transform:translateY(14px)}}}</style>
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":["/","/*.html","/corsi/","/guide/"]},{"not":{"selector_matches":"[rel~=nofollow],[target=_blank],[download]"}}]},"eagerness":"moderate"}]}</script>
+</head>
+<body>
+
+<header class="top">
+  <a href="https://www.medusagym.it/" aria-label="Medusa Gym, home"><img src="logo-b-s.webp" alt="Medusa Gym Fight n' Fitness" width="236" height="94"></a>
+  <a class="tl" href="tel:+393920708111" id="telTop">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 006.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 013 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg>Chiamaci</a>
+</header>
+
+
+<div id="pagina">
+<!-- ================= 1. HERO (attenzione, cambia per annuncio) ================= -->
+<section class="hero" id="hero">
+  <div class="hero-wrap">
+    <div class="hero-ph">
+      <img id="heroImg" src="images/natale/hero-valore-m.webp" alt="Soci e istruttori di Medusa Gym a Cinecittà" width="720" height="900" fetchpriority="high">
+      <script>document.getElementById('heroImg').src=window.__HERO;</script>
+      <!-- adesivo della grafica di provenienza -->
+      <div class="stick" aria-hidden="true">
+        <div class="poll" data-v="generale google"><b>Quanto costa ripartire?</b><span>Un abbonamento</span><span class="ok">10 €</span></div>
+        <div class="st-domanda" data-v="giapagato"><small>Ti è già successo?</small><b>Un anno pagato, tre settimane di presenze.</b></div>
+        <div class="st-domanda" data-v="obiezione"><small>La frase che sentiamo di più</small><b>"Prima mi rimetto in forma, poi vado in palestra."</b></div>
+        <div class="st-espe" data-v="pugilato kick calisthenics">Esperienza richiesta:<b>NESSUNA</b></div>
+        <div class="st-domanda" data-v="functional"><small>Dopo le feste</small><b>Il fiato finisce al secondo piano?</b></div>
+        <div class="st-domanda" data-v="posturale"><small>Dopo le feste a tavola</small><b>Schiena rigida?</b></div>
+        <div class="st-over" data-v="senior">OVER 55</div>
+      </div>
+      <div class="posti solo-aperta" aria-hidden="true"><small>10 giorni</small>10 €<small>posti limitati</small></div>
+    </div>
+
+    <div class="hero-in">
+      <div class="hero-txt">
+        <span class="lbl">Riparti<i>in 10</i></span>
+        <h1>
+          <span data-v="generale"><span class="box w">Riparti in 10 giorni.</span><br><span class="box g">Stavolta non da solo.</span></span>
+          <span data-v="google"><span class="box w">Palestra a Cinecittà:</span><br><span class="box g">10 giorni a 10 €.</span></span>
+          <span data-v="giapagato"><span class="box w">Hai già pagato una palestra</span><br><span class="box g">e non ci sei mai andato?</span></span>
+          <span data-v="obiezione"><span class="box w">Non serve essere in forma</span><br><span class="box g">per iniziare.</span></span>
+          <span data-v="pugilato"><span class="box w">Gennaio ti ha già stancato?</span><br><span class="box g">Lascialo sul sacco.</span></span>
+          <span data-v="kick"><span class="box w">Mai tirato un calcio?</span><br><span class="box g">Il primo te lo insegniamo noi.</span></span>
+          <span data-v="functional"><span class="box w">Fiato corto dopo le feste?</span><br><span class="box g">Riparti da qui.</span></span>
+          <span data-v="posturale"><span class="box w">Schiena rigida dopo le feste?</span><br><span class="box g">Riparti dal posturale.</span></span>
+          <span data-v="calisthenics"><span class="box w">Pensi di dover essere già allenato?</span><br><span class="box g">Si parte dalle basi.</span></span>
+          <span data-v="senior"><span class="box w">Muoversi senza fretta,</span><br><span class="box g">con persone della tua età.</span></span>
+        </h1>
+        <p class="sub" data-v="generale"><span class="cap">10 giorni su tutti i corsi a 10 €, con un istruttore che il primo giorno ti dice cosa fare. Se dopo la prima lezione non fa per te, ti ridiamo i 10 €.</span></p>
+        <p class="sub" data-v="google"><span class="cap">Tutti i corsi per 10 giorni, un istruttore dal primo giorno, a due passi dalla metro Giulio Agricola. Se dopo la prima lezione non fa per te, ti ridiamo i 10 €.</span></p>
+        <p class="sub" data-v="giapagato"><span class="cap">Stavolta, se sparisci, ce ne accorgiamo. 10 giorni su tutti i corsi a 10 €, e se dopo la prima lezione non fa per te te li ridiamo.</span></p>
+        <p class="sub" data-v="obiezione"><span class="cap">Si parte da come sei oggi, anche dal posturale. Il primo giorno nessuno ti guarda: qualcuno ti segue. 10 giorni su tutti i corsi, 10 €.</span></p>
+        <p class="sub" data-v="pugilato"><span class="cap">Pugilato da zero con Andrea Durazzi, tecnico FPI. Nessuno ti obbliga a fare sparring. 10 giorni su tutti i corsi, 10 €.</span></p>
+        <p class="sub" data-v="kick"><span class="cap">Kickboxing da zero: si parte dalla tecnica, nessuno ti butta sul ring. 10 giorni su tutti i corsi, 10 €.</span></p>
+        <p class="sub" data-v="functional"><span class="cap">Functional e sala pesi con la tua scheda, e un istruttore che il primo giorno ti dice cosa fare. 10 giorni su tutti i corsi, 10 €.</span></p>
+        <p class="sub" data-v="posturale"><span class="cap">Ginnastica posturale con Gildo, al tuo ritmo. 10 giorni su tutti i corsi, 10 €. Se dopo la prima lezione non fa per te, te li ridiamo.</span></p>
+        <p class="sub" data-v="calisthenics"><span class="cap">Calisthenics con Yvonne Rivellini, dalle basi e al tuo ritmo. 10 giorni su tutti i corsi, 10 €.</span></p>
+        <p class="sub" data-v="senior"><span class="cap">Active Senior, la ginnastica dolce over 55 con Donatella. 10 giorni su tutti i corsi, 10 €. Se dopo la prima lezione non fa per te, te li ridiamo.</span></p>
+        <p class="solo-aperta"><span class="lim" id="limHero">Posti limitati per gennaio · attivi entro 3 giorni</span></p>
+      </div>
+      <p class="chiusa-msg solo-chiusa">Riparti in 10 si è chiuso il 31 gennaio. Lascia i tuoi dati: ti avvisiamo alla prossima occasione.</p>
+      <div class="hero-cta">
+        <a class="btn" href="#modulo" id="ctaHero"><span class="solo-aperta">Prenota i tuoi 10 giorni</span><span class="solo-chiusa">Avvisami alla prossima</span> &#8594;</a>
+        <p class="alt">Preferisci parlare? <a href="tel:+393920708111" id="telHero">Chiamaci al 392 070 8111</a></p>
+      </div>
+      <div class="stk" aria-label="Dove siamo"><span>Roma Cinecittà</span><span>Metro Giulio Agricola</span><span>9 discipline</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="body">
+<div class="main">
+
+<!-- ================= 2. PROBLEMA (senza nominare l'offerta) + TRANSIZIONE ================= -->
+<section class="carta" id="problema">
+  <svg class="strappo" viewBox="0 0 400 16" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0H400V7L388 13 372 5 355 14 336 6 318 12 297 4 280 13 262 7 241 15 222 5 204 12 186 6 166 14 147 5 128 13 110 7 90 15 71 6 52 13 33 5 14 12 0 7Z" fill="#0a0a0a"/></svg>
+  <div class="in sec">
+    <span class="lbl">Ti suona familiare?</span>
+    <h2 class="t" style="margin-top:14px">Gennaio, il mese<br>dei <span class="cerchio">buoni propositi.<svg viewBox="0 0 200 60" preserveAspectRatio="none" aria-hidden="true"><path d="M8 34C10 12 70 4 112 6c48 2 84 10 82 28-2 20-70 24-112 22C40 54 4 50 8 30" stroke="#e0201b" stroke-width="3" fill="none"/></svg></span></h2>
+    <ul class="prob" data-v="generale google giapagato obiezione functional posturale calisthenics">
+      <li><b>"Dopo le feste mi sento pesante."</b><span>Il fiato corto sulle scale, i pantaloni che tirano, una stanchezza che non passa.</span></li>
+      <li><b>"Ho già pagato una palestra e non ci sono andato."</b><span>Un anno pagato, tre settimane di presenze. Non per pigrizia: nessuno si è accorto che eri sparito.</span></li>
+      <li><b>"Il primo giorno non saprei cosa fare."</b><span>Entrare e sentirsi l'unico fuori posto blocca più della fatica.</span></li>
+    </ul>
+    <ul class="prob" data-v="pugilato kick">
+      <li><b>"Ho bisogno di sfogarmi."</b><span>Traffico, lavoro, conti delle feste: te li porti dietro tutto il giorno.</span></li>
+      <li><b>"Ho paura di prendere colpi."</b><span>Ti immagini il ring e gli agonisti dal primo giorno.</span></li>
+      <li><b>"Non ho mai messo i guantoni."</b><span>E non sai nemmeno come si sta in guardia.</span></li>
+    </ul>
+    <ul class="prob" data-v="senior">
+      <li><b>"Alla mia età è tardi."</b><span>Pensi che certe cose ormai non siano più per te.</span></li>
+      <li><b>"Ho paura di farmi male."</b><span>Ginocchia, schiena, equilibrio: meglio stare fermi, ti dici.</span></li>
+      <li><b>"In palestra sono tutti giovani."</b><span>E non vuoi sentirti fuori posto.</span></li>
+    </ul>
+    <p class="nota">A febbraio molte palestre sono già mezze vuote. Non serve più forza di volontà: <span class="hl">serve un inizio corto e qualcuno che si accorga di te.</span></p>
+  </div>
+  <svg class="strappo giu" viewBox="0 0 400 16" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0H400V7L388 13 372 5 355 14 336 6 318 12 297 4 280 13 262 7 241 15 222 5 204 12 186 6 166 14 147 5 128 13 110 7 90 15 71 6 52 13 33 5 14 12 0 7Z" fill="#0a0a0a"/></svg>
+</section>
+
+<!-- ================= 3. OFFERTA (card con pulsante e garanzia) ================= -->
+<section class="sec solo-aperta" id="offerta">
+  <div class="in">
+    <h2 class="t">Per questo c'è<br><em>Riparti in 10</em></h2>
+    <p class="lead">Dieci giorni per provare tutti i corsi, con un istruttore che il primo giorno capisce da dove parti e ti dice cosa fare. Se poi sparisci, ce ne accorgiamo.</p>
+    <div class="offer">
+      <div class="posti" aria-hidden="true"><small>posti</small>limitati<small>gennaio</small></div>
+      <span class="lbl">Riparti<i>in 10</i></span>
+      <p class="offer-t">10 giorni su tutti i corsi</p>
+      <p class="offer-p"><span class="box g">10 €</span></p>
+      <p class="offer-n">È l'unico costo. Nessun rinnovo automatico.</p>
+      <ul class="spunte">
+        <li>Tutti i corsi per 10 giorni, più di 40 lezioni a settimana</li>
+        <li>Il primo giorno un istruttore ti dice cosa fare</li>
+        <li>Se salti, ti scriviamo noi per sapere come stai</li>
+        <li>Guantoni e bendaggi te li prestiamo noi</li>
+      </ul>
+      <div class="garanzia">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l8 3v6c0 5-3.4 9.4-8 11-4.6-1.6-8-6-8-11V5z" fill="#39FF14" stroke="#0a0a0a" stroke-width="1.5"/><path d="M8 12.2l2.6 2.6L16 9.5" stroke="#0a0a0a" stroke-width="2" fill="none"/></svg>
+        <span><b>Se non fa per te, ti ridiamo i 10 €</b>Dopo la prima lezione lo dici al desk e ti restituiamo i 10 €. Nessuna domanda.</span>
+      </div>
+      <a class="btn" href="#modulo" id="ctaOfferta">Prenota i tuoi 10 giorni &#8594;</a>
+      <p class="offer-s" id="offerPosti">Posti limitati per gennaio · attivi entro 3 giorni</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 4. USP (perché Medusa, ordine per variante) ================= -->
+<section class="carta" id="perche">
+  <svg class="strappo" viewBox="0 0 400 16" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0H400V7L388 13 372 5 355 14 336 6 318 12 297 4 280 13 262 7 241 15 222 5 204 12 186 6 166 14 147 5 128 13 110 7 90 15 71 6 52 13 33 5 14 12 0 7Z" fill="#0a0a0a"/></svg>
+  <div class="in sec">
+    <span class="lbl">Perché Medusa</span>
+    <h2 class="t" style="margin-top:14px">Non la solita<br><span class="cerchio">palestra.<svg viewBox="0 0 200 60" preserveAspectRatio="none" aria-hidden="true"><path d="M8 34C10 12 70 4 112 6c48 2 84 10 82 28-2 20-70 24-112 22C40 54 4 50 8 30" stroke="#e0201b" stroke-width="3" fill="none"/></svg></span></h2>
+    <div class="usp" id="usp">
+      <article data-usp="community"><span class="k">Community</span><h3>Qui ti chiamano per nome</h3><p>Più che una palestra, una famiglia. Persone dai 9 agli 80 anni, e dopo due allenamenti sanno come ti chiami.</p></article>
+      <article data-usp="tecnici"><span class="k">Tecnici veri</span><h3>3 ring e una grande squadra</h3><p>Pugilato con Andrea Durazzi, tecnico FPI. Kickboxing con Lucio Pedana, head coach del Team Last Round. E chi parte da zero comincia dalla tecnica.</p></article>
+      <article data-usp="scelta"><span class="k">Scelta</span><h3>9 discipline, 40+ lezioni</h3><p>Kickboxing, pugilato, sala pesi, posturale, functional, calisthenics, Active Senior e altro. Aperti dal lunedì al venerdì 8:00-22:00 e il sabato 9:00-17:00.</p></article>
+    </div>
+    <div class="gruppo">
+      <img src="images/natale/gruppo.webp" width="800" height="605" loading="lazy" decoding="async" alt="Il gruppo di Medusa Gym in sala">
+      <p class="nota">Ciao, mi chiamo... <span class="hl">tu?</span> Lo scopri il primo giorno.</p>
+    </div>
+  </div>
+  <svg class="strappo giu" viewBox="0 0 400 16" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0H400V7L388 13 372 5 355 14 336 6 318 12 297 4 280 13 262 7 241 15 222 5 204 12 186 6 166 14 147 5 128 13 110 7 90 15 71 6 52 13 33 5 14 12 0 7Z" fill="#0a0a0a"/></svg>
+</section>
+
+<!-- ================= RECENSIONI VERE (dalla home, sezione #reviews) ================= -->
+<section class="sec" id="recensioni">
+  <div class="in">
+    <a class="rv-head" href="https://maps.app.goo.gl/vgp136BAqStgtGny5" target="_blank" rel="noopener" aria-label="Leggi le recensioni di Medusa Gym su Google">
+      <span class="rv-score">4,8</span>
+      <span><span class="st" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span><span class="t" style="display:block;margin:4px 0 2px;font-size:2rem">Cosa dicono di noi</span><p><b>100+ recensioni</b> su Google</p></span>
+    </a>
+    <div class="rv-grid" id="rvGrid">
+      <figure class="rv-q" data-r="lucia"><div class="st" aria-label="5 stelle su 5">&#9733;&#9733;&#9733;&#9733;&#9733;</div><blockquote>Bellissimo ambiente, ottimi istruttori, Donatella magica! Nonostante l'ambiente amicale si lavora tanto come deve essere ovviamente.</blockquote><figcaption>Lucia Buono · Recensione Google</figcaption></figure>
+      <figure class="rv-q" data-r="massimiliano"><div class="st" aria-label="5 stelle su 5">&#9733;&#9733;&#9733;&#9733;&#9733;</div><blockquote>Palestra professionale con istruttori veramente preparati, ma la cosa migliore è che si respira aria familiare. Si fatica tanto, ma divertendosi.</blockquote><figcaption>Massimiliano Chielli · Recensione Google</figcaption></figure>
+      <figure class="rv-q" data-r="francesco"><div class="st" aria-label="5 stelle su 5">&#9733;&#9733;&#9733;&#9733;&#9733;</div><blockquote>Ottimo ambiente pulito, personale simpatico e disponibile ed istruttori che ti danno il massimo per seguire i tuoi obiettivi.</blockquote><figcaption>Francesco Gentile · Recensione Google</figcaption></figure>
+      <figure class="rv-q" data-r="tiziano"><div class="st" aria-label="5 stelle su 5">&#9733;&#9733;&#9733;&#9733;&#9733;</div><blockquote>5 stelle e un ringraziamento per il loro impegno e accoglienza. Ho trovato la dimensione adatta alle mie esigenze, un gruppo attivo e in continuo aggiornamento.</blockquote><figcaption>Tiziano Cosentino · Recensione Google</figcaption></figure>
+      <figure class="rv-q" data-r="patrizia"><div class="st" aria-label="5 stelle su 5">&#9733;&#9733;&#9733;&#9733;&#9733;</div><blockquote>Da settembre mi sono iscritta per il corso di funzionale. Staff sempre gentile, cordiale e attento all'esigenza di ogni suo membro. Straconsigliata!</blockquote><figcaption>Patrizia Vitagliano · Recensione Google</figcaption></figure>
+      <figure class="rv-q" data-r="eleonora"><div class="st" aria-label="5 stelle su 5">&#9733;&#9733;&#9733;&#9733;&#9733;</div><blockquote>Palestra con tutto ciò che serve per un allenamento al top! Ambiente familiare e istruttori eccezionali! Straconsigliata!</blockquote><figcaption>Eleonora Zinno · Recensione Google</figcaption></figure>
+    </div>
+    <a class="rv-all" href="https://maps.app.goo.gl/vgp136BAqStgtGny5" target="_blank" rel="noopener">Leggi tutte le recensioni su Google &#8594;</a>
+  </div>
+</section>
+
+<!-- ================= 5. SOLUZIONE: VIDEO + COSA RICEVI + COME FUNZIONA + PER CHI È ================= -->
+<section class="sec" id="include">
+  <div class="in gen-grid">
+    <div class="video" id="videoBox">
+      <video id="vid" muted playsinline loop preload="none" poster="images/trailer-poster.webp" aria-label="Video di Medusa Gym"></video>
+      <button class="audio" type="button" id="vidAudio" aria-pressed="false">Attiva audio</button>
+    </div>
+    <div>
+      <h2 class="t">I tuoi<br><em>10 giorni</em></h2>
+      <ul class="spunte big">
+        <li><b>Tutti i corsi per 10 giorni.</b> Kickboxing, pugilato, sala pesi, posturale, functional, Active Senior, calisthenics, autodifesa.</li>
+        <li><b>Il primo giorno con un istruttore.</b> Capisce da dove parti e ti dice cosa fare e quando.</li>
+        <li><b>La tua scheda in sala pesi.</b> Costruita su di te.</li>
+        <li><b>Se salti, ti scriviamo noi.</b> Se non ti vediamo per qualche giorno, ti scriviamo per sapere come stai.</li>
+        <li><b>Guantoni e bendaggi.</b> Per pugilato e kickboxing te li prestiamo noi.</li>
+        <li><b>10 €, l'unico costo.</b> Nessun rinnovo automatico. Se dopo la prima lezione non fa per te, te li ridiamo.</li>
+      </ul>
+      <h3 class="sub-h" style="margin-top:26px">Come funziona</h3>
+      <ol class="steps">
+        <li><b>Prenoti in 30 secondi</b><p>Lasci nome e numero e scegli se preferisci un messaggio WhatsApp o una telefonata.</p></li>
+        <li><b>Ti scriviamo noi</b><p>Dal 392 070 8111 fissiamo insieme il primo giorno. Entro 3 giorni vieni in palestra e attivi i tuoi 10 giorni. <span id="notaRiapertura">Se prenoti prima del 2 gennaio, i 3 giorni partono dalla riapertura.</span></p></li>
+        <li><b>Il primo giorno ti accoglie un istruttore</b><p>Poi per 10 giorni provi tutti i corsi che vuoi, negli orari che hai.</p></li>
+      </ol>
+      <h3 class="sub-h" style="margin-top:26px">Per chi è</h3>
+      <div class="perchi" id="perchi">
+        <article data-p="ripartenza"><b>Chi riparte dopo le feste</b><p>Si comincia da come sei oggi, senza dover essere già in forma.</p></article>
+        <article data-p="mollato"><b>Chi ha già mollato una palestra</b><p>10 giorni e non un anno. E se sparisci, ce ne accorgiamo.</p></article>
+        <article data-p="sfogo"><b>Chi vuole sfogarsi</b><p>Pugilato e kickboxing da zero, senza sparring obbligato.</p></article>
+        <article data-p="dolce"><b>Chi vuole muoversi senza farsi male</b><p>Posturale e Active Senior, al tuo ritmo.</p></article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="nastri solo-aperta" aria-hidden="true">
+  <div class="n1">KICKBOXING · PUGILATO · SALA PESI · POSTURALE · FUNCTIONAL · ACTIVE SENIOR · CALISTHENICS · AUTODIFESA</div>
+  <div class="n2">10 GIORNI · 10 € · POSTI LIMITATI · GENNAIO · 10 GIORNI · 10 € · POSTI LIMITATI · GENNAIO</div>
+</div>
+
+<!-- ================= 6. OBIEZIONI ================= -->
+<section class="sec" id="obiezioni">
+  <div class="in">
+    <h2 class="t">Le frasi che<br><em>sentiamo di più</em></h2>
+    <div class="qa"><div class="q"><b>"Non sono in forma."</b><span>Rispondi...</span></div><p class="a">Nessuno lo è il primo giorno. L'istruttore parte da dove sei tu, e l'allenamento si adatta a te.</p></div>
+    <div class="qa"><div class="q"><b>"Mi vergogno, non so cosa fare."</b><span>Rispondi...</span></div><p class="a">Il primo giorno non sei mai da solo: ti diciamo cosa fare e quando. Nessuno ti guarda, qualcuno ti segue.</p></div>
+    <div class="qa"><div class="q"><b>"Ho paura di farmi male."</b><span>Rispondi...</span></div><p class="a">Ogni corso ha un modo per chi parte da zero. Nel pugilato e nella kickboxing nessuno ti obbliga a fare sparring.</p></div>
+    <div class="qa"><div class="q"><b>"Sono troppo grande."</b><span>Rispondi...</span></div><p class="a">In sala ci sono persone dai 9 agli 80 anni. C'è il posturale e c'è l'Active Senior, la ginnastica dolce over 55.</p></div>
+    <div class="qa"><div class="q"><b>"Non ho tempo."</b><span>Rispondi...</span></div><p class="a">Siamo aperti dal lunedì al venerdì dalle 8 alle 22 e il sabato dalle 9 alle 17, con lezioni anche in pausa pranzo.</p></div>
+    <div class="qa"><div class="q"><b>"Tanto poi mollo."</b><span>Rispondi...</span></div><p class="a">Per questo, se sparisci, ti scriviamo noi. E sono 10 giorni, non un anno.</p></div>
+    <div class="qa"><div class="q"><b>"10 €? Dov'è la fregatura?"</b><span>Rispondi...</span></div><p class="a">Nessuna. Preferiamo farti conoscere la palestra che convincerti a parole. I 10 € sono l'unico costo e, se dopo la prima lezione non fa per te, te li ridiamo.</p></div>
+  </div>
+</section>
+
+<!-- ================= 7. FAQ ================= -->
+<section class="sec" id="faq">
+  <div class="in">
+    <h2 class="t">Domande frequenti</h2>
+    <details class="fq"><summary>Quanto costa?</summary><p>10 € per 10 giorni su tutti i corsi. È l'unico costo: niente abbonamento, niente quote da aggiungere.</p></details>
+    <details class="fq"><summary>E dopo i 10 giorni?</summary><p>Nessun rinnovo automatico, non paghi niente se non vuoi. Se ti è piaciuto scegli tu come continuare: gli abbonamenti partono da 46 € al mese. Trovi tutto nella pagina <a href="prezzi.html">Prezzi</a>.</p></details>
+    <details class="fq"><summary>Come funziona il rimborso?</summary><p>Se dopo la prima lezione non fa per te, lo dici al desk e ti ridiamo i 10 €. Nessuna domanda.</p></details>
+    <details class="fq"><summary>Entro quando devo venire?</summary><p>Si prenota per tutto gennaio, fino al 31. Dopo la prenotazione hai 3 giorni per venire in palestra e attivare i tuoi 10 giorni, altrimenti il posto passa a chi aspetta. Se prenoti prima del 2 gennaio, i 3 giorni partono dalla riapertura. Il 6 gennaio siamo chiusi.</p></details>
+    <details class="fq"><summary>Perché i posti sono limitati?</summary><p>Ai nuovi dedichiamo un'attenzione particolare: il primo giorno c'è un istruttore che capisce da dove parti. Per questo non possiamo prenderne troppi, e non possiamo garantirti che tornando più tardi ci siano ancora posti.</p></details>
+    <details class="fq"><summary>Serve un livello minimo?</summary><p>No. Si parte dal tuo livello, che sia zero o più. Nessuno ti butta sul ring il primo giorno.</p></details>
+    <details class="fq"><summary>Mi chiamerete per vendermi qualcosa?</summary><p>Ti scriviamo per fissare il primo giorno. Se preferisci una telefonata, lo scegli tu nel modulo.</p></details>
+    <details class="fq"><summary>Cosa devo portare?</summary><p>Abbigliamento comodo, scarpe da ginnastica pulite, un asciugamano e una bottiglia d'acqua. Guantoni e bendaggi te li prestiamo noi.</p></details>
+    <details class="fq"><summary>Posso venire con un amico?</summary><p>Sì, ognuno prenota i suoi 10 giorni con il modulo.</p></details>
+    <details class="fq"><summary>Che orari avete?</summary><p>Dal lunedì al venerdì 8:00-22:00, il sabato 9:00-17:00, con più di 40 lezioni a settimana. Gli orari completi sono nella pagina <a href="orari.html">Orari</a>.</p></details>
+    <details class="fq"><summary>Dove siete?</summary><p>Via Quinto Sertorio 24, Roma, ad Appio Claudio, quadrante di Cinecittà. Vicini alle metro A Giulio Agricola e Subaugusta, e nelle vie intorno si parcheggia facilmente. <a href="come-arrivare.html">Come arrivare</a>.</p></details>
+  </div>
+</section>
+
+<!-- ================= 8. CTA FINALE CON MODULO ================= -->
+<section class="sec" id="modulo">
+  <div class="in">
+    <h2 class="t solo-aperta">Prenota i tuoi<br><em>10 giorni</em></h2>
+    <div class="formcard" id="formcard">
+      <div class="posti solo-aperta" aria-hidden="true"><small>posti</small>limitati<small>gennaio</small></div>
+      <div id="formArea">
+        <span class="lbl">Riparti<i>in 10</i></span>
+        <h2 id="formTitolo">Lascia i tuoi dati</h2>
+        <p class="lead" id="formLead">30 secondi. Ti scriviamo su WhatsApp e scegli tu il primo giorno. 10 €, unico costo.</p>
+
+        <form id="form" novalidate>
+          <input class="hp" type="text" name="sito" id="sito" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+          <div class="due">
+            <div><label for="nome">Nome</label><input type="text" id="nome" name="nome" autocomplete="given-name" required></div>
+            <div><label for="cognome">Cognome</label><input type="text" id="cognome" name="cognome" autocomplete="family-name" required></div>
+          </div>
+          <label for="telefono">Telefono (WhatsApp)</label>
+          <input type="tel" id="telefono" name="telefono" autocomplete="tel" inputmode="tel" required>
+
+          <span class="lg" id="contattoL">Come preferisci essere contattato?</span>
+          <div class="seg" role="radiogroup" aria-labelledby="contattoL">
+            <label><input type="radio" name="contatto" value="WhatsApp" checked> WhatsApp</label>
+            <label><input type="radio" name="contatto" value="Telefonata"> Telefonata</label>
+          </div>
+
+          <label for="email">Email (facoltativa)</label>
+          <input type="email" id="email" name="email" autocomplete="email" inputmode="email">
+
+          <label for="corso">Cosa ti incuriosisce di più?</label>
+          <select id="corso" name="corso" required>
+            <option value="">Scegli un corso</option>
+            <option>Pugilato</option>
+            <option>Kickboxing</option>
+            <option>Functional</option>
+            <option>Sala pesi</option>
+            <option>Calisthenics</option>
+            <option>Posturale</option>
+            <option>Active Senior (over 55)</option>
+            <option>Autodifesa</option>
+            <option>Non so, consigliatemi voi</option>
+          </select>
+
+          <label for="quando">Quando riesci ad allenarti?</label>
+          <select id="quando" name="quando" required>
+            <option value="">Scegli una risposta</option>
+            <option>Mattina</option>
+            <option>Pausa pranzo</option>
+            <option>Pomeriggio</option>
+            <option>Sera</option>
+            <option>Sabato</option>
+          </select>
+
+          <label for="distanza">Riesci a raggiungerci facilmente?</label>
+          <select id="distanza" name="distanza" required>
+            <option value="">Scegli una risposta</option>
+            <option value="zona">Sì, abito o lavoro in zona</option>
+            <option value="metro">Sì, con la metro (Giulio Agricola o Subaugusta)</option>
+            <option value="nonso">Non so</option>
+            <option value="no">No</option>
+          </select>
+          <p class="hint" id="hintNonSo">Nessun problema, ti aiutiamo a capire come arrivare. Continua pure.</p>
+
+          <div class="scarsita" id="scarsita">Posti limitati per gennaio. Prenoti oggi, attivi entro 3 giorni.</div>
+
+          <label class="check" for="privacy">
+            <input type="checkbox" id="privacy" name="privacy" required>
+            <span>Acconsento al trattamento dei miei dati per essere contattato da Medusa Gym (A.S.D. Yama Team) per telefono, WhatsApp o email, secondo l'<a href="privacy-policy.html" target="_blank" rel="noopener">informativa privacy</a>.</span>
+          </label>
+
+          <button class="btn" type="submit" id="invia">Prenota i miei 10 giorni &#8594;</button>
+          <p class="err" id="errore" role="alert"></p>
+          <p class="small">10 €, unico costo. Se dopo la prima lezione non fa per te, te li ridiamo.</p>
+          <div class="oppure">
+            <b>Preferisci parlare? Chiamaci</b>
+            <a class="btn ghost" id="telForm" href="tel:+393920708111">Chiama il 392 070 8111</a>
+            <a class="btn ghost wa" id="waForm" href="https://wa.me/393920708111" target="_blank" rel="noopener"><svg class="wa-ico" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path fill="currentColor" d="M16.04 3C8.86 3 3.03 8.82 3.03 16c0 2.3.6 4.53 1.74 6.5L3 29l6.68-1.74A12.94 12.94 0 0 0 16.04 29C23.2 29 29 23.18 29 16S23.2 3 16.04 3Zm0 23.62c-2 0-3.97-.54-5.68-1.56l-.41-.24-3.96 1.03 1.06-3.86-.27-.42a10.6 10.6 0 0 1-1.63-5.57c0-5.88 4.8-10.66 10.7-10.66 5.88 0 10.66 4.78 10.66 10.66 0 5.89-4.79 10.62-10.47 10.62Zm5.85-7.98c-.32-.16-1.9-.94-2.2-1.04-.29-.11-.5-.16-.72.16-.21.32-.83 1.04-1.01 1.25-.19.21-.37.24-.7.08-.32-.16-1.35-.5-2.58-1.6-.95-.85-1.6-1.9-1.78-2.22-.19-.32-.02-.5.14-.65.14-.15.32-.37.48-.56.16-.19.21-.32.32-.53.1-.21.05-.4-.03-.56-.08-.16-.72-1.73-.98-2.37-.26-.62-.53-.54-.72-.55h-.62c-.21 0-.56.08-.85.4-.29.32-1.12 1.09-1.12 2.66 0 1.57 1.15 3.09 1.31 3.3.16.21 2.25 3.44 5.46 4.82.76.33 1.36.53 1.82.68.77.24 1.46.2 2.01.12.61-.09 1.9-.78 2.16-1.53.27-.75.27-1.39.19-1.53-.08-.13-.29-.21-.61-.37Z"/></svg>Preferisci scrivere? WhatsApp</a>
+          </div>
+        </form>
+      </div>
+
+      <!-- Chi risponde "No" alla distanza -->
+      <div class="box2" id="chiuso">
+        <h2>Grazie dell'interesse</h2>
+        <p>Siamo a Cinecittà e questa offerta è pensata per chi può raggiungerci facilmente. Se qualcosa cambia, ci trovi su medusagym.it.</p>
+        <button class="btn ghost" type="button" id="indietro">Ho sbagliato risposta</button>
+      </div>
+
+      <!-- Conferma dopo l'invio -->
+      <div id="conferma" role="status" aria-live="polite">
+        <span class="lbl">Riparti<i>in 10</i></span>
+        <h2 id="confTitolo">Fatto!</h2>
+        <p class="lead" id="confSub">Ti scriviamo noi per fissare il primo giorno.</p>
+        <div class="voucher" id="voucherBox">
+          <div class="k">Riparti in 10 · 10 giorni, 10 €</div>
+          <div class="nm" id="vNome"></div>
+          <p id="vCorso"></p>
+          <p id="vPassi">1. Ti scriviamo su WhatsApp dal 392 070 8111: salva il numero.<br>2. Entro 3 giorni vieni in palestra e attivi i tuoi 10 giorni.<br>3. Il primo giorno ti accoglie un istruttore.</p>
+        </div>
+        <a class="btn wa" id="wa" href="https://wa.me/393920708111" target="_blank" rel="noopener"><svg class="wa-ico" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path fill="currentColor" d="M16.04 3C8.86 3 3.03 8.82 3.03 16c0 2.3.6 4.53 1.74 6.5L3 29l6.68-1.74A12.94 12.94 0 0 0 16.04 29C23.2 29 29 23.18 29 16S23.2 3 16.04 3Zm0 23.62c-2 0-3.97-.54-5.68-1.56l-.41-.24-3.96 1.03 1.06-3.86-.27-.42a10.6 10.6 0 0 1-1.63-5.57c0-5.88 4.8-10.66 10.7-10.66 5.88 0 10.66 4.78 10.66 10.66 0 5.89-4.79 10.62-10.47 10.62Zm5.85-7.98c-.32-.16-1.9-.94-2.2-1.04-.29-.11-.5-.16-.72.16-.21.32-.83 1.04-1.01 1.25-.19.21-.37.24-.7.08-.32-.16-1.35-.5-2.58-1.6-.95-.85-1.6-1.9-1.78-2.22-.19-.32-.02-.5.14-.65.14-.15.32-.37.48-.56.16-.19.21-.32.32-.53.1-.21.05-.4-.03-.56-.08-.16-.72-1.73-.98-2.37-.26-.62-.53-.54-.72-.55h-.62c-.21 0-.56.08-.85.4-.29.32-1.12 1.09-1.12 2.66 0 1.57 1.15 3.09 1.31 3.3.16.21 2.25 3.44 5.46 4.82.76.33 1.36.53 1.82.68.77.24 1.46.2 2.01.12.61-.09 1.9-.78 2.16-1.53.27-.75.27-1.39.19-1.53-.08-.13-.29-.21-.61-.37Z"/></svg>Scrivici subito su WhatsApp</a>
+        <p class="small">Via Quinto Sertorio 24, Roma Cinecittà</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+</div><!-- /main -->
+
+<!-- ================= RIQUADRO OFFERTA STICKY (desktop, compare dopo la hero) ================= -->
+<aside class="side solo-aperta" aria-label="Riepilogo offerta">
+  <div class="side-in" id="sideBox">
+    <span class="lbl">Riparti<i>in 10</i></span>
+    <p class="side-t">10 giorni su tutti i corsi</p>
+    <p><span class="box g" style="font-size:17px">10 €</span></p>
+    <ul class="spunte" style="font-size:14px"><li>L'unico costo</li><li>Se non fa per te, te li ridiamo</li><li>Posti limitati per gennaio</li></ul>
+    <a class="btn" href="#modulo" id="ctaSide">Prenota i tuoi 10 giorni</a>
+    <a class="side-call" href="tel:+393920708111" id="telSide">Preferisci parlare? Chiamaci</a>
+  </div>
+</aside>
+</div><!-- /body -->
+
+<footer>
+  <img src="logo-b-s.webp" alt="Medusa Gym Fight n' Fitness" width="236" height="94" loading="lazy">
+  Più che una palestra, una famiglia.<br>
+  Medusa Gym · Fight n' Fitness · Via Quinto Sertorio 24, 00174 Roma (Cinecittà)<br>
+  <a href="tel:+393920708111">392 070 8111</a> · <a href="tel:+39067477431">06 7477431</a> · <a class="wa-link" href="https://wa.me/393920708111" target="_blank" rel="noopener"><svg class="wa-ico" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path fill="currentColor" d="M16.04 3C8.86 3 3.03 8.82 3.03 16c0 2.3.6 4.53 1.74 6.5L3 29l6.68-1.74A12.94 12.94 0 0 0 16.04 29C23.2 29 29 23.18 29 16S23.2 3 16.04 3Zm0 23.62c-2 0-3.97-.54-5.68-1.56l-.41-.24-3.96 1.03 1.06-3.86-.27-.42a10.6 10.6 0 0 1-1.63-5.57c0-5.88 4.8-10.66 10.7-10.66 5.88 0 10.66 4.78 10.66 10.66 0 5.89-4.79 10.62-10.47 10.62Zm5.85-7.98c-.32-.16-1.9-.94-2.2-1.04-.29-.11-.5-.16-.72.16-.21.32-.83 1.04-1.01 1.25-.19.21-.37.24-.7.08-.32-.16-1.35-.5-2.58-1.6-.95-.85-1.6-1.9-1.78-2.22-.19-.32-.02-.5.14-.65.14-.15.32-.37.48-.56.16-.19.21-.32.32-.53.1-.21.05-.4-.03-.56-.08-.16-.72-1.73-.98-2.37-.26-.62-.53-.54-.72-.55h-.62c-.21 0-.56.08-.85.4-.29.32-1.12 1.09-1.12 2.66 0 1.57 1.15 3.09 1.31 3.3.16.21 2.25 3.44 5.46 4.82.76.33 1.36.53 1.82.68.77.24 1.46.2 2.01.12.61-.09 1.9-.78 2.16-1.53.27-.75.27-1.39.19-1.53-.08-.13-.29-.21-.61-.37Z"/></svg>WhatsApp</a><br>
+  A.S.D. Yama Team · <a href="privacy-policy.html" target="_blank" rel="noopener">Privacy</a> · <a href="cookie-policy.html" target="_blank" rel="noopener">Cookie</a> · <a href="https://www.medusagym.it/">medusagym.it</a>
+</footer>
+</div><!-- /pagina -->
+
+<div class="sticky solo-aperta" id="sticky">
+  <a class="btn" href="#modulo" id="ctaSticky">10 giorni · 10 € · Prenota</a>
+  <a class="tel" href="tel:+393920708111" id="telSticky" aria-label="Chiamaci"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 006.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 013 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg></a>
+</div>
+
+<script>
+/* ======================= DATI PER VARIANTE ======================= */
+var V = window.VAR, CHIUSA = window.CHIUSA, ATTESA = window.ATTESA;
+var CFG = {
+  generale:     { corso:"",                        usp:["community","scelta","tecnici"], video:"trailer",   per:"ripartenza", rev:["massimiliano","francesco","patrizia","lucia","tiziano","eleonora"] },
+  google:       { corso:"",                        usp:["scelta","community","tecnici"], video:"trailer",   per:"ripartenza", rev:["massimiliano","francesco","patrizia","lucia","tiziano","eleonora"] },
+  giapagato:    { corso:"",                        usp:["community","scelta","tecnici"], video:"trailer",   per:"mollato",    rev:["patrizia","massimiliano","francesco","lucia","tiziano","eleonora"] },
+  obiezione:    { corso:"",                        usp:["community","scelta","tecnici"], video:"trailer",   per:"ripartenza", rev:["patrizia","francesco","massimiliano","lucia","tiziano","eleonora"] },
+  pugilato:     { corso:"Pugilato",                usp:["tecnici","community","scelta"], video:"andrea",    per:"sfogo",      rev:["francesco","massimiliano","eleonora","tiziano","patrizia","lucia"] },
+  kick:         { corso:"Kickboxing",              usp:["tecnici","community","scelta"], video:"trailer",   per:"sfogo",      rev:["francesco","massimiliano","eleonora","tiziano","patrizia","lucia"] },
+  functional:   { corso:"Functional",              usp:["community","scelta","tecnici"], video:"donatella_sala", per:"ripartenza", rev:["patrizia","lucia","massimiliano","francesco","tiziano","eleonora"] },
+  posturale:    { corso:"Posturale",               usp:["community","scelta","tecnici"], video:"trailer",   per:"dolce",      rev:["lucia","patrizia","massimiliano","tiziano","francesco","eleonora"] },
+  calisthenics: { corso:"Calisthenics",            usp:["scelta","community","tecnici"], video:"yvonne",    per:"ripartenza", rev:["eleonora","francesco","massimiliano","patrizia","tiziano","lucia"] },
+  senior:       { corso:"Active Senior (over 55)", usp:["community","tecnici","scelta"], video:"donatella", per:"dolce",      rev:["lucia","patrizia","massimiliano","tiziano","francesco","eleonora"] }
+};
+var VIDEO = {
+  trailer:        { src:"video/trailer-medusa.mp4",                    poster:"images/trailer-poster.webp" },
+  andrea:         { src:"ads-assets/v-andrea_pugilato-nim.mp4",        poster:"images/natale/poster-andrea.webp" },
+  donatella:      { src:"ads-assets/v-donatella_activesenior-nim.mp4", poster:"images/natale/poster-donatella.webp" },
+  donatella_sala: { src:"video/donatella-squat.mp4",                   poster:"images/donatella-squat-poster.jpg" },
+  yvonne:         { src:"video/yvonne-trapezio.mp4",                   poster:"images/corso-calisthenics.webp" }
+};
+var C = CFG[V] || CFG.generale;
+function $(id){ return document.getElementById(id); }
+var qs = new URLSearchParams(location.search);
+/* Provenienza della prima visita (UTM salvati da js/track.js), come nelle altre landing */
+(function(){ try { if (/(^|&)utm_/.test(location.search.slice(1))) return; var s = JSON.parse(sessionStorage.getItem("mg_utm") || "null"); if (!s) return; for (var k in s) if (/^utm_/.test(k) && s[k]) qs.set(k, s[k]); } catch(e){} })();
+var GRUPPI = { "acquisizione":"Acquisizione", "retargeting":"Retargeting" };
+
+function meta(tipo, nome, p){ try { if (typeof fbq === "function") fbq(tipo, nome, p || {}); } catch(e){} }
+
+/* --- ordine USP, recensioni e "per chi è" --- */
+(function(){
+  var box = $("usp"); C.usp.forEach(function(k){ box.appendChild(box.querySelector('[data-usp="' + k + '"]')); });
+  var g = $("rvGrid"); C.rev.forEach(function(k){ g.appendChild(g.querySelector('[data-r="' + k + '"]')); });
+  var pc = $("perchi"), hl = pc.querySelector('[data-p="' + C.per + '"]'); if (hl){ hl.setAttribute("data-hl",""); pc.insertBefore(hl, pc.firstChild); }
+  if (window.OGGI >= "2027-01-02"){ var n = $("notaRiapertura"); if (n) n.style.display = "none"; }
+})();
+
+/* --- video: caricato solo quando si avvicina, parte muto quando e' visibile --- */
+(function(){
+  var v = $("vid"), cfg = VIDEO[C.video] || VIDEO.trailer, caricato = false;
+  v.poster = cfg.poster;
+  function carica(){ if (caricato) return; caricato = true; v.src = cfg.src; }
+  if (!("IntersectionObserver" in window)) { carica(); return; }
+  new IntersectionObserver(function(es){ if (es[0].isIntersecting) carica(); }, { rootMargin:"600px" }).observe(v);
+  new IntersectionObserver(function(es){
+    if (es[0].isIntersecting && es[0].intersectionRatio > .5) { var p = v.play(); if (p && p.catch) p.catch(function(){}); } else v.pause();
+  }, { threshold:[0,.5,1] }).observe(v);
+  $("vidAudio").addEventListener("click", function(){
+    v.muted = !v.muted; this.textContent = v.muted ? "Attiva audio" : "Togli audio"; this.setAttribute("aria-pressed", String(!v.muted));
+    if (!v.muted) { carica(); v.play(); meta("trackCustom","VideoAudio",{ content_name:"riparti-in-10", video:C.video }); }
+  });
+})();
+
+/* --- CallClick, WhatsAppClick, CtaProva (stessi nomi delle altre landing) --- */
+document.addEventListener("click", function(e){
+  var a = e.target.closest && e.target.closest("a[href]"); if (!a) return;
+  var h = a.getAttribute("href") || "";
+  if (h.indexOf("tel:") === 0) meta("trackCustom","CallClick",{ corso:V, posizione:a.id || "pagina" });
+  else if (h.indexOf("wa.me") > -1) meta("trackCustom","WhatsAppClick",{ corso:V, posizione:a.id || "pagina" });
+  else if (h === "#modulo") meta("trackCustom","CtaProva",{ course:V, cta_target:"riparti-in-10", page:"/riparti-in-10", posizione:a.id || "pagina" });
+});
+
+/* --- barra fissa (mobile) e riquadro offerta (desktop): dopo la hero, nascosti quando si vede il modulo --- */
+(function(){
+  var bar = $("sticky"), side = $("sideBox"), vHero = true, vMod = false;
+  function agg(){ var on = !vHero && !vMod && !CHIUSA; bar.classList.toggle("show", on); side.classList.toggle("show", !vHero && !CHIUSA); }
+  if ("IntersectionObserver" in window){
+    new IntersectionObserver(function(e){ vHero = e[0].isIntersecting; agg(); }).observe($("ctaHero"));
+    new IntersectionObserver(function(e){ vMod = e[0].isIntersecting; agg(); }, { threshold:0.1 }).observe($("formcard"));
+  }
+})();
+
+/* --- modulo: corso di partenza per variante --- */
+var F = $("form");
+if (C.corso) $("corso").value = C.corso;
+function contatto(){ return F.querySelector('input[name="contatto"]:checked').value; }
+function testoBottone(){ return CHIUSA ? "Avvisami alla prossima" : ATTESA ? "Lasciaci il numero" : "Prenota i miei 10 giorni →"; }
+$("invia").textContent = testoBottone();
+
+/* --- stati: chiusa (dopo il 31/1) e posti esauriti (solo se finiscono davvero) --- */
+if (CHIUSA){
+  $("formTitolo").textContent = "Offerta chiusa";
+  $("formLead").textContent = "Riparti in 10 si è chiuso il 31 gennaio. Lasciaci i dati: ti avvisiamo alla prossima occasione.";
+  $("scarsita").style.display = "none";
+  meta("trackCustom","OffertaChiusaView",{ content_name:"riparti-in-10" });
+} else if (ATTESA){
+  $("formLead").textContent = "Posti di gennaio esauriti. Lascia il numero: ti scriviamo per primo se se ne libera uno.";
+  $("scarsita").textContent = "Posti esauriti. Lista d'attesa aperta fino al 31 gennaio.";
+  $("limHero").textContent = "Posti di gennaio esauriti · lista d'attesa aperta";
+  $("offerPosti").textContent = "Posti esauriti · lista d'attesa aperta";
+}
+
+/* --- prima del via (fino al 25/12): niente modulo, solo il numero --- */
+if (window.PRIMA){
+  var fa = $("formArea"); [].forEach.call(fa.children, function(c){ c.style.display = "none"; });
+  var pv = document.createElement("div"); pv.innerHTML = '<span class="lbl">Riparti<i>in 10</i></span><h2>Apre il 26 dicembre</h2><p>Le prenotazioni di Riparti in 10 aprono il 26 dicembre. Per informazioni chiamaci al <a href="tel:+393920708111">392 070 8111</a>.</p>'; fa.appendChild(pv);
+  var st = $("sticky"); if (st) st.style.display = "none";
+  var sb = $("sideBox"); if (sb) sb.style.display = "none";
+}
+
+/* --- filtro distanza --- */
+$("distanza").addEventListener("change", function(){
+  var v = this.value;
+  $("hintNonSo").classList.toggle("show", v === "nonso");
+  if (v === "no"){ $("formArea").style.display = "none"; $("chiuso").classList.add("show"); meta("trackCustom","FuoriZona",{ content_name:"riparti-in-10" }); }
+});
+$("indietro").addEventListener("click", function(){
+  $("chiuso").classList.remove("show"); $("formArea").style.display = ""; $("distanza").value = ""; $("hintNonSo").classList.remove("show");
+});
+
+/* --- invio al webhook Make (stessi campi dello scenario: domanda1..5 + note) --- */
+var LABEL_DISTANZA = { zona:"Abita o lavora in zona", metro:"Metro", nonso:"Da chiarire distanza", no:"No" };
+function mostraErrore(m){ var e = $("errore"); e.textContent = m; e.classList.add("show"); }
+
+F.addEventListener("submit", function(ev){
+  ev.preventDefault();
+  $("errore").classList.remove("show");
+  var nomeSolo = $("nome").value.trim(), cognome = $("cognome").value.trim();
+  var nome = (nomeSolo + " " + cognome).trim();
+  var email = $("email").value.trim(), tel = $("telefono").value.trim();
+  var dist = $("distanza").value, corso = $("corso").value, quando = $("quando").value, ct = contatto();
+
+  if (!nomeSolo) return mostraErrore("Scrivi il tuo nome.");
+  if (!cognome) return mostraErrore("Scrivi il tuo cognome.");
+  if (tel.replace(/\D/g,"").length < 8) return mostraErrore("Controlla il numero di telefono.");
+  if (email && !/^\S+@\S+\.\S+$/.test(email)) return mostraErrore("Controlla l'email, oppure lasciala vuota.");
+  if (!corso) return mostraErrore("Scegli cosa ti incuriosisce, anche \"Non so\".");
+  if (!quando) return mostraErrore("Dicci quando riesci ad allenarti.");
+  if (!dist) return mostraErrore("Dicci se riesci a raggiungerci.");
+  if (dist === "no") return;
+  if (!$("privacy").checked) return mostraErrore("Serve il consenso per poterti contattare.");
+
+  var ut = (qs.get("utm_term") || "").toLowerCase(), uc = (qs.get("utm_campaign") || "").toLowerCase();
+  var gruppo = GRUPPI[ut] || ut || uc || "-";
+  var annuncio = qs.get("utm_content") || "";
+
+  if ($("sito").value) return mostraConferma(nome, corso, ct); /* honeypot: bot */
+
+  var payload = {
+    campagna: CAMPAGNA,
+    nome: nome,
+    cognome: cognome,
+    email: email,
+    telefono: tel,
+    domanda1: corso,
+    domanda2: "Contatto preferito: " + ct,
+    domanda3: LABEL_DISTANZA[dist],
+    domanda4: "Si allena: " + quando,
+    domanda5: CHIUSA ? "OFFERTA CHIUSA (avvisare alla prossima)" : ATTESA ? "LISTA D'ATTESA" : "Riparti in 10 (10 giorni, 10 €) · attivare entro 3 giorni",
+    note: "Contatto: " + ct +
+          " | Gruppo: " + gruppo +
+          " | Annuncio: " + (annuncio || "-") +
+          " | Fonte: " + (qs.get("utm_source") || "-") + "/" + (qs.get("utm_medium") || "-") +
+          " | Campagna: " + (qs.get("utm_campaign") || "-") +
+          " | Pagina: riparti-in-10/" + V + (qs.get("corso") ? " (corso=" + qs.get("corso") + ")" : ""),
+    corso_scelto: corso,
+    corso_url: qs.get("corso") || "",
+    variante: V,
+    contatto_preferito: ct,
+    gruppo: gruppo,
+    ad: annuncio,
+    utm_source: qs.get("utm_source") || "",
+    utm_medium: qs.get("utm_medium") || "",
+    utm_campaign: qs.get("utm_campaign") || "",
+    utm_term: qs.get("utm_term") || "",
+    utm_content: annuncio,
+    data_ora: new Date().toISOString()
+  };
+
+  var btn = $("invia"); btn.disabled = true; btn.textContent = "Invio in corso...";
+  fetch(WEBHOOK, { method:"POST", mode:"no-cors", body:new URLSearchParams(payload) })
+    .then(function(){ mostraConferma(nome, corso, ct); })
+    .catch(function(){ btn.disabled = false; btn.textContent = testoBottone(); mostraErrore("Qualcosa non ha funzionato. Riprova o chiamaci al 392 070 8111."); });
+});
+
+function mostraConferma(nome, corso, ct){
+  var prima = nome.split(" ")[0], msgWa;
+  $("formArea").style.display = "none"; $("sticky").style.display = "none";
+  $("conferma").classList.add("show");
+  $("formcard").scrollIntoView({ behavior:"smooth", block:"start" });
+  if (CHIUSA || ATTESA){
+    $("confTitolo").textContent = CHIUSA ? "Grazie, " + prima : "Sei in lista d'attesa, " + prima;
+    $("confSub").textContent = CHIUSA ? "Riparti in 10 è chiuso: ti avvisiamo alla prossima occasione." : "Se si libera un posto, ti scriviamo per primo.";
+    $("voucherBox").style.display = "none";
+    msgWa = "Ciao, sono " + nome + ". Ho lasciato i dati per Riparti in 10.";
+  } else {
+    $("confTitolo").textContent = "Prenotato, " + prima + "!";
+    $("confSub").textContent = ct === "Telefonata" ? "Ti chiamiamo noi dal 392 070 8111 per fissare il primo giorno." : "Ti scriviamo noi su WhatsApp per fissare il primo giorno.";
+    $("vNome").textContent = nome; $("vCorso").textContent = corso;
+    if (ct === "Telefonata") $("vPassi").innerHTML = "1. Ti chiamiamo dal 392 070 8111: salva il numero.<br>2. Entro 3 giorni vieni in palestra e attivi i tuoi 10 giorni.<br>3. Il primo giorno ti accoglie un istruttore.";
+    msgWa = "Ciao, sono " + nome + ". Ho prenotato Riparti in 10 (" + corso + ").";
+  }
+  $("wa").href = "https://wa.me/" + WHATSAPP_NUM + "?text=" + encodeURIComponent(msgWa);
+
+  /* Conversione: solo a invio completato (non per lista d'attesa e offerta chiusa) */
+  if (!CHIUSA && !ATTESA){
+    try { if (window.mgConta) window.mgConta('modulo', 'landing'); } catch (e) {}
+    try { if (typeof gtag === "function") gtag("event","generate_lead",{ form_name:"riparti-in-10", content_category:corso }); } catch(e){}
+    meta("track","Lead",{ content_name:"riparti-in-10", content_category:corso, utm_content:qs.get("utm_content") || "nessuno", variante:V, contatto:ct });
+  }
+}
+</script>
+<script src="js/effects.js?v=4" defer></script>
+</body>
+</html>

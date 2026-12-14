@@ -7,7 +7,7 @@ const LINK_PAGE =
   '</sitemap.xml>; rel="sitemap"; type="application/xml", </llms.txt>; rel="describedby"; type="text/plain"';
 
 // Pagine senza versione Markdown (come nel vecchio middleware)
-const ESCLUSE = ['contatti', 'staff', 'cookie-policy', 'privacy-policy', 'settimana-omaggio', 'natale-in-movimento'];
+const ESCLUSE = ['contatti', 'staff', 'cookie-policy', 'privacy-policy', 'settimana-omaggio', 'natale-in-movimento', 'riparti-in-10'];
 
 // Redirect vecchi URL /corsi/:id/:slug -> pagina corso (stesso ordine di vercel.json)
 const CORSI = [
