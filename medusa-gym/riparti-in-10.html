@@ -363,6 +363,13 @@ select{background-image:linear-gradient(45deg,transparent 50%,#999 50%),linear-g
 .err.show{display:block}
 .hp{position:absolute;left:-9999px;opacity:0;height:0;width:0}
 #form .btn-g{width:100%;margin-top:1.1rem}
+.passi{display:flex;align-items:center;gap:.5rem;margin:1rem 0 .2rem;font-size:.78rem;color:var(--mut)}
+.passi span{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;border:1px solid rgba(255,255,255,.2);font:400 1rem/1 var(--fh)}
+.passi span.on{background:var(--g);border-color:var(--g);color:#041004}
+.passi i{width:28px;height:2px;background:rgba(255,255,255,.2)}
+.passi em{font-style:normal;margin-left:.4rem}
+.riep{display:flex;justify-content:space-between;align-items:center;gap:.6rem;margin-top:.8rem;padding:.7rem .9rem;border-radius:14px;background:rgba(57,255,20,.07);border:1px solid rgba(57,255,20,.3);font-size:.9rem}
+.riep button{background:none;border:0;color:var(--g);font:600 .85rem var(--fb);text-decoration:underline;cursor:pointer;min-height:36px}
 .oppure{margin-top:1rem;padding-top:.9rem;border-top:1px solid var(--bd);display:grid;gap:.5rem;text-align:center}
 .oppure b{font-size:.88rem}
 .oppure .btn{width:100%;font-family:var(--fb);font-size:.95rem;letter-spacing:0;font-weight:700;min-height:50px}
@@ -412,6 +419,11 @@ footer a{color:var(--txt2)}
   .price b{font-size:2rem}
 }
 
+.chat{box-shadow:0 0 0 1px rgba(37,211,102,.35),0 40px 90px -30px rgba(37,211,102,.35);border-color:rgba(37,211,102,.45)!important}
+.chat-f{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.7rem;padding:1rem;background:#1f2c33}
+.chat-f span{font-weight:650}
+.chat-f .btn{min-height:48px;font-family:var(--fb);font-size:.95rem;letter-spacing:0;font-weight:700;padding:.6rem 1.2rem}
+.chat-b .msg:nth-child(n+13){transition-delay:3s}
 /* ===== carattere (giro esperti 14/12) ===== */
 .stage::before{content:'10';position:absolute;z-index:0;left:-14%;top:-16%;font:400 clamp(15rem,62vw,30rem)/.8 var(--fh);color:transparent;-webkit-text-stroke:2px rgba(57,255,20,.38);pointer-events:none;letter-spacing:-.02em}
 .ph{z-index:1}
@@ -740,6 +752,7 @@ footer a{color:var(--txt2)}
   <div class="wrap">
     <span class="eyebrow rv">I dubbi</span>
     <h2 class="rv">Le domande che ci fanno <span class="o">su WhatsApp</span></h2>
+    <p class="sub rv">Le risposte che diamo ogni giorno a chi parte da zero.</p>
     <div class="chat rv" id="chat">
       <div class="chat-h"><img src="favicon-192.png" alt="" width="38" height="38" loading="lazy"><div><b>Medusa Gym</b><span>di solito risponde in giornata</span></div></div>
       <div class="chat-b">
@@ -755,7 +768,14 @@ footer a{color:var(--txt2)}
         <p class="msg a">Per questo, se sparisci, ti scriviamo noi. E sono 10 giorni, non un anno.<em>21:19</em></p>
         <p class="msg q">10 €? Dov'è la fregatura?<em>21:19</em></p>
         <p class="msg a">Nessuna. Preferiamo farti conoscere la palestra che convincerti a parole. E se dopo la prima lezione non fa per te, te li ridiamo.<em>21:20</em></p>
+        <p class="msg q">E poi mi spingete a fare l'abbonamento?<em>21:21</em></p>
+        <p class="msg a">No. Ti scriviamo per fissare il primo giorno e, se salti, per sapere come stai. Se ti è piaciuto scegli tu come continuare, se no ci salutiamo e basta.<em>21:21</em></p>
+        <p class="msg q">Perché i posti sono limitati?<em>21:22</em></p>
+        <p class="msg a">Perché il primo giorno ogni nuovo ha un istruttore che capisce da dove parte. Non possiamo prenderne troppi, e non possiamo garantirti che più avanti ci sia ancora posto.<em>21:22</em></p>
+        <p class="msg q">Cosa devo portare?<em>21:23</em></p>
+        <p class="msg a">Abbigliamento comodo, scarpe pulite, asciugamano e acqua. Guantoni e bendaggi te li prestiamo noi 🥊<em>21:23</em></p>
       </div>
+      <div class="chat-f"><span>Hai un'altra domanda?</span><a class="btn btn-wa" id="waChat" href="https://wa.me/393920708111" target="_blank" rel="noopener"><svg class="wa-ico" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path fill="currentColor" d="M16.04 3C8.86 3 3.03 8.82 3.03 16c0 2.3.6 4.53 1.74 6.5L3 29l6.68-1.74A12.94 12.94 0 0 0 16.04 29C23.2 29 29 23.18 29 16S23.2 3 16.04 3Zm0 23.62c-2 0-3.97-.54-5.68-1.56l-.41-.24-3.96 1.03 1.06-3.86-.27-.42a10.6 10.6 0 0 1-1.63-5.57c0-5.88 4.8-10.66 10.7-10.66 5.88 0 10.66 4.78 10.66 10.66 0 5.89-4.79 10.62-10.47 10.62Zm5.85-7.98c-.32-.16-1.9-.94-2.2-1.04-.29-.11-.5-.16-.72.16-.21.32-.83 1.04-1.01 1.25-.19.21-.37.24-.7.08-.32-.16-1.35-.5-2.58-1.6-.95-.85-1.6-1.9-1.78-2.22-.19-.32-.02-.5.14-.65.14-.15.32-.37.48-.56.16-.19.21-.32.32-.53.1-.21.05-.4-.03-.56-.08-.16-.72-1.73-.98-2.37-.26-.62-.53-.54-.72-.55h-.62c-.21 0-.56.08-.85.4-.29.32-1.12 1.09-1.12 2.66 0 1.57 1.15 3.09 1.31 3.3.16.21 2.25 3.44 5.46 4.82.76.33 1.36.53 1.82.68.77.24 1.46.2 2.01.12.61-.09 1.9-.78 2.16-1.53.27-.75.27-1.39.19-1.53-.08-.13-.29-.21-.61-.37Z"/></svg>Scrivila su WhatsApp</a></div>
     </div>
   </div>
 </section>
@@ -767,16 +787,9 @@ footer a{color:var(--txt2)}
     <h2>Domande frequenti</h2>
     <details class="fq"><summary>Quanto costa?</summary><p>10 € per 10 giorni su tutti i corsi. È l'unico costo: niente abbonamento, niente quote da aggiungere.</p></details>
     <details class="fq"><summary>E dopo i 10 giorni?</summary><p>Nessun rinnovo automatico, non paghi niente se non vuoi. Se ti è piaciuto scegli tu come continuare: gli abbonamenti partono da 46 € al mese. Trovi tutto nella pagina <a href="prezzi.html">Prezzi</a>.</p></details>
-    <details class="fq"><summary>Come funziona il rimborso?</summary><p>Se dopo la prima lezione non fa per te, lo dici al desk e ti ridiamo i 10 €. Nessuna domanda.</p></details>
     <details class="fq"><summary>Il posturale è compreso?</summary><p>Sì, nei 10 giorni puoi provare una lezione di ginnastica posturale con Gildo. Tutti gli altri corsi li provi quante volte vuoi.</p></details>
     <details class="fq"><summary>Vale anche per mio figlio?</summary><p>Sì, c'è anche Kick Kids, la kickboxing per ragazzi dai 9 ai 14 anni. Prenota con i tuoi dati e nel modulo scegli Kick Kids: ti diciamo noi giorni e orari.</p></details>
     <details class="fq"><summary>Entro quando devo venire?</summary><p>Si prenota per tutto gennaio, fino al 31. Dopo la prenotazione hai 3 giorni per venire in palestra e attivare i tuoi 10 giorni, altrimenti il posto passa a chi aspetta. Se prenoti prima del 2 gennaio, i 3 giorni partono dalla riapertura. Il 6 gennaio siamo chiusi.</p></details>
-    <details class="fq"><summary>Perché i posti sono limitati?</summary><p>Ai nuovi dedichiamo un'attenzione particolare: il primo giorno c'è un istruttore che capisce da dove parti. Per questo non possiamo prenderne troppi, e non possiamo garantirti che tornando più tardi ci siano ancora posti.</p></details>
-    <details class="fq"><summary>Serve un livello minimo?</summary><p>No. Si parte dal tuo livello, che sia zero o più. Nessuno ti butta sul ring il primo giorno.</p></details>
-    <details class="fq"><summary>Poi mi spingete a fare l'abbonamento?</summary><p>No. Ti scriviamo per fissare il primo giorno e, se salti, per sapere come stai. Se ti è piaciuto scegli tu come continuare, se no ci salutiamo e basta. Se preferisci una telefonata ai messaggi, lo scegli nel modulo.</p></details>
-    <details class="fq"><summary>Cosa devo portare?</summary><p>Abbigliamento comodo, scarpe da ginnastica pulite, un asciugamano e una bottiglia d'acqua. Guantoni e bendaggi te li prestiamo noi.</p></details>
-    <details class="fq"><summary>Posso venire con un amico?</summary><p>Sì, ognuno prenota i suoi 10 giorni con il modulo.</p></details>
-    <details class="fq"><summary>Che orari avete?</summary><p>Dal lunedì al venerdì 8:00-22:00, il sabato 9:00-17:00, con più di 40 lezioni a settimana. Gli orari completi sono nella pagina <a href="orari.html">Orari</a>.</p></details>
     <details class="fq"><summary>Dove siete?</summary><p>Via Quinto Sertorio 24, Roma, ad Appio Claudio, quadrante di Cinecittà. Vicini alle metro A Giulio Agricola e Subaugusta, e nelle vie intorno si parcheggia facilmente. <a href="come-arrivare.html">Come arrivare</a>.</p></details>
   </div>
 </section>
@@ -798,6 +811,8 @@ footer a{color:var(--txt2)}
 
         <form id="form" novalidate>
           <input class="hp" type="text" name="sito" id="sito" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <div class="passi" aria-hidden="true"><span class="on">1</span><i></i><span id="dot2">2</span><em id="passoTxt">Passo 1 di 2 · i tuoi contatti</em></div>
+          <div id="passo1">
           <div class="due">
             <div><label for="nome">Nome</label><input type="text" id="nome" name="nome" autocomplete="given-name" required></div>
             <div><label for="cognome">Cognome</label><input type="text" id="cognome" name="cognome" autocomplete="family-name" required></div>
@@ -810,6 +825,11 @@ footer a{color:var(--txt2)}
             <label><input type="radio" name="contatto" value="WhatsApp" checked> WhatsApp</label>
             <label><input type="radio" name="contatto" value="Telefonata"> Telefonata</label>
           </div>
+          <button class="btn btn-g" type="button" id="avanti">Blocca il mio posto &#8594;</button>
+          <p class="small">Ancora 3 domande veloci e hai finito.</p>
+          </div>
+          <div id="passo2" hidden>
+          <p class="riep"><span id="riepTxt"></span> <button type="button" id="modifica">Modifica</button></p>
 
           <label for="email">Email (facoltativa)</label>
           <input type="email" id="email" name="email" autocomplete="email" inputmode="email">
@@ -857,8 +877,9 @@ footer a{color:var(--txt2)}
           </label>
 
           <button class="btn btn-g" type="submit" id="invia">Prenota i miei 10 giorni &#8594;</button>
-          <p class="err" id="errore" role="alert"></p>
           <p class="small">10 €, unico costo. Se dopo la prima lezione non fa per te, te li ridiamo.</p>
+          </div>
+          <p class="err" id="errore" role="alert"></p>
           <div class="oppure">
             <b>Preferisci parlare?</b>
             <a class="btn btn-o" id="telForm" href="tel:+393920708111">Chiama il 392 070 8111</a>
@@ -1034,8 +1055,31 @@ $("indietro").addEventListener("click", function(){
 var LABEL_DISTANZA = { zona:"Abita o lavora in zona", metro:"Metro", nonso:"Da chiarire distanza", no:"No" };
 function mostraErrore(m){ var e = $("errore"); e.textContent = m; e.classList.add("show"); }
 
+/* --- modulo in due passaggi: prima i contatti, poi 3 domande --- */
+function passo1Ok(){
+  $("errore").classList.remove("show");
+  if (!$("nome").value.trim()) { mostraErrore("Scrivi il tuo nome."); return false; }
+  if (!$("cognome").value.trim()) { mostraErrore("Scrivi il tuo cognome."); return false; }
+  if ($("telefono").value.replace(/\D/g,"").length < 8) { mostraErrore("Controlla il numero di telefono."); return false; }
+  return true;
+}
+function vaiPasso(n){
+  $("passo1").hidden = n !== 1; $("passo2").hidden = n !== 2;
+  $("dot2").classList.toggle("on", n === 2);
+  $("passoTxt").textContent = n === 1 ? "Passo 1 di 2 · i tuoi contatti" : "Passo 2 di 2 · 3 domande veloci";
+  if (n === 2){ $("riepTxt").textContent = $("nome").value.trim() + " · " + $("telefono").value.trim() + " · " + contatto(); }
+}
+$("avanti").addEventListener("click", function(){
+  if (!passo1Ok()) return;
+  vaiPasso(2); meta("trackCustom","ModuloPasso1",{ content_name:"riparti-in-10", variante:V });
+  $("corso").focus({ preventScroll:true });
+});
+$("modifica").addEventListener("click", function(){ vaiPasso(1); $("nome").focus(); });
+$("avanti").textContent = CHIUSA ? "Avanti →" : ATTESA ? "Avanti →" : "Blocca il mio posto →";
+
 F.addEventListener("submit", function(ev){
   ev.preventDefault();
+  if ($("passo2").hidden){ $("avanti").click(); return; }
   $("errore").classList.remove("show");
   var nomeSolo = $("nome").value.trim(), cognome = $("cognome").value.trim();
   var nome = (nomeSolo + " " + cognome).trim();

@@ -3,7 +3,7 @@
    - dal / al: date di inizio e fine (ora di Roma). Fuori da queste date il blocco non compare.
    - se due offerte si sovrappongono vince la prima dell'elenco.
    Il blocco si inserisce da solo: in home dopo la striscia dei campioni, nelle altre pagine subito dopo l'intestazione.
-   Niente prezzi: la regola del sito resta valida anche qui. */
+   Niente prezzi, salvo eccezioni approvate da Lollo e scritte nell'offerta (Riparti in 10, 14/12/2026). */
 (function () {
   var SOLO_DATI = !!(document.currentScript && document.currentScript.hasAttribute('data-solo-dati'));
   var OFFERTE = [
@@ -46,20 +46,20 @@
       }
     }
     ,{
-      /* Riparti in 10 (gennaio 2027): front-end 10 giorni su tutti i corsi. Nel blocco del sito niente prezzo (regola del sito): il 10 € sta solo nella landing */
+      /* Riparti in 10 (gennaio 2027): front-end 10 giorni su tutti i corsi. Il 10 € si scrive anche qui (eccezione approvata da Lollo il 14/12) */
       id: 'riparti-in-10',
       dal: '2026-12-26T00:00:00+01:00',
       al: '2027-01-31T23:59:59+01:00',
       etichetta: 'Offerta del periodo',
-      titolo: 'Riparti in 10',
-      testo: 'Dieci giorni su tutti i corsi, con un istruttore che il primo giorno ti dice cosa fare e, se salti, ti scriviamo noi. Una lezione di posturale e Kick Kids compresi. Se dopo la prima lezione non fa per te, ti ridiamo quello che hai speso. Posti limitati per gennaio.',
+      titolo: 'Riparti in 10: 10 giorni a 10 €',
+      testo: 'Dieci giorni su tutti i corsi a 10 €, unico costo, con un istruttore che il primo giorno ti dice cosa fare e, se salti, ti scriviamo noi. Una lezione di posturale e Kick Kids compresi. Se dopo la prima lezione non fa per te, ti ridiamo i 10 €. Posti limitati per gennaio.',
       cta: 'Prenota i tuoi 10 giorni',
       href: '/riparti-in-10.html',
       fine: 'fino al 31 gennaio',
       uscita: {
-        titolo: '10 giorni per ripartire, {corso} compreso',
-        titoloGenerale: '10 giorni per ripartire da Medusa',
-        punti: ['Tutti i corsi per 10 giorni, il primo con un istruttore', 'Se dopo la prima lezione non fa per te, ti ridiamo quello che hai speso', 'Posti limitati per gennaio'],
+        titolo: '10 giorni a 10 €, {corso} compreso',
+        titoloGenerale: '10 giorni a 10 € per ripartire da Medusa',
+        punti: ['Tutti i corsi per 10 giorni, il primo con un istruttore', 'Se dopo la prima lezione non fa per te, ti ridiamo i 10 €', 'Posti limitati per gennaio'],
         cta: 'Prenota i tuoi 10 giorni',
         corsi: { 'kickboxing': 'kickboxing', 'pugilato': 'pugilato', 'active-senior': 'activesenior', 'functional-training': 'functional', 'sala-pesi': 'functional', 'ginnastica-posturale': 'posturale', 'calisthenics': 'calisthenics' }
       }
