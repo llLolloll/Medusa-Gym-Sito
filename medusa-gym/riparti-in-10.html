@@ -68,7 +68,17 @@ var WHATSAPP_NUM = "393920708111";
   window.ATTESA = !window.CHIUSA && (POSTI_ESAURITI || s === "esauriti");
   window.PRIMA = oggi < APERTURA && !q.has("test");
   var d = document.documentElement;
-  d.className = "v-" + v + (window.CHIUSA ? " chiusa" : "") + (window.ATTESA ? " attesa" : "");
+  /* tema "Binario 9 3/4" per le inserzioni a tema saga (gruppo separato su Meta): b1 binario, b2 lettera, b3 occorrente/ammissione.
+     Si accende con utm_content (es. "h1-binario", "h2-lettera", "h3-occorrente", "vl1-lettera", "vl2-binario") o con ?tema=b1|b2|b3.
+     Solo chi lo vede scarica css/tema-binario.css e i suoi font: la landing normale non cambia peso. */
+  var tc = ((q.get("tema") || "") + " " + (q.get("utm_content") || "")).toLowerCase(), tb = "";
+  if (/\bb3\b|occorrente|ammission/.test(tc)) tb = "b3"; else if (/\bb2\b|lettera/.test(tc)) tb = "b2"; else if (/\bb1\b|binario/.test(tc)) tb = "b1";
+  window.TEMA = tb;
+  d.className = "v-" + v + (window.CHIUSA ? " chiusa" : "") + (window.ATTESA ? " attesa" : "") + (tb ? " tema-b tb-" + tb : "");
+  if (tb) {
+    ["cinzel-decorative-700-latin","cinzel-latin"].forEach(function(f){ var p = document.createElement("link"); p.rel = "preload"; p.as = "font"; p.type = "font/woff2"; p.crossOrigin = "anonymous"; p.href = "fonts/binario/" + f + ".woff2"; document.head.appendChild(p); });
+    var c = document.createElement("link"); c.rel = "stylesheet"; c.href = "css/tema-binario.css?v=1"; document.head.appendChild(c);
+  }
   /* foto della testata per variante (foto nuove, mai usate altrove) */
   var FOTO = { generale:"gruppo-donne", google:"gruppo-donne", giapagato:"pausa", obiezione:"seduta", pugilato:"andrea-pao", kick:"kick-guantoni",
                functional:"functional", posturale:"posturale", calisthenics:"calisthenics", senior:"reception" };
@@ -124,6 +134,8 @@ h2 em,h1 em{font-style:normal;color:var(--g)}
 .v-posturale [data-v]:not([data-v~=posturale]),
 .v-calisthenics [data-v]:not([data-v~=calisthenics]),
 .v-senior [data-v]:not([data-v~=senior]){display:none!important}
+html:not(.tema-b) .crest,html:not(.tema-b) [data-tb],.tb-b1 [data-tb]:not([data-tb~=b1]),.tb-b2 [data-tb]:not([data-tb~=b2]),.tb-b3 [data-tb]:not([data-tb~=b3]),.tema-b .eyebrow .nb{display:none!important}
+.tema-b .eyebrow [data-tb],.tema-b h1 [data-tb]{display:inline}.tema-b .lead[data-tb]{display:block}
 .solo-chiusa{display:none!important}
 .chiusa .solo-chiusa{display:revert!important}
 .chiusa .solo-aperta{display:none!important}
@@ -636,7 +648,8 @@ body{font-weight:400}
 <section class="hero" id="hero">
   <div class="wrap">
     <div class="hero-txt">
-      <span class="eyebrow">Riparti in 10 · Roma Cinecittà</span>
+      <div class="crest" aria-hidden="true"><span class="sc"><img src="logo-a-s.webp" alt="" width="300" height="349" loading="lazy" decoding="async"></span><b>Scuola di Fight &amp; Fitness Medusa</b><i>Plus quam palaestra, familia</i></div>
+      <span class="eyebrow"><span class="nb">Riparti in 10 · Roma Cinecittà</span><span data-tb="b1 b2 b3">Binario 9 ¾ · Roma Cinecittà</span></span>
       <a class="gpill" href="#recensioni"><i>&#9733;&#9733;&#9733;&#9733;&#9733;</i>4,8 su Google · 100+ recensioni</a>
       <h1>
         <span data-v="generale">Riparti in <span class="o">10</span> giorni.<span class="l2">Stavolta non da solo</span></span>
@@ -649,6 +662,9 @@ body{font-weight:400}
         <span data-v="posturale">Schiena <span class="o">rigida</span> dopo le feste?<span class="l2">Riparti con calma</span></span>
         <span data-v="calisthenics">Pensi di dover essere <span class="o">già</span> allenato?<span class="l2">Si parte dalle basi</span></span>
         <span data-v="senior">Muoversi <span class="o">senza</span> fretta,<span class="l2">con persone della tua età</span></span>
+        <span data-tb="b1">Binario 9 ¾<span class="l2">passa una volta sola. E a Medusa passa a gennaio.</span></span>
+        <span data-tb="b2">La lettera è arrivata<span class="l2">Ti aspettiamo: dieci giorni su tutti i corsi.</span></span>
+        <span data-tb="b3">Hai un posto a Medusa<span class="l2">Scarpe, asciugamano, borraccia. La bacchetta non serve.</span></span>
       </h1>
       <p class="lead" data-v="generale">10 giorni su tutti i corsi, in gruppi dove entrano pochi nuovi alla volta: l'istruttore ti segue meglio. E se sparisci, ti scriviamo noi.</p>
       <p class="lead" data-v="google">Tutti i corsi per 10 giorni, pochi nuovi per lezione, a due passi dalla metro Giulio Agricola.</p>
@@ -660,6 +676,9 @@ body{font-weight:400}
       <p class="lead" data-v="posturale">Una lezione di posturale con Gildo è compresa, e per 10 giorni provi anche tutti gli altri corsi, al tuo ritmo.</p>
       <p class="lead" data-v="calisthenics">Calisthenics con Yvonne Rivellini. Nella sua lezione entrano pochi nuovi alla volta, poi per 10 giorni provi anche tutti gli altri corsi.</p>
       <p class="lead" data-v="senior">Active Senior, la ginnastica dolce over 55 con Donatella. Si parte piano, e nessuno ti mette fretta.</p>
+      <p class="lead" data-tb="b1">Dieci giorni su tutti i corsi, a 10 €. Partenza entro gennaio. Se dopo la prima lezione non fa per te, ti ridiamo i 10 €.</p>
+      <p class="lead" data-tb="b2">È per chi rimanda da settembre. Dieci giorni su tutti i corsi a 10 €, e se dopo la prima lezione non fa per te, ti ridiamo i 10 €.</p>
+      <p class="lead" data-tb="b3">Dieci giorni su tutti i corsi a 10 €. I guantoni te li prestiamo noi. Se dopo la prima lezione non fa per te, ti ridiamo i 10 €.</p>
 
       <div class="deal" aria-label="L'offerta">
         <span><b>10</b>giorni</span>

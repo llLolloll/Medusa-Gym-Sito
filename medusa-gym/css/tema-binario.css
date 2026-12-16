@@ -1,0 +1,110 @@
+/* GENERATO da tools/build_tema_binario.py: non modificare a mano */
+@font-face{font-family:'Cinzel';src:url(../fonts/binario/cinzel-latin.woff2) format('woff2');font-weight:400 900;font-display:swap}
+@font-face{font-family:'Cinzel Decorative';src:url(../fonts/binario/cinzel-decorative-700-latin.woff2) format('woff2');font-weight:700;font-display:swap}
+@font-face{font-family:'IM Fell English';src:url(../fonts/binario/im-fell-english-italic-latin.woff2) format('woff2');font-style:italic;font-weight:400;font-display:swap}
+
+html.tema-b{--g:#E2C27A;--g-soft:#F6E3A1;--bg:#110909;--s1:#190E0F;--s2:#221314;--txt:#F3E6C4;--txt2:rgba(243,230,196,.84);--mut:rgba(243,230,196,.6);--bd:rgba(226,194,122,.2);
+  --fh:'Cinzel',Georgia,serif;--oro:#E2C27A;--oro2:#F6E3A1;--bord:#7D1520;--cera:#A3121C;--perg:#F3E6C4;--ink:#3A2A14}
+html.tema-b body{background:radial-gradient(ellipse 70% 38% at 50% 0%,rgba(226,194,122,.13),transparent 70%),radial-gradient(ellipse 80% 60% at 100% 30%,rgba(125,21,32,.28),transparent 70%),var(--bg)}
+html.tema-b h1,html.tema-b h2,html.tema-b h3{letter-spacing:.01em}
+html.tema-b h2{font-size:clamp(2rem,6.4vw,3.3rem);line-height:1.04;font-weight:700}
+html.tema-b .eyebrow{font-family:'Cinzel',Georgia,serif;letter-spacing:.24em}
+html.tema-b .lead,html.tema-b .tb-it{font-family:'IM Fell English',Georgia,serif;font-style:italic;font-size:1.2em;line-height:1.45}
+
+/* testata */
+html.tema-b .hero h1>[data-v],html.tema-b .hero .lead[data-v]{display:none!important}
+html.tema-b .hero h1{font-family:'Cinzel Decorative','Cinzel',Georgia,serif;font-weight:700;font-size:clamp(2.5rem,10.5vw,5.4rem);line-height:1;
+  background:linear-gradient(180deg,#FFF1C2 0%,#E2C27A 45%,#9B7A3A 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 3px 0 rgba(0,0,0,.5))}
+html.tema-b .hero h1 .l2{font-family:'IM Fell English',Georgia,serif;font-style:italic;font-weight:400;font-size:.42em;line-height:1.25;margin-top:.5rem;letter-spacing:0;color:var(--perg);-webkit-text-fill-color:var(--perg);filter:none}
+html.tema-b .hero h1 .o{background:none;color:inherit;padding:0;-webkit-text-fill-color:transparent}
+.crest{display:none}
+html.tema-b .crest{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;column-gap:.9rem;align-items:center;margin-bottom:1.2rem}
+html.tema-b .crest .sc{grid-row:1/3;width:64px;aspect-ratio:5/6;display:grid;place-items:center;position:relative;background:linear-gradient(160deg,#F6E3A1,#C9A96A 50%,#9B7A3A);clip-path:polygon(0 0,100% 0,100% 60%,50% 100%,0 60%);filter:drop-shadow(0 6px 10px rgba(0,0,0,.5))}
+html.tema-b .crest .sc::before{content:"";position:absolute;inset:3px;background:linear-gradient(160deg,#2a1214,#0e0606);clip-path:polygon(0 0,100% 0,100% 60%,50% 100%,0 60%)}
+html.tema-b .crest .sc img{position:relative;width:74%;height:auto;margin-top:-14%}
+html.tema-b .crest b{align-self:end;font-family:'Cinzel',Georgia,serif;font-weight:700;font-size:.74rem;letter-spacing:.18em;line-height:1.3;text-transform:uppercase;color:var(--oro2)}
+html.tema-b .crest i{align-self:start;font-family:'IM Fell English',Georgia,serif;font-size:.95rem;color:var(--oro)}
+@media (min-width:900px){html.tema-b .crest .sc{width:84px}html.tema-b .crest b{font-size:.82rem}}
+
+/* bottoni: nastro rosso e oro come nelle inserzioni (WhatsApp resta verde) */
+html.tema-b .btn-g,html.tema-b .hd-cta{background:linear-gradient(180deg,#B3172A,#8D0D18);color:#F6E3A1;box-shadow:0 0 0 1px #C9A96A,0 14px 30px rgba(0,0,0,.45);font-family:'Cinzel',Georgia,serif;font-weight:700;letter-spacing:.08em}
+html.tema-b .btn-g:hover{background:linear-gradient(180deg,#C21D31,#9A111D)}
+
+/* prezzo come ceralacca */
+html.tema-b .price{background:radial-gradient(circle at 35% 30%,#D2283A,#A3121C 55%,#6E0A12)!important;color:#F6E3A1!important;box-shadow:0 0 0 3px rgba(201,169,106,.55),0 14px 28px rgba(0,0,0,.55),inset 0 -5px 10px rgba(0,0,0,.35)!important}
+html.tema-b .price span{background:none}
+html.tema-b .price b{font-family:'Cinzel',Georgia,serif;font-weight:900;font-size:1.7rem;letter-spacing:-.02em}
+html.tema-b .price small{font-family:'Cinzel',Georgia,serif;font-size:.62rem}
+
+/* foto in cornice dorata, leggermente seppiata */
+html.tema-b .ph,html.tema-b .strip,html.tema-b .tm{border-color:#C9A96A}
+html.tema-b .hero .ph{box-shadow:0 0 0 2px #C9A96A,0 0 0 6px #1a0e0f,0 0 0 7px rgba(201,169,106,.6),0 30px 60px rgba(0,0,0,.55)}
+html.tema-b .hero .ph img{filter:sepia(.35) saturate(.85) contrast(1.05)}
+
+/* biglietto del binario al posto del calendario */
+html.tema-b .cal{background:linear-gradient(160deg,#F6EAD0,#E2CC98);color:var(--ink);border:1px solid #C9A96A;box-shadow:0 18px 40px rgba(0,0,0,.5)}
+html.tema-b .cal *{color:var(--ink)}
+html.tema-b .cal .days i{border-color:rgba(58,42,20,.3);background:rgba(255,255,255,.25)}
+
+/* modulo in pergamena */
+html.tema-b #form{background:linear-gradient(170deg,#F6EAD0,#E9D6A8);color:var(--ink);border:1px solid #C9A96A;border-radius:18px;padding:1.1rem}
+html.tema-b #form *{border-color:rgba(58,42,20,.25)}
+html.tema-b #form label,html.tema-b #form p,html.tema-b #form h2,html.tema-b #form h3,html.tema-b #form legend,html.tema-b #form span,html.tema-b #form small{color:var(--ink)}
+html.tema-b #form a:not(.btn){color:#7D1520}
+html.tema-b #form .btn-g,html.tema-b #form .btn-g span{color:#F6E3A1}
+html.tema-b #form input,html.tema-b #form select,html.tema-b #form textarea{background:#FFF9EA;color:var(--ink);border-color:rgba(58,42,20,.35)}
+
+/* icone svg col verde scritto nel codice */
+html.tema-b [fill="#39FF14"]{fill:#E2C27A}
+html.tema-b [stroke="#39FF14"]{stroke:#E2C27A}
+html.tema-b .btn{font-size:1.02rem;letter-spacing:.05em}
+
+/* polvere dorata leggera, solo css */
+html.tema-b .hero{position:relative}
+html.tema-b .hero::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.55;
+  background-image:radial-gradient(1.5px 1.5px at 12% 18%,#F6E3A1,transparent),radial-gradient(1px 1px at 78% 12%,#F6E3A1,transparent),radial-gradient(2px 2px at 64% 42%,rgba(246,227,161,.8),transparent),radial-gradient(1px 1px at 30% 70%,#F6E3A1,transparent),radial-gradient(1.5px 1.5px at 88% 78%,rgba(246,227,161,.7),transparent),radial-gradient(1px 1px at 46% 90%,#F6E3A1,transparent)}
+@media (prefers-reduced-motion:reduce){html.tema-b *{animation-name:none!important}}
+
+/* verde -> oro (automatico) */
+html.tema-b{--g:#E2C27A}
+html.tema-b body{background:radial-gradient(ellipse 70% 45% at 15% 0%,rgba(226,194,122,.08),transparent 70%),var(--bg)}
+html.tema-b body::before{background-image:linear-gradient(rgba(226,194,122,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(226,194,122,.06) 1px,transparent 1px)}
+html.tema-b .btn-g{box-shadow:5px 5px 0 #F2F2F2,0 14px 34px rgba(226,194,122,.25)}
+html.tema-b .btn-o{border:1px solid rgba(226,194,122,.5)}
+html.tema-b header.top img{filter:drop-shadow(0 0 12px rgba(226,194,122,.45))}
+html.tema-b .hero h1 .l2{text-shadow:0 0 34px rgba(226,194,122,.35)}
+html.tema-b .deal{border:1px solid rgba(226,194,122,.45);background:rgba(226,194,122,.06)}
+html.tema-b .deal span+span{border-left:1px solid rgba(226,194,122,.3)}
+html.tema-b .lim::before{box-shadow:0 0 0 4px rgba(226,194,122,.18);animation-name:pulse-b}
+@keyframes pulse-b{50%{box-shadow:0 0 0 8px rgba(226,194,122,0)}}
+html.tema-b.chiusa-msg{border:1px solid rgba(226,194,122,.45);background:rgba(226,194,122,.07)}
+html.tema-b .ph{box-shadow:0 40px 90px -30px rgba(226,194,122,.3)}
+html.tema-b .days i{animation-name:dayOn-b}
+@keyframes dayOn-b{0%,4%{background:rgba(255,255,255,.03);color:var(--mut);border-color:rgba(255,255,255,.14);box-shadow:none}
+  6%,88%{background:var(--g);color:#041004;border-color:var(--g);box-shadow:0 0 14px rgba(226,194,122,.45)}
+  95%,100%{background:rgba(255,255,255,.03);color:var(--mut);border-color:rgba(255,255,255,.14);box-shadow:none}}
+html.tema-b .price{box-shadow:0 0 0 6px rgba(226,194,122,.15),0 16px 34px rgba(226,194,122,.3)}
+html.tema-b .mq span{border:1px solid rgba(226,194,122,.35);background:rgba(226,194,122,.05)}
+html.tema-b /* ============ 4. OFFERTA ============ */
+.offer{border:1px solid rgba(226,194,122,.5);background:radial-gradient(ellipse 80% 60% at 100% 0%,rgba(226,194,122,.16),transparent 60%),linear-gradient(135deg,rgba(255,255,255,.07),rgba(255,255,255,.01)),#0e0e0e;box-shadow:0 0 0 1px rgba(226,194,122,.15) inset,0 40px 90px -40px rgba(226,194,122,.45)}
+html.tema-b .big{text-shadow:0 0 40px rgba(226,194,122,.35)}
+html.tema-b .stack .n{border:1px solid rgba(226,194,122,.45)}
+html.tema-b .seal{border:1px dashed rgba(226,194,122,.6);background:rgba(226,194,122,.06)}
+html.tema-b .tl::before{background:linear-gradient(var(--g),rgba(226,194,122,.15))}
+html.tema-b .tl .dd{border:1px solid rgba(226,194,122,.5)}
+html.tema-b .video{box-shadow:0 30px 70px -30px rgba(226,194,122,.35)}
+html.tema-b .perchi article[data-hl]{border-color:rgba(226,194,122,.6);background:rgba(226,194,122,.07)}
+html.tema-b .rv-score{border:1px solid rgba(226,194,122,.45);background:rgba(226,194,122,.06)}
+html.tema-b details.fq a{border-bottom:1px solid rgba(226,194,122,.45)}
+html.tema-b .formcard{border:1px solid rgba(226,194,122,.5);box-shadow:0 40px 90px -40px rgba(226,194,122,.45)}
+html.tema-b .seg label:has(input:checked){background:rgba(226,194,122,.12)}
+html.tema-b .scarsita::before{box-shadow:0 0 0 4px rgba(226,194,122,.2)}
+html.tema-b .riep{background:rgba(226,194,122,.07);border:1px solid rgba(226,194,122,.3)}
+html.tema-b .voucher{background:rgba(226,194,122,.05)}
+@media (max-width:899px){html.tema-b .hd-cta{border:1px solid rgba(226,194,122,.5)}}
+html.tema-b /* ===== carattere (giro esperti 14/12) ===== */
+.stage::before{-webkit-text-stroke:2px rgba(226,194,122,.38)}
+@media (min-width:900px){html.tema-b .sidepill{border:1px solid rgba(226,194,122,.4)}}
+html.tema-b .tl li.rv.in .dd{box-shadow:0 0 0 4px rgba(226,194,122,.12)}
+@media (hover:hover){html.tema-b .tl .box:hover,html.tema-b .usp article:hover,html.tema-b .fear:hover,html.tema-b .rv-q:hover{border-color:rgba(226,194,122,.35)}}
+@media (min-width:900px){html.tema-b .deal{border-color:rgba(226,194,122,.7);box-shadow:0 18px 50px -18px rgba(226,194,122,.45)}}
