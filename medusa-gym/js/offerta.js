@@ -52,14 +52,14 @@
       al: '2027-01-31T23:59:59+01:00',
       etichetta: 'Offerta del periodo',
       titolo: 'Riparti in 10: 10 giorni a 10 €',
-      testo: 'Dieci giorni su tutti i corsi a 10 €, unico costo, con un istruttore che il primo giorno ti dice cosa fare e, se salti, ti scriviamo noi. Una lezione di posturale e Kick Kids compresi. Se dopo la prima lezione non fa per te, ti ridiamo i 10 €. Posti limitati per gennaio.',
+      testo: 'Dieci giorni su tutti i corsi a 10 €, unico costo, in lezioni dove entrano pochi nuovi alla volta, così l\'istruttore ti segue meglio e, se salti, ti scriviamo noi. Una lezione di posturale e Kick Kids compresi. Se dopo la prima lezione non fa per te, ti ridiamo i 10 €. Posti limitati per gennaio.',
       cta: 'Prenota i tuoi 10 giorni',
       href: '/riparti-in-10.html',
       fine: 'fino al 31 gennaio',
       uscita: {
         titolo: '10 giorni a 10 €, {corso} compreso',
         titoloGenerale: '10 giorni a 10 € per ripartire da Medusa',
-        punti: ['Tutti i corsi per 10 giorni, il primo con un istruttore', 'Se dopo la prima lezione non fa per te, ti ridiamo i 10 €', 'Posti limitati per gennaio'],
+        punti: ['Tutti i corsi per 10 giorni, pochi nuovi per lezione', 'Se dopo la prima lezione non fa per te, ti ridiamo i 10 €', 'Posti limitati per gennaio'],
         cta: 'Prenota i tuoi 10 giorni',
         corsi: { 'kickboxing': 'kickboxing', 'pugilato': 'pugilato', 'active-senior': 'activesenior', 'functional-training': 'functional', 'sala-pesi': 'functional', 'ginnastica-posturale': 'posturale', 'calisthenics': 'calisthenics' }
       }
