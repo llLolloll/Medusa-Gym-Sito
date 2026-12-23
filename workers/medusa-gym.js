@@ -170,6 +170,7 @@ async function conta(request, env) {
     return new Response(null, { status: 400 });
   }
   const e = pulisci(d.e, 20);
+  if (e === 'inp') return salvaTocco(d, env);
   if (!EVENTI_CONTA.includes(e)) return new Response(null, { status: 400 });
   const riga = { e, p: pulisci(d.p, 80) || '/', c: pulisci(d.c, 60), dove: pulisci(d.dove, 30) };
   const giorno = new Date(Date.now() + 3600 * 1000).toISOString().slice(0, 10); // ora italiana (circa)
@@ -178,6 +179,44 @@ async function conta(request, env) {
   if (env.CONSENSI) await env.CONSENSI.put(chiave, '1', { metadata: riga, expirationTtl: 60 * 60 * 24 * 400 });
   else console.log('conta', JSON.stringify(riga));
   return new Response(null, { status: 204, headers: { 'cache-control': 'no-store' } });
+}
+
+// Risposta al tocco (INP) sui telefoni veri: solo millisecondi, fase, elemento, pagina, campagna e giorno.
+// Chiave: inp:giorno:ms:fase:3d:elemento:campagna:pagina:casuale. Si cancella da sola dopo 90 giorni.
+const FASI = ['attesa', 'codice', 'disegno'];
+async function salvaTocco(d, env) {
+  const ms = Math.round(Number(d.ms)), f = pulisci(d.f, 10);
+  if (!(ms > 0 && ms <= 60000) || !FASI.includes(f)) return new Response(null, { status: 400 });
+  const giorno = new Date(Date.now() + 3600 * 1000).toISOString().slice(0, 10);
+  const chiave = ['inp', giorno, ms, f, d.fx ? 1 : 0, pulisci(d.dove, 40), pulisci(d.c, 60), pulisci(d.p, 80) || '/', Date.now().toString(36) + Math.random().toString(36).slice(2, 6)].join(':');
+  if (env.CONSENSI) await env.CONSENSI.put(chiave, '1', { expirationTtl: 60 * 60 * 24 * 90 });
+  return new Response(null, { status: 204, headers: { 'cache-control': 'no-store' } });
+}
+async function reportTocco(env, dal, prove, esc) {
+  const righe = [];
+  let cursor;
+  if (env.CONSENSI) do {
+    const r = await env.CONSENSI.list({ prefix: 'inp:', cursor });
+    for (const k of r.keys) {
+      const q = k.name.split(':');
+      if (q.length !== 9 || q[1] < dal || q[6].startsWith('test') !== prove) continue;
+      righe.push({ ms: +q[2], f: q[3], fx: q[4], dove: q[5], p: q[7] });
+    }
+    cursor = r.list_complete ? null : r.cursor;
+  } while (cursor);
+  const tab = (nome, chiave) => {
+    const m = {};
+    for (const r of righe) (m[chiave(r)] = m[chiave(r)] || []).push(r);
+    const fila = Object.entries(m).map(([k, v]) => {
+      const o = v.map((x) => x.ms).sort((a, b) => a - b);
+      const fasi = FASI.map((f) => [f, v.filter((x) => x.f === f).length]).sort((a, b) => b[1] - a[1]);
+      return { k, n: o.length, p75: o[Math.ceil(o.length * 0.75) - 1], lenti: Math.round(100 * o.filter((x) => x > 200).length / o.length), fase: fasi[0][0] };
+    }).sort((a, b) => b.n - a.n).slice(0, 30);
+    return '<h2>Tocco: ' + nome + '</h2><table><tr><th>' + nome + '</th><th>Visite</th><th>Ms (p75)</th><th>Oltre 200 ms</th><th>Fase lenta</th></tr>' +
+      fila.map((x) => '<tr><td>' + esc(x.k || '(nessuno)') + '</td><td>' + x.n + '</td><td><b>' + x.p75 + '</b></td><td>' + x.lenti + '%</td><td>' + x.fase + '</td></tr>').join('') + '</table>';
+  };
+  return '<h1 style="margin-top:48px">Risposta al tocco sui telefoni</h1><p>Il tocco più lento di una visita su due, su Android. Obiettivo di Google: p75 sotto 200 ms. Con meno di 30 visite il numero è solo indicativo. Misure: ' + righe.length + (prove ? ' (solo prove)' : '') + '.</p>' +
+    tab('Totale', () => 'Tutte le pagine') + tab('Pagina', (r) => r.p) + tab('Scena 3D', (r) => (r.fx === '1' ? 'attiva' : 'non attiva')) + tab('Elemento', (r) => r.dove);
 }
 
 // Report: /api/conta/report?k=CHIAVE&giorni=30 (chiave in wrangler.jsonc, vars.CONTA_CHIAVE)
@@ -222,6 +261,7 @@ async function reportConta(url, env) {
     tab('Per campagna (utm_campaign)', ord(somma((r) => r.c)), 'Campagna') +
     tab('Per pagina', ord(somma((r) => r.p)), 'Pagina') +
     tab('Per punto della pagina', ord(somma((r) => r.dove)), 'Dove') +
+    (await reportTocco(env, dal, url.searchParams.get('prove') === '1', esc)) +
     '</body></html>';
   return new Response(html, { headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store', 'x-robots-tag': 'noindex' } });
 }

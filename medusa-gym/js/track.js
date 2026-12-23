@@ -34,15 +34,53 @@
 
   /* Contatore anonimo del sito (senza cookie, vale per tutti i visitatori anche senza consenso):
      solo evento, pagina, punto della pagina e campagna utm. Niente id, niente dati del modulo. */
-  function conta(e, dove) {
+  function conta(e, dove, extra) {
     try {
       var c = ''; try { c = (JSON.parse(sessionStorage.getItem('mg_utm') || '{}').utm_campaign) || ''; } catch (x) {}
-      var b = JSON.stringify({ e: e, p: location.pathname.replace(/\.html$/, '') || '/', c: c, dove: dove || '' });
+      var d = { e: e, p: location.pathname.replace(/\.html$/, '') || '/', c: c, dove: dove || '' };
+      if (extra) for (var k in extra) d[k] = extra[k];
+      var b = JSON.stringify(d);
       if (navigator.sendBeacon) navigator.sendBeacon('/api/conta', new Blob([b], { type: 'application/json' }));
       else fetch('/api/conta', { method: 'POST', body: b, keepalive: true, headers: { 'content-type': 'application/json' } });
     } catch (x) {}
   }
   window.mgConta = conta; /* le pagine con un modulo chiamano mgConta('modulo') dopo l'invio riuscito */ /* usabile dalle pagine: mgTrack('nome_evento', {parametro: 'valore'}) */
+
+  /* Risposta al tocco (INP), anonima e senza cookie: su telefono, in una visita di pagina su due, manda una volta sola
+     il tocco piu' lento: millisecondi, fase, tipo di elemento, pagina. Mai testi, mai id di chi visita.
+     Una su due per non consumare le scritture gratuite dell'archivio. Funziona dove il browser lo misura (Chrome su Android). */
+  (function () {
+    try {
+      if (!window.PerformanceObserver || !window.PerformanceEventTiming || !('interactionId' in PerformanceEventTiming.prototype)) return;
+      if (!matchMedia('(hover: none) and (pointer: coarse)').matches) return;
+      var prova = /[?&]utm_campaign=test/.test(location.search);
+      if (!prova && Math.random() >= 0.5) return;
+      var peggio = null, mandato = false;
+      var nome = function (el) {
+        if (!el || !el.closest) return 'sconosciuto';
+        var b = el.closest('a,button,summary,input,select,textarea,label') || el;
+        return b.tagName.toLowerCase() + '.' + (b.id || (b.classList && b.classList[0]) || place(b));
+      };
+      var leggi = function (voci) {
+        voci.forEach(function (x) {
+          if (!x.interactionId || (peggio && x.duration <= peggio.ms)) return;
+          var prima = x.processingStart - x.startTime, codice = x.processingEnd - x.processingStart, dopo = x.duration - prima - codice;
+          peggio = { ms: Math.round(x.duration), f: prima >= codice && prima >= dopo ? 'attesa' : codice >= dopo ? 'codice' : 'disegno', dove: nome(x.target) };
+        });
+      };
+      var po = new PerformanceObserver(function (l) { leggi(l.getEntries()); });
+      po.observe({ type: 'event', buffered: true, durationThreshold: 16 });
+      var manda = function () {
+        if (mandato) return;
+        leggi(po.takeRecords());
+        if (!peggio) return;
+        mandato = true;
+        conta('inp', peggio.dove, { ms: peggio.ms, f: peggio.f, fx: window.__fx ? 1 : 0 });
+      };
+      document.addEventListener('visibilitychange', function () { if (document.hidden) manda(); });
+      addEventListener('pagehide', manda);
+    } catch (x) {}
+  })();
 
   /* Meta Pixel: eventi personalizzati per i pubblici di retargeting.
      fbq esiste solo dopo il consenso marketing, quindi senza consenso non parte nulla.
