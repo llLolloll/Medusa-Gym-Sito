@@ -816,7 +816,7 @@ body{font-weight:400}
     <h2 class="rv">I tuoi 10 giorni,<br><span class="o">uno alla volta</span></h2>
     <ol class="tl">
       <li class="rv"><div class="dd"><b>OGGI</b><small>30 SEC</small></div><div class="box"><div class="tx"><h3>Prenoti in 30 secondi</h3><p>Lasci nome e numero e scegli se preferisci un messaggio WhatsApp o una telefonata. Ti scriviamo noi dal 392 070 8111.</p></div></div></li>
-      <li class="rv"><div class="dd"><b>3</b><small>GIORNI</small></div><div class="box"><div class="tx"><h3>Vieni e attivi</h3><p>Entro 3 giorni passi in palestra e attivi i tuoi 10 giorni. <span id="notaRiapertura">Se prenoti prima del 2 gennaio, i 3 giorni partono dalla riapertura.</span></p></div></div></li>
+      <li class="rv"><div class="dd"><b>3</b><small>GIORNI</small></div><div class="box"><div class="tx"><h3>Vieni e attivi</h3><p>Entro 3 giorni passi in palestra e attivi i tuoi 10 giorni. <span class="notaRiapertura">Se prenoti prima del 4 gennaio, i 3 giorni partono da lunedì 4, il primo giorno di gennaio in cui siamo aperti.</span></p></div></div></li>
       <li class="rv hot w"><div class="dd"><b>1</b><small>GIORNO</small></div><div class="box"><img src="images/riparti/primo-giorno-s.webp" srcset="images/riparti/primo-giorno-s.webp 427w, images/riparti/primo-giorno.webp 800w" sizes="(min-width:900px) 1100px, 92vw" width="800" height="1200" loading="lazy" decoding="async" alt="Un istruttore di Medusa Gym spiega l'allenamento alla lavagna" style="aspect-ratio:16/9;object-position:50% 35%"><div class="tx"><h3>Il primo giorno non sei da solo</h3><p>Entri in una lezione di gruppo con pochi nuovi: l'istruttore capisce da dove parti e ti dice cosa fare. In sala pesi, la tua scheda è costruita su di te.</p></div></div></li>
       <li class="rv"><div class="dd"><b>2-9</b><small>GIORNI</small></div><div class="box"><img src="images/riparti/functional-s.webp" srcset="images/riparti/functional-s.webp 640w, images/riparti/functional.webp 1200w" sizes="(min-width:900px) 540px, 92vw" width="1200" height="800" loading="lazy" decoding="async" alt="Una lezione di functional a Medusa Gym"><div class="tx"><h3>Provi quello che vuoi</h3><p>Tutti i corsi, negli orari che hai. Più di 40 lezioni a settimana.</p><div class="chips"><span>Kickboxing</span><span>Pugilato</span><span>Sala pesi</span><span>Functional</span><span>Calisthenics</span><span>Active Senior</span><span>Autodifesa</span><span>Kick Kids</span><span>Posturale · 1 volta</span></div></div></div></li>
       <li class="rv"><div class="dd"><b>?</b><small>SE SALTI</small></div><div class="box"><div class="tx"><h3>Ti scriviamo noi</h3><p>Se non ti vediamo per qualche giorno, ce ne accorgiamo.</p><div class="wa-msg"><small>Medusa Gym</small>Ciao! Sono tre giorni che non ti vediamo, tutto bene? Domani alle 19 c'è functional, ti teniamo il posto?<em>12:40 ✓✓</em></div></div></div></li>
@@ -930,7 +930,7 @@ body{font-weight:400}
     <details class="fq"><summary>E dopo i 10 giorni?</summary><p>Nessun rinnovo automatico, non paghi niente se non vuoi. Se ti è piaciuto scegli tu come continuare: gli abbonamenti partono da 46 € al mese. Trovi tutto nella pagina <a href="prezzi.html" target="_blank" rel="noopener">Prezzi</a>.</p></details>
     <details class="fq"><summary>Il posturale è compreso?</summary><p>Sì, nei 10 giorni puoi provare una lezione di ginnastica posturale con Gildo. Tutti gli altri corsi li provi quante volte vuoi.</p></details>
     <details class="fq"><summary>Vale anche per mio figlio?</summary><p>Sì, c'è anche Kick Kids, la kickboxing per ragazzi dai 9 ai 14 anni. Prenota con i tuoi dati e nel modulo scegli Kick Kids: ti diciamo noi giorni e orari.</p></details>
-    <details class="fq"><summary>Entro quando devo venire?</summary><p>Si prenota per tutto gennaio, fino al 31. Dopo la prenotazione hai 3 giorni per venire in palestra e attivare i tuoi 10 giorni, altrimenti il posto passa a chi aspetta. Se prenoti prima del 2 gennaio, i 3 giorni partono dalla riapertura. Il 6 gennaio siamo chiusi. Se i posti finiscono prima, lo scriviamo su questa pagina e apriamo una lista d'attesa.</p></details>
+    <details class="fq"><summary>Entro quando devo venire?</summary><p>Si prenota per tutto gennaio, fino al 31. Dopo la prenotazione hai 3 giorni per venire in palestra e attivare i tuoi 10 giorni, altrimenti il posto passa a chi aspetta. <span class="notaRiapertura">Se prenoti prima del 4 gennaio, i 3 giorni partono da lunedì 4, il primo giorno di gennaio in cui siamo aperti. </span>Il 6 gennaio siamo chiusi. Se i posti finiscono prima, lo scriviamo su questa pagina e apriamo una lista d'attesa.</p></details>
     <details class="fq"><summary>Dove siete?</summary><p>Via Quinto Sertorio 24, Roma, ad Appio Claudio, quadrante di Cinecittà. Vicini alle metro A Giulio Agricola e Subaugusta, e nelle vie intorno si parcheggia facilmente. <a href="come-arrivare.html" target="_blank" rel="noopener">Come arrivare</a>.</p></details>
     </div>
     <p class="faq-more">Non trovi la tua domanda? <a href="#modulo" id="faqPrenota">Prenota e chiedila all'istruttore il primo giorno &#8594;</a></p>
@@ -1110,7 +1110,7 @@ function meta(tipo, nome, p){ try { if (typeof fbq === "function") fbq(tipo, nom
   var box = $("usp"); C.usp.forEach(function(k){ box.appendChild(box.querySelector('[data-usp="' + k + '"]')); });
   var g = $("rvGrid"); C.rev.forEach(function(k){ g.appendChild(g.querySelector('[data-r="' + k + '"]')); });
   var pc = $("perchi"), hl = pc.querySelector('[data-p="' + C.per + '"]'); if (hl){ hl.setAttribute("data-hl",""); pc.insertBefore(hl, pc.firstChild); }
-  if (window.OGGI >= "2027-01-02"){ var n = $("notaRiapertura"); if (n) n.style.display = "none"; }
+  if (window.OGGI >= "2027-01-04"){ [].forEach.call(document.querySelectorAll(".notaRiapertura"), function(n){ n.style.display = "none"; }); }
 })();
 
 /* --- video: caricato solo quando si avvicina, parte muto quando e' visibile --- */
@@ -1304,6 +1304,7 @@ function mostraConferma(nome, corso, ct){
     $("confSub").textContent = ct === "Telefonata" ? "Ti chiamiamo noi dal 392 070 8111 per fissare il primo giorno." : "Ti scriviamo noi su WhatsApp per fissare il primo giorno.";
     $("vNome").textContent = nome; $("vCorso").textContent = corso;
     if (ct === "Telefonata") $("vPassi").innerHTML = "1. Ti chiamiamo dal 392 070 8111: salva il numero.<br>2. Entro 3 giorni vieni in palestra e attivi i tuoi 10 giorni.<br>3. Il primo giorno l'istruttore capisce da dove parti.";
+    if (window.OGGI < "2027-01-04") $("vPassi").innerHTML = $("vPassi").innerHTML.replace("Entro 3 giorni vieni in palestra e attivi", "I 10 giorni sono di gennaio: da lunedì 4 hai 3 giorni per venire in palestra e attivare");
     msgWa = "Ciao, sono " + nome + ". Ho prenotato Riparti in 10 (" + corso + ").";
   }
   $("wa").href = "https://wa.me/" + WHATSAPP_NUM + "?text=" + encodeURIComponent(msgWa);
