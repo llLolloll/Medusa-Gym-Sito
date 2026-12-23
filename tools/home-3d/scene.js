@@ -118,7 +118,14 @@ async function loadModels(mobile) {
 }
 
 // pausa tra un pezzo e l'altro della costruzione: il telefono resta reattivo al tocco mentre la scena nasce
-const nap = () => (window.scheduler && window.scheduler.yield ? window.scheduler.yield() : new Promise((r) => setTimeout(r, 0)));
+// Precedenza ai tocchi (INP, 23/12): dopo ogni tocco o tasto la scena salta qualche fotogramma e rimanda
+// i lavori di costruzione, cosi' il telefono risponde subito a chi tocca la pagina.
+let calmUntil = 0;
+const QUIET = 300;
+['pointerdown', 'keydown'].forEach((e) => addEventListener(e, () => { calmUntil = performance.now() + QUIET; }, { capture: true, passive: true }));
+addEventListener('pointercancel', () => { calmUntil = 0; }, { capture: true, passive: true });   // il dito sta scorrendo, non toccando: la scena riparte subito
+const calm = () => new Promise((r) => { const w = () => { const left = calmUntil - performance.now(); if (left > 0) setTimeout(w, left); else r(); }; w(); });
+const nap = async () => { await (window.scheduler && window.scheduler.yield ? window.scheduler.yield() : new Promise((r) => setTimeout(r, 0))); await calm(); };
 
 // ANTEPRIMA: dopo il pugno il guantone si dissolve davvero, a chiazze, con il bordo che brucia di verde;
 // ogni pezzo che sparisce diventa una scintilla (stesso rumore nel guantone e nelle particelle, quindi nascono proprio da dove sparisce).
@@ -485,6 +492,7 @@ export async function start() {
     requestAnimationFrame(loop);
     const raw = now - last, dt = Math.max(0, Math.min(0.05, raw / 1000)); last = now; const t = now / 1000; frame++;
     if (document.hidden) return;
+    if (now < calmUntil - QUIET + 160) return;   // subito dopo un tocco: prima si disegna la risposta della pagina
     if (lost) { if (now - lostAt > 4000) rollback(); return; }
     if (needAnchors) computeAnchors();
     const y = window.scrollY; still = y === lastY ? still + dt : 0;
@@ -617,7 +625,7 @@ export async function start() {
   requestAnimationFrame(loop);
   // il resto del mondo (ring, attrezzi, corridoio, campioni, gong) nasce adesso, un pezzo per volta nei momenti liberi
   const idle = () => new Promise((r) => (window.requestIdleCallback ? requestIdleCallback(() => r(), { timeout: 500 }) : setTimeout(r, 80)));
-  for (const fn of W.later) { await idle(); if (dead) return; let z = null; try { z = fn(); } catch (e) { console.error(e); } await nap(); if (z) await comp(z); }
+  for (const fn of W.later) { await idle(); await calm(); if (dead) return; let z = null; try { z = fn(); } catch (e) { console.error(e); } await nap(); if (z) await comp(z); }
   window.__fxBuilt = true;
 }
 start();
