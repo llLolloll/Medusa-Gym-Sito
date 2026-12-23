@@ -22,21 +22,7 @@ ZONES = {
    ("Si trova parcheggio se arrivo in auto da Cinecittà Due?", "Sì, si parcheggia in tutta la zona intorno alla palestra e ci sono numerosi garage nelle vicinanze."),
    ("Cosa porto alla prima lezione?", "Abbigliamento comodo, un asciugamano e un lucchetto per l'armadietto. " + WA),
   ]},
- "palestra-tuscolana": {
-  "chk": [
-   "<b>Recensioni vere.</b> 4,8 su 5 su Google, con oltre 100 recensioni dei soci.",
-   "<b>Dalla Tuscolana a due passi.</b> Dalla fermata Cinecittà della metro A è una fermata fino a Subaugusta; nelle vie intorno passano le linee bus 451, 520, 548, 557 e 590.",
-   "<b>Orari lunghi.</b> Dal lunedì al venerdì dalle 8 alle 22, il sabato dalle 9 alle 17.",
-   "<b>Prima provi.</b> La prima lezione è gratuita e senza impegno, poi scegli tra <a href=\"abbonamenti.html\">ONE, OPEN e FAMILY</a>.",
-   "<b>Un ambiente familiare.</b> Più che una palestra, una famiglia: ti seguono sempre gli stessi istruttori.",
-  ],
-  "faq": [
-   ("C’è una palestra vicino a Via Tuscolana?", "Sì. Medusa Gym è in Via Quinto Sertorio 24, a Cinecittà, a pochi minuti da Via Tuscolana."),
-   ("Come arrivo dalla fermata Cinecittà della metro A?", "Dalla fermata Cinecittà sono circa 1,2 km a piedi (16 minuti), oppure una fermata di metro fino a Subaugusta e poi circa 6 minuti a piedi."),
-   ("Cinecittà Studios è lontano dalla palestra?", "Gli studi cinematografici di Via Tuscolana 1055 distano circa 1,3 km, 18 minuti a piedi. Distanze stimate con Google Maps."),
-   ("Quali autobus passano vicino alla palestra?", "Nelle vie intorno passano le linee 451, 520, 548, 557 e 590. Se arrivi in auto, si parcheggia in zona e ci sono numerosi garage nelle vicinanze."),
-   ("Come posso provare la palestra?", WA),
-  ]},
+ # palestra-tuscolana: testi e FAQ stanno solo in build_pillars.py (riscritti il 23/12/2026)
  "palestra-quadraro-appio-claudio": {
   "chk": [
    "<b>Metro A diretta.</b> Da Porta Furba-Quadraro sono 3 fermate fino a Giulio Agricola, da Lucio Sestio una sola: poi circa 5 minuti a piedi.",

@@ -208,6 +208,24 @@ def steps(items):
     return s + '</ol>'
 
 
+def table(head, rows):
+    """tabella con intestazioni di riga e di colonna (stile .cmp)"""
+    s = '<div class="cmp-wrap rv"><table class="cmp" style="min-width:0"><thead><tr>' + ''.join(f'<th scope="col">{h}</th>' for h in head) + '</tr></thead><tbody>'
+    for r in rows:
+        s += f'<tr><th scope="row">{r[0]}</th>' + ''.join(f'<td>{c}</td>' for c in r[1:]) + '</tr>'
+    return s + '</tbody></table></div>'
+
+
+def photos(items):
+    """tre foto in fila; per ognuna: file grande, alt, didascalia, misure e larghezza del file piccolo (-s) e del grande"""
+    s = '<div class="strip rv" style="margin-bottom:2rem">'
+    for src, alt, cap, w, h, big in items:
+        small = src.replace('.webp', '-s.webp')
+        s += (f'<figure><img src="{small}" srcset="{small} {w}w, {src} {big}w" sizes="(max-width:900px) 50vw, 33vw" '
+              f'width="{w}" height="{h}" loading="lazy" decoding="async" alt="{alt}"><figcaption>{cap}</figcaption></figure>')
+    return s + '</div>'
+
+
 def chk(items):
     return '<ul class="chk">' + ''.join(f'<li><b>{b}</b> {t}</li>' for b, t in items) + '</ul>'
 
@@ -242,44 +260,64 @@ PAGES = {}
 # ------------------------------------------------------------------ TUSCOLANA
 PAGES['palestra-tuscolana.html'] = dict(
     title='Palestra Tuscolana Roma: kickboxing, pesi e prova gratis',
-    desc='Palestra zona Tuscolana? Medusa Gym è ad Appio Claudio, quadrante di Cinecittà, a 5 minuti dalla metro Giulio Agricola. Kickboxing, pesi, functional. Prova gratis.',
-    og='Palestra Tuscolana Roma: kickboxing, pesi e prova gratis', ogdesc='Palestra zona Tuscolana? Medusa Gym è ad Appio Claudio, quadrante di Cinecittà, a 5 minuti dalla metro Giulio Agricola. Kickboxing, pesi, functional. Prova gratis.',
+    desc='Palestra in zona Tuscolana ad Appio Claudio, quadrante di Cinecittà, vicino alla metro Giulio Agricola. Scheda pesi gratuita, 3 ring, 4,8 su Google.',
+    og='Palestra Tuscolana Roma: kickboxing, pesi e prova gratis', ogdesc='Palestra in zona Tuscolana ad Appio Claudio, quadrante di Cinecittà, vicino alla metro Giulio Agricola. Scheda pesi gratuita, 3 ring, 4,8 su Google.',
     service='Palestra zona Tuscolana, Roma', crumb='Palestra Tuscolana',
     img='images/luoghi/tuscolana-1.webp', alt='Via Tuscolana a Roma: marciapiede alberato con negozi, fermata del bus e piste ciclabili', stack=(('images/luoghi/tuscolana-2.webp','Via Tuscolana all&rsquo;altezza degli studi di Cinecitt&agrave;, Roma','Cinecitt&agrave;','55% 50%'),('images/luoghi/tuscolana-1.webp','Via Tuscolana a Roma: marciapiede alberato con negozi e fermata del bus','Via Tuscolana','50% 50%')),
     eyebrow='Zona Tuscolana &middot; Roma',
     h1='Palestra <span class="o">Tuscolana</span>', h1s='A pochi minuti da Via Tuscolana e dalla metro A',
-    lead='Cerchi una palestra nella zona della Tuscolana? Medusa Gym &egrave; in Via Quinto Sertorio 24, a Cinecitt&agrave;: sala pesi con scheda gratuita, sport da combattimento, functional, calisthenics e ginnastica posturale, tutto nello stesso posto. La metro A ti porta qui senza cambi.',
+    lead='Medusa Gym &egrave; una palestra in zona Tuscolana, in Via Quinto Sertorio 24, ad Appio Claudio, quadrante di Cinecitt&agrave;. Dalla fermata Giulio Agricola, sulla Tuscolana, sono circa 5 minuti a piedi. Trovi sala pesi con scheda gratuita, 3 ring per kickboxing e pugilato, functional, calisthenics e ginnastica posturale.',
     facts=['<b>Metro A</b> Giulio Agricola, 5 min', 'Subaugusta, 6 min', 'Lun-Ven 8-22', 'Sab 9-17'],
     tag='Sotto casa, se abiti<br>sulla Tuscolana', anchor='arrivare', anchor_label='Come arrivare',
     wa='Ciao Medusa Gym! Abito in zona Tuscolana e vorrei prenotare una prova gratuita.',
     sections=[
-        section('arrivare', 'Come arrivare', 'Dalla Tuscolana a Medusa Gym',
-                'Siamo a poca distanza dalla Via Tuscolana, ben collegati con la metro A, i bus e anche in auto.',
-                steps([('Metro A', 'Dalla fermata Cinecitt&agrave; (in Via Tuscolana) &egrave; una fermata fino a Subaugusta, poi pochi passi. A piedi sono circa 1,2 km.'),
-                       ('Da Lucio Sestio e Numidio Quadrato', 'Una o due fermate fino a Giulio Agricola, la pi&ugrave; vicina alla palestra: circa 5 minuti a piedi.'),
-                       ('Bus', 'Nelle vie intorno passano le linee 451, 520, 548, 557 e 590, con fermate a pochi minuti a piedi.'),
-                       ('Auto', 'Si parcheggia in tutta la zona intorno alla palestra e ci sono numerosi garage nelle vicinanze.')]) +
-                '<p class="note rv">Indicazioni dettagliate, quartiere per quartiere, nella pagina <a href="come-arrivare.html">come arrivare</a>.</p>'),
         section('cosa-trovi', 'Cosa trovi', 'Una palestra completa, non solo fitness',
-                'Dalla sala pesi al ring: scegli quello che ti serve, oppure combina pi&ugrave; discipline con la formula OPEN.',
+                '550 mq con sala pesi, sala sacchi, sala corsi e 3 ring. Scegli quello che ti serve, oppure combina pi&ugrave; discipline con la formula OPEN.',
+                photos([('images/gal-sala-pesi.webp', 'Sala pesi di Medusa Gym in zona Tuscolana: macchine e panche', 'Sala pesi', 480, 360, 900),
+                        ('images/gal-sacchi.webp', 'Sala sacchi di Medusa Gym per kickboxing e pugilato', 'Sala sacchi', 480, 617, 1050),
+                        ('images/ring-verde.webp', 'Uno dei 3 ring di Medusa Gym, ad Appio Claudio', 'Uno dei 3 ring', 640, 853, 1080)]) +
                 guides([('corsi/sala-pesi.html', 'Sala pesi', 'Scheda gratuita su misura', 'Macchine, bilancieri e rack, aperta dalle 8 alle 22.'),
-                        ('corsi/kickboxing.html', 'Kickboxing', 'Dal primo giorno al ring', 'Lezioni di mattina, pausa pranzo e sera. Sparring facoltativo.'),
+                        ('corsi/kickboxing.html', 'Kickboxing', 'Dal primo giorno al ring', 'Lezioni in pausa pranzo (13.30) e la sera. Sparring facoltativo.'),
                         ('corsi/pugilato.html', 'Pugilato', 'Tecnica e fiato', 'Con un tecnico FPI, anche di sabato.'),
                         ('corsi/functional-training.html', 'Functional', 'Forza per la vita reale', 'Gruppi da massimo 15 persone, tutti i livelli.'),
                         ('corsi/calisthenics.html', 'Calisthenics', 'Dalla prima trazione alle skill', 'Gruppi base, avanzato e misto.'),
                         ('corsi/ginnastica-posturale.html', 'Posturale', 'Schiena e movimento', 'Valutazione iniziale e piccoli gruppi.')])),
+        section('arrivare', 'Come arrivare', 'Da dove parti sulla Tuscolana',
+                'La metro A segue la Tuscolana: trova la tua fermata e guarda quanto ci metti. Da tutte arrivi senza cambi.',
+                table(('Se parti da', 'Come arrivi'),
+                      [('Giulio Agricola', '400 metri a piedi, circa 5 minuti'),
+                       ('Subaugusta', '450 metri a piedi, circa 6 minuti'),
+                       ('Lucio Sestio', '1 fermata fino a Giulio Agricola, poi 5 minuti a piedi'),
+                       ('Numidio Quadrato', '2 fermate fino a Giulio Agricola, poi 5 minuti a piedi'),
+                       ('Porta Furba-Quadraro', '3 fermate fino a Giulio Agricola, poi 5 minuti a piedi'),
+                       ('Cinecitt&agrave;', '1 fermata fino a Subaugusta, poi 6 minuti a piedi'),
+                       ('Anagnina', '2 fermate fino a Subaugusta, poi 6 minuti a piedi')]) +
+                chk([('In bus.', 'Nelle vie intorno passano le linee 451, 520, 548, 557 e 590.'),
+                     ('In auto.', 'Si parcheggia in tutta la zona intorno alla palestra e ci sono numerosi garage nelle vicinanze.')]) +
+                '<p class="note rv">Indicazioni dettagliate, quartiere per quartiere, nella pagina <a href="come-arrivare.html">come arrivare</a>.</p>'),
+        section('quando', 'Quando', 'Che cosa puoi fare alla tua ora',
+                'La sala pesi &egrave; sempre aperta negli orari della palestra: dal luned&igrave; al venerd&igrave; dalle 8 alle 22, il sabato dalle 9 alle 17.',
+                table(('Momento', 'Corsi e orari'),
+                      [('Mattina', '<a href="corsi/pugilato.html">Pugilato</a>: lun, mer e ven 8.30<br><a href="corsi/active-senior.html">Active Senior</a>: mar e gio 9.30<br><a href="corsi/ginnastica-posturale.html">Posturale</a>: lun, mar, gio e ven 10.30'),
+                       ('Pausa pranzo', '<a href="corsi/kickboxing.html">Kickboxing</a>: lun, mer e ven 13.30<br><a href="corsi/functional-training.html">Functional</a>: mar e gio 13.30<br>Pugilato: mar e gio 14.00'),
+                       ('Pomeriggio', '<a href="corsi/calisthenics.html">Calisthenics</a>: lun e ven 16.00<br><a href="corsi/kickboxing-ragazzi.html">Kickboxing Kids 9-14</a>: mar e gio 17.30'),
+                       ('Dopo il lavoro', 'Kickboxing: lun, mer e ven 18.00; dal lun al ven 20.30<br>Functional: lun, mar, gio e ven 19.15<br>Pugilato: mar e gio 19.00'),
+                       ('Sabato', 'Pugilato: 14.00')]) +
+                '<p class="note rv">Qui trovi solo una parte delle lezioni e gli orari possono cambiare: il palinsesto completo &egrave; nella pagina <a href="orari.html">orari</a>.</p>'),
         section('perche', 'Perch&eacute; noi', 'Perch&eacute; scegliere Medusa Gym',
                 None,
-                chk([('Recensioni vere.', '4,8 su 5 su Google, con oltre 100 recensioni dei soci.'),
-                     ('Orari lunghi.', 'Dal luned&igrave; al venerd&igrave; dalle 8 alle 22, il sabato dalle 9 alle 17.'),
-                     ('Prima provi.', 'La prima lezione &egrave; gratuita e senza impegno, poi scegli tra <a href="abbonamenti.html">ONE, OPEN e FAMILY</a>.'),
-                     ('Spazi curati.', 'Spogliatoi separati uomo e donna, con docce e armadietti.'),
-                     ('Un ambiente familiare.', 'Pi&ugrave; che una palestra, una famiglia: ti seguono sempre gli stessi istruttori.')])),
+                chk([('3 ring, non uno.', 'Se cerchi boxe o kickboxing in zona Tuscolana, qui ti alleni su ring veri e in sala sacchi, anche se parti da zero.'),
+                     ('Ti alleni con chi vince.', 'In sala trovi <a href="alessia-muroni.html">Alessia Muroni</a>, pluricampionessa mondiale WAKO PRO, e il <a href="team-last-round.html">Team Last Round</a>.'),
+                     ('Ti conosciamo per nome.', 'Ti seguono sempre gli stessi istruttori: li trovi tutti nella pagina <a href="istruttori.html">istruttori</a>.'),
+                     ('Ti cambi qui.', '<a href="palestra-spogliatoi-docce.html">Spogliatoi separati</a> uomo e donna, con docce e armadietti.'),
+                     ('Prezzi chiari.', 'Da 46 &euro; al mese con il ONE, da 60 &euro; con l&rsquo;OPEN, da 25 &euro; a testa con il FAMILY per lo stesso nucleo familiare. Tutto nella pagina <a href="prezzi.html">prezzi</a>.')])),
     ],
-    faq=[('C&rsquo;&egrave; una palestra vicino a Via Tuscolana?', 'S&igrave;. Medusa Gym &egrave; in Via Quinto Sertorio 24, a Cinecitt&agrave;, a pochi minuti da Via Tuscolana: dalla fermata Cinecitt&agrave; della metro A &egrave; una fermata fino a Subaugusta.'),
-         ('Qual &egrave; la fermata della metro pi&ugrave; vicina?', 'Giulio Agricola della metro A, a circa 5 minuti a piedi. Subaugusta &egrave; a circa 6 minuti.'),
-         ('Che corsi ci sono nella palestra?', 'Sala pesi, kickboxing, pugilato, autodifesa PATH, functional training, calisthenics, ginnastica posturale e Active Senior, pi&ugrave; Kickboxing Kids 9-14.'),
-         ('Si trova parcheggio?', 'S&igrave;, si parcheggia in tutta la zona intorno alla palestra e ci sono numerosi garage nelle vicinanze.'),
+    faq=[('C&rsquo;&egrave; una palestra vicino a Via Tuscolana?', 'S&igrave;. Medusa Gym &egrave; in Via Quinto Sertorio 24, ad Appio Claudio, quadrante di Cinecitt&agrave;: circa 5 minuti a piedi dalla fermata Giulio Agricola della metro A, che &egrave; sulla Tuscolana.'),
+         ('Dove si fanno boxe e kickboxing in zona Tuscolana?', 'A Medusa Gym trovi corsi di pugilato e di kickboxing per principianti e per chi ha gi&agrave; esperienza, con 3 ring e una sala sacchi. Lo sparring &egrave; facoltativo e per le prime lezioni guantoni e protezioni li mettiamo noi.'),
+         ('Quanto costa l&rsquo;abbonamento a Medusa Gym?', 'Gli abbonamenti partono da 46 &euro; al mese con il ONE (una disciplina, in tutti i suoi orari) e da 60 &euro; al mese con l&rsquo;OPEN (tutte le discipline e la sala pesi). Per persone dello stesso nucleo familiare il FAMILY parte da 25 &euro; al mese a testa. Il prezzo esatto dipende dalla durata che scegli; la prima lezione &egrave; gratuita. <a href="prezzi.html">Tutti i prezzi</a>'),
+         ('Come arrivo dalla fermata Cinecitt&agrave; della metro A?', 'Dalla fermata Cinecitt&agrave; sono circa 1,2 km a piedi (16 minuti), oppure una fermata di metro fino a Subaugusta e poi circa 6 minuti a piedi.'),
+         ('Cinecitt&agrave; Studios &egrave; lontano dalla palestra?', 'Gli studi cinematografici di Via Tuscolana 1055 distano circa 1,3 km, 18 minuti a piedi. Distanze stimate con Google Maps.'),
+         ('Posso allenarmi in pausa pranzo o dopo il lavoro?', 'S&igrave;. Ci sono lezioni alle 13.30 e alle 14.00 e corsi la sera, e la sala pesi &egrave; aperta fino alle 22 dal luned&igrave; al venerd&igrave;. Il sabato siamo aperti dalle 9 alle 17, la domenica &egrave; chiuso.'),
          ('Come posso provare la palestra?', 'La prima lezione &egrave; gratuita e va prenotata su WhatsApp al 392 070 8111 o dal modulo sul sito.')],
 )
 
