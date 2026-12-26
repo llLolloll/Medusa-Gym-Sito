@@ -54,6 +54,7 @@ async function gestisci(request, env) {
     // --- Registro dei consensi cookie (banner CookieConsent, js/consenso.js) ---
     if (path === '/api/consenso') return registraConsenso(request, env);
     if (path === '/api/conta') return conta(request, env);
+    if (path === '/api/lead') return inoltraLead(request, url);
     if (path === '/api/conta/report') return reportConta(url, env);
 
     // --- Redirect fissi ---
@@ -156,6 +157,29 @@ async function registraConsenso(request, env) {
 // Una chiave per evento nel KV "CONSENSI" con prefisso "conta:", i dati stanno nei metadati; si cancella da sola dopo 13 mesi.
 const EVENTI_CONTA = ['whatsapp', 'telefono', 'modulo'];
 const pulisci = (v, n) => String(v || '').toLowerCase().replace(/[^a-z0-9/_.-]/g, '').slice(0, n);
+
+// --- Invio del modulo a Make con esito vero ---
+// Dal browser la risposta di Make non si legge (no-cors): se Make rifiuta, la pagina direbbe "Prenotato" lo stesso.
+// Passando da qui la pagina sa se Make ha accettato. Nessun dato del lead viene salvato o scritto nei log.
+const WEBHOOK_LEAD = 'https://hook.eu1.make.com/s68xfskoce7ts9meiag1zf9lc3ws1hwl';
+async function inoltraLead(request, url) {
+  const esito = (status, corpo) => new Response(JSON.stringify(corpo), { status, headers: { 'content-type': 'application/json', 'cache-control': 'no-store' } });
+  if (request.method !== 'POST') return new Response(null, { status: 405, headers: { Allow: 'POST' } });
+  const origine = request.headers.get('origin');
+  if (origine && origine !== url.origin) return esito(403, { ok: false });
+  const corpo = await request.text();
+  if (corpo.length > 6000) return esito(413, { ok: false });
+  // Anteprime (*.workers.dev): non si manda nulla a Make, cosi' le prove non creano lead veri
+  if (url.hostname.endsWith('.workers.dev')) return esito(200, { ok: true, prova: true });
+  try {
+    const r = await fetch(WEBHOOK_LEAD, { method: 'POST', headers: { 'content-type': 'application/x-www-form-urlencoded;charset=UTF-8' }, body: corpo, signal: AbortSignal.timeout(8000) });
+    if (r.ok) return esito(200, { ok: true });
+    console.error('lead rifiutato da Make', r.status);
+  } catch (e) {
+    console.error('lead non consegnato a Make', e && e.name);
+  }
+  return esito(502, { ok: false });
+}
 
 async function conta(request, env) {
   if (request.method !== 'POST') return new Response(null, { status: 405, headers: { Allow: 'POST' } });

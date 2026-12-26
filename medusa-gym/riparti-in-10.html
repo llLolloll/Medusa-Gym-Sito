@@ -1250,7 +1250,8 @@ F.addEventListener("submit", function(ev){
   var gruppo = GRUPPI[ut] || ut || uc || "-";
   var annuncio = qs.get("utm_content") || "";
 
-  if ($("sito").value) return mostraConferma(nome, corso, ct); /* honeypot: bot */
+  /* campo nascosto anti-bot: a volte lo compila il riempimento automatico del telefono, quindi il lead parte lo stesso, segnalato nelle note */
+  var sospetto = !!$("sito").value;
 
   var payload = {
     campagna: CAMPAGNA,
@@ -1268,7 +1269,8 @@ F.addEventListener("submit", function(ev){
           " | Annuncio: " + (annuncio || "-") +
           " | Fonte: " + (qs.get("utm_source") || "-") + "/" + (qs.get("utm_medium") || "-") +
           " | Campagna: " + (qs.get("utm_campaign") || "-") +
-          " | Pagina: riparti-in-10/" + V + (qs.get("corso") ? " (corso=" + qs.get("corso") + ")" : ""),
+          " | Pagina: riparti-in-10/" + V + (qs.get("corso") ? " (corso=" + qs.get("corso") + ")" : "") +
+          (sospetto ? " | DA VERIFICARE: campo anti-bot compilato" : ""),
     corso_scelto: corso,
     corso_url: qs.get("corso") || "",
     variante: V,
@@ -1284,12 +1286,23 @@ F.addEventListener("submit", function(ev){
   };
 
   var btn = $("invia"); btn.disabled = true; btn.textContent = "Invio in corso...";
-  fetch(WEBHOOK, { method:"POST", mode:"no-cors", body:new URLSearchParams(payload) })
-    .then(function(){ mostraConferma(nome, corso, ct); })
-    .catch(function(){ btn.disabled = false; btn.textContent = testoBottone(); mostraErrore("Qualcosa non ha funzionato. Riprova o chiamaci al 392 070 8111."); });
+  inviaLead(new URLSearchParams(payload))
+    .then(function(prova){ mostraConferma(nome, corso, ct, prova); })
+    .catch(function(){ btn.disabled = false; btn.textContent = testoBottone(); mostraErrore("La prenotazione non è partita. Riprova, oppure scrivici su WhatsApp o chiamaci al 392 070 8111."); });
 });
 
-function mostraConferma(nome, corso, ct){
+/* Invio tramite /api/lead (workers/medusa-gym.js), che dice se Make ha davvero accettato.
+   Se /api/lead non è raggiungibile si torna all'invio diretto di prima. */
+function inviaLead(dati){
+  function diretto(){ return fetch(WEBHOOK, { method:"POST", mode:"no-cors", body:dati }).then(function(){ return false; }); }
+  return fetch("/api/lead", { method:"POST", body:dati }).then(function(r){
+    if (r.status === 404 || r.status === 405) return diretto();
+    if (!r.ok) throw new Error("lead " + r.status);
+    return r.json().then(function(j){ return !!j.prova; });
+  }, diretto);
+}
+
+function mostraConferma(nome, corso, ct, prova){
   var prima = nome.split(" ")[0], msgWa;
   $("formArea").style.display = "none"; $("sticky").style.display = "none";
   $("conferma").classList.add("show");
@@ -1309,7 +1322,7 @@ function mostraConferma(nome, corso, ct){
   $("wa").href = "https://wa.me/" + WHATSAPP_NUM + "?text=" + encodeURIComponent(msgWa);
 
   /* Conversione: solo a invio completato (non per lista d'attesa e offerta chiusa) */
-  if (!CHIUSA && !ATTESA){
+  if (!CHIUSA && !ATTESA && !prova){
     try { if (window.mgConta) window.mgConta('modulo', 'landing'); } catch (e) {}
     try { if (typeof gtag === "function") gtag("event","generate_lead",{ form_name:"riparti-in-10", content_category:corso }); } catch(e){}
     meta("track","Lead",{ content_name:"riparti-in-10", content_category:corso, utm_content:qs.get("utm_content") || "nessuno", variante:V, contatto:ct });
