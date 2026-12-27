@@ -1323,7 +1323,7 @@ function mostraConferma(nome, corso, ct, prova){
   if (prova){
     var pieno = !!$("sito").value;
     $("confTitolo").textContent = pieno ? "PROVA: campo nascosto PIENO" : "PROVA: campo nascosto VUOTO";
-    $("confSub").textContent = pieno ? "Il telefono lo ha compilato da solo: sul sito attuale questo lead si sarebbe perso." : "Qui il lead sarebbe arrivato. Nessun dato è stato inviato.";
+    $("confSub").textContent = pieno ? "Il telefono lo ha compilato da solo: sul sito attuale questo lead si sarebbe perso. Qui invece Make lo ha ricevuto." : "Make ha ricevuto il lead di prova.";
   }
   $("wa").href = "https://wa.me/" + WHATSAPP_NUM + "?text=" + encodeURIComponent(msgWa);
 
