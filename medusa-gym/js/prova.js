@@ -250,11 +250,32 @@
     if (!String(fd.get('messaggio') || '').trim()) fd.delete('messaggio');
     fd.set('origine', (SHEET ? 'pagina ' : 'home ') + location.pathname + location.search);
     function fail(msg) { sending = false; b.innerHTML = lbl; b.disabled = false; formErr(msg + ' Riprova tra un attimo oppure <a href="' + WA_FALL + '" target="_blank" rel="noopener">scrivici su WhatsApp</a>.'); }
-    fetch(frm.action, { method: 'POST', body: fd, headers: { Accept: 'application/json' } }).then(function (r) {
-      if (!r.ok) { fail('La richiesta non &egrave; partita.'); return; }
-      success();
-    }).catch(function () { fail('Sembra che manchi la connessione.'); });
+    /* Doppio invio: Formspree (email) e /api/lead (Make: scheda Trello, foglio e primo WhatsApp).
+       Basta che uno dei due accetti. Nelle anteprime workers.dev Formspree non parte e /api/lead non manda nulla a Make. */
+    var ANTEPRIMA = /\.workers\.dev$/.test(location.hostname);
+    var no = function () { return { ok: false, rete: true }; }, esito = function (r) { return { ok: r.ok }; };
+    var email = ANTEPRIMA ? Promise.resolve({ ok: false }) : fetch(frm.action, { method: 'POST', body: fd, headers: { Accept: 'application/json' } }).then(esito, no);
+    var lead = fetch('/api/lead', { method: 'POST', body: datiLead(fd) }).then(esito, no);
+    Promise.all([email, lead]).then(function (e) {
+      if (e[0].ok || e[1].ok) { success(ANTEPRIMA); return; }
+      fail(e[0].rete && e[1].rete ? 'Sembra che manchi la connessione.' : 'La richiesta non &egrave; partita.');
+    });
   });
+  /* stessi campi delle landing, letti dallo scenario Make "Medusa - Lead" */
+  function datiLead(fd) {
+    var v = function (k) { return String(fd.get(k) || '').trim(); }, u = {}, q = new URLSearchParams(location.search);
+    try { u = JSON.parse(sessionStorage.getItem('mg_utm') || '{}') || {}; } catch (e) {}
+    var ut = function (k) { return (q.get(k) || u[k] || '').slice(0, 100); };
+    var fonte = ut('utm_source') || (q.get('gclid') ? 'google' : ''), msg = v('messaggio').slice(0, 600);
+    return new URLSearchParams({
+      campagna: 'Prova gratuita sito', nome: v('nome'), cognome: v('cognome'), email: v('email'), telefono: v('telefono'),
+      domanda1: v('corso'), domanda2: 'Prova gratuita dal sito', domanda3: '-', domanda4: v('giorno'), domanda5: 'Prova gratuita',
+      note: 'Fonte: ' + (fonte || '-') + '/' + (ut('utm_medium') || (q.get('gclid') ? 'cpc' : '-')) + ' | Campagna: ' + (ut('utm_campaign') || '-') +
+        ' | Annuncio: ' + (ut('utm_content') || '-') + ' | Pagina: ' + location.pathname + ' | Consenso marketing: ' + v('consenso_marketing') + (msg ? ' | Messaggio: ' + msg : ''),
+      corso_scelto: v('corso'), utm_source: fonte, utm_medium: ut('utm_medium'), utm_campaign: ut('utm_campaign'),
+      utm_term: ut('utm_term'), utm_content: ut('utm_content'), ad: ut('utm_content'), data_ora: new Date().toISOString()
+    });
+  }
 
   function icsLink(x) {
     /* prossima data utile di quella lezione */
@@ -273,7 +294,7 @@
       'DESCRIPTION:Da confermare su WhatsApp. Porta scarpe pulite\\, acqua e asciugamano.', 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
     return { href: 'data:text/calendar;charset=utf-8,' + encodeURIComponent(ics), data: t };
   }
-  function success() {
+  function success(prova) {
     var o = corsoObj(F.corso), x = lezScelta(), nome = ($('f-nome').value.trim() + ' ' + $('f-cognome').value.trim()).trim();
     clearDraft();
     $('fcont').style.display = 'none';
@@ -293,9 +314,11 @@
     try { s.focus({ preventScroll: true }); } catch (e) {}
     if (SHEET) frm.closest('.pvs-body').scrollTop = 0;
     else { var top = s.getBoundingClientRect().top + scrollY - 120; scrollTo({ top: top, behavior: 'smooth' }); }
+    if (!prova) {
     try { if (window.mgConta) window.mgConta('modulo', SHEET ? 'pagina' : 'home'); } catch (e) {}
     try { if (typeof fbq === 'function') fbq('track', 'Lead'); } catch (e) {}
     try { if (typeof gtag === 'function') gtag('event', 'generate_lead', { form_name: 'prova-gratuita', form_location: SHEET ? 'pagina' : 'home', course: F.corso || 'non_indicato', lezione: x ? 'scelta' : 'da_concordare' }); } catch (e) {}
+    }
     var ic = $('pvIcs'); if (ic) ic.addEventListener('click', function () { track('calendar_add', { corso: F.corso }); });
     tick(800, .2, .08); setTimeout(function () { tick(1200, .2, .08); }, 200);
   }
