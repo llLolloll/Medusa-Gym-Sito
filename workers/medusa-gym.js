@@ -170,11 +170,10 @@ async function inoltraLead(request, url) {
   const corpo = await request.text();
   if (corpo.length > 6000) return esito(413, { ok: false });
   // Anteprime (*.workers.dev): non si manda nulla a Make, cosi' le prove non creano lead veri
-  // SOLO RAMO DI PROVA: qui l'invio a Make e' vero (prova completa chiesta da Lollo il 27/12)
-  const prova = url.hostname.endsWith('.workers.dev');
+  if (url.hostname.endsWith('.workers.dev')) return esito(200, { ok: true, prova: true });
   try {
     const r = await fetch(WEBHOOK_LEAD, { method: 'POST', headers: { 'content-type': 'application/x-www-form-urlencoded;charset=UTF-8' }, body: corpo, signal: AbortSignal.timeout(8000) });
-    if (r.ok) return esito(200, { ok: true, prova });
+    if (r.ok) return esito(200, { ok: true });
     console.error('lead rifiutato da Make', r.status);
   } catch (e) {
     console.error('lead non consegnato a Make', e && e.name);

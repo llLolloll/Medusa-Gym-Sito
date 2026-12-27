@@ -1319,12 +1319,6 @@ function mostraConferma(nome, corso, ct, prova){
     if (ct === "Telefonata") $("vPassi").innerHTML = "1. Ti chiamiamo dal 392 070 8111: salva il numero.<br>2. Entro 3 giorni vieni in palestra e attivi i tuoi 10 giorni.<br>3. Il primo giorno l'istruttore capisce da dove parti.";
     msgWa = "Ciao, sono " + nome + ". Ho prenotato Riparti in 10 (" + corso + ").";
   }
-  /* SOLO RAMO DI PROVA, non pubblicare */
-  if (prova){
-    var pieno = !!$("sito").value;
-    $("confTitolo").textContent = pieno ? "PROVA: campo nascosto PIENO" : "PROVA: campo nascosto VUOTO";
-    $("confSub").textContent = pieno ? "Il telefono lo ha compilato da solo: sul sito attuale questo lead si sarebbe perso. Qui invece Make lo ha ricevuto." : "Make ha ricevuto il lead di prova.";
-  }
   $("wa").href = "https://wa.me/" + WHATSAPP_NUM + "?text=" + encodeURIComponent(msgWa);
 
   /* Conversione: solo a invio completato (non per lista d'attesa e offerta chiusa) */
